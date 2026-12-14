@@ -1,111 +1,90 @@
 ---
-title: Deep Learning-Driven Robotic Plastic Waste Sorter
+title: A Robot That Sorts Plastic Waste on a Moving Conveyor
+subtitle: Real-time detection with YOLO and a fast-picking delta robot, from the lab to a recycling plant
 date: 2026-01-27T17:00:12+08:00
 weight: 50
 author: Andrés Gaona
-featuredImage: post_06/cover.webp
+featuredImage: post_06/cover-authentic.webp
 categories:
   - Robotics
   - Artificial intelligence
 tags:
   - Deep learning
   - Computer vision
-  - Robotics
   - YOLO
-  - Waste Sorting
-  - Delta Robot
+  - Delta robot
+  - Modbus
+  - Waste sorting
 draft: false
 ---
 
-A high-speed robotic system for real-time plastic waste detection, classification, and picking using YOLOv4 and delta robot control.
+I built the vision system and the picking logic for a robot that pulls plastic waste off a moving conveyor and sorts it. A camera finds and classifies each item, and a delta robot picks it up with suction and drops it in the right bin. In controlled tests it recognized items correctly 97% of the time and made about 60 picks a minute. It then went into production at a recycling plant, where real, messy waste brought vision accuracy down to about 83%.
 
 <!--more-->
 
-## 🧠 Overview & Challenges
+## The problem in plain language
 
-This project involved the design, implementation, and **industrial deployment** of a **deep-learning-based robotic system** for **automatic plastic waste classification and sorting** in real recycling plant conditions.
+Recycling plants sort plastic by type, because different plastics are melted and reused separately. Machines do most of the sorting, but they aren't fully reliable. Workers stand along the line and pick out by hand any item made of the wrong material. It's repetitive work, and errors slip through.
 
-The goal was to go beyond traditional mechanical sorters by combining real-time computer vision, high-speed motion control and precision robotic picking. This system was engineered to handle uncontrolled industrial environments, with real belts, moving targets, and strict throughput requirements.
+The goal was a robot that could do that quality-control job: watch a fast, cluttered conveyor, recognize which items don't belong, and pick them off before they move past.
 
-**Key challenges included:**
-- Detecting and classifying plastic waste *in real time* under variable lighting and clutter
-- Precisely timing high-speed picks from a continuously moving conveyor
-- Tracking objects reliably and robot control using *industrial communication protocols* (e.g. MODBUS, EtherCAT)
-- Significantly reducing sorting errors compared to mechanical alternatives
+## How it works
 
-<!-- ![1](post_06/img1.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img1.mp4" type="video/mp4">
-</video>
+The system has three parts: a delta robot with a suction gripper, a 3D camera above the conveyor, and an industrial PC that runs both vision and motion.
 
----
+A delta robot is the fast, spider-like robot often seen in packaging lines. Three light arms meet at a small platform underneath, so it can dart down, grab something, and come back up very quickly. That speed suits a conveyor that never stops.
 
-## 💡 Project Description
+![Workflow from capturing color and depth through detection, 3D location, conveyor tracking, pick planning, and the delta robot's pick and drop](post_06/sorter-pipeline-portrait.svg "Vision and motion run in separate threads, so the camera keeps detecting new items while the robot is busy picking. Vision passes each item's position, type, and confidence to motion over Modbus.")
 
-The system integrates:
-- A **GPU-accelerated deep vision pipeline**, powered by YOLOv4 and CNN classifiers
-- A **parallel motion planning pipeline** for a high-speed delta robot
-- Robust *vision-to-motion synchronization* via industrial protocols
+### Seeing the waste
 
-Vision and motion modules run in **parallel threads** to minimize latency and boost throughput.
+For detection I used YOLO, a neural network that finds and labels many objects in a single pass over an image. That makes it fast enough for video. The network marks each item with a box, a plastic type, and a confidence score. A depth map from the same camera gives the item's height, so the robot knows how far down to reach.
 
-The result was a fully functional automation solution that could:
+![YOLO detections on bottles and containers on the conveyor, each marked with a colored box](post_06/img2.webp "Detection on the conveyor. Each box is one item the network found, colored by its type.")
 
-✔ Detect plastic pieces  
-✔ Classify multiple plastic types  
-✔ Predict 3D location and timing  
-✔ Command the robot to pick and sort continuously
+### Picking from a moving belt
 
----
+The vision side sends each detected item's position, type, and confidence to the motion side over Modbus, a simple industrial protocol. The motion side keeps a list of items and updates where each one should be as the conveyor carries it along. For each pick, it checks whether the robot can still reach the item in time and plans a trajectory only if it can. Items it can't reach are skipped instead of chased.
 
-## 🛠️ My Contributions
+{{< project-video src="post_06/lab-picking.mp4" poster="post_06/lab-picking-poster.webp" caption="Lab test with a controlled feed: bottles and drink cartons arrive on the conveyor, and the delta robot picks them off one by one." >}}
 
-I took ownership of the vision and motion integration end-to-end:
+## The main technical challenge: keeping vision and motion in step
 
-### 🔍 Vision & Classification
-- Trained and optimized a **YOLOv4 model** for plastic type recognition
-- Built a **hardware-accelerated vision stack** with fast GPU inference
-- Developed **object tracking & depth localization** for moving items
+Everything is moving, so every step adds delay, and delay turns into missed picks. Early on, YOLO running on the processor managed less than one frame per second, far too slow for a conveyor. I rebuilt the vision stack so the network ran on the GPU, which brought the full pipeline to about 21 frames per second.
 
-![2](post_06/img2.webp)
+Speed alone wasn't enough. The camera, the depth sensor, and the robot all run on different clocks: the color camera at 30 frames per second, the depth sensor at 20, and the robot on its own cycle. I timestamped each image when it was captured and when processing finished, so the motion side could work out where each item had moved by the time the robot reached it. Running vision and motion in separate threads kept the camera detecting new items while the robot was mid-pick.
 
-### 🤖 Motion & Control
-- Designed a **fast-picking algorithm** tailored for *delta robot kinematics*
-- Synchronized high-speed motion with conveyor tracking
-- Implemented robust **MODBUS communication** between vision and motion modules
+There were detection problems to solve, too. The same item sometimes produced several overlapping boxes, or only part of it was recognized. I tuned the confidence and overlap filters, and added a minimum distance between detections, so each item reached the robot once.
 
-![2](post_06/img3.webp)
+## From the lab to a recycling plant
 
-### 🧠 System Design
-- Architected parallel vision + motion pipelines for minimal delay
-- Ensured real-time responsiveness and scalability for industrial deployment
+We first tested the system in the lab under controlled conditions: a fixed feed rate, items placed in similar positions, similar shapes, and a single picking motion. In those tests:
 
----
+- **Recognition:** detection, classification, and location were correct 97% of the time.
+- **Vision speed:** the camera pipeline ran at 21 frames per second.
+- **Robot speed:** the delta robot completed 60 picking cycles per minute.
+- **Picking:** 87% of items were picked and dropped correctly.
 
-## 📊 Results & Impact
+The system then went into production at a recycling plant. Real waste is much harder than a lab feed: bottles pile on top of each other, labels are torn, and items are crushed, dirty, or half-hidden. Based on my recollection, vision accuracy on the plant's line was about 83%. We didn't formally measure the other figures there.
 
-This system delivered **measurable performance gains** in an industrial setting:
+![The sorting machine installed on a recycling plant's line, with its frame over the conveyor and the control screen beside it](post_06/img3.webp "The machine on the recycling plant's line, with the delta robot inside the white frame and the operator screen on the right.")
 
-| Metric | Result |
-|--------|--------|
-| **Detection & Classification Accuracy** | Up to **97%** |
-| **Vision Inference Speed** | ~21 FPS |
-| **Robot Pick Cycles** | ~60 cycles/min |
-| **Correct Pick & Drop Rate** | **87%** |
-| **Production Throughput** | ~70 picks/sec |
-| **Field Vision Accuracy** | ~83% in production conditions |
+{{< project-video src="post_06/plant-picking.mp4" poster="post_06/plant-picking-poster.webp" caption="The delta robot picking from a crowded belt of mixed plastic waste at the recycling plant." >}}
 
-<!-- ![2](post_06/img4.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img4.mp4" type="video/mp4">
-</video>
+## How I built it
 
-🎯 **Impact Highlights**
-- Cut sorting errors significantly compared to mechanical systems
-- Boosted throughput with *predictable, repeatable robotic picking*
-- Reduced manual labor and operational costs
-- Supported recycling plant efficiency and *circular economy goals*
+The project took about a year, from the first lab tests to the plant installation.
 
----
+**Vision in Python.** I built the vision module in Python with OpenCV, compiled with GPU support so YOLO ran on an NVIDIA GTX 1080. The module read color and depth from an Intel RealSense camera, applied the detection filters, calculated each item's height, and saved detection images for later review. I also built an operator view with sliders to adjust the confidence and overlap thresholds while the line was running.
 
-## 📎 Links
+**Communication over Modbus.** I chose Modbus TCP for the link to the motion side. Each update carries the item's position, type, confidence, and timestamps, with spare registers left free for extra data later.
+
+**Fast-picking logic.** On the motion side, I designed the picking algorithm: tracking items on the conveyor, checking whether each pick was still feasible, and planning the robot's trajectory to reach it.
+
+## My contribution
+
+I built the vision module, from training and tuning the detection model to depth measurement and the Modbus link. I also designed the fast-picking algorithm on the motion side. A mechanical team designed and built the delta robot, the conveyor, the pneumatic suction system, and the low-level motion control.
+
+## Why it matters
+
+The project showed that a vision-guided robot can take over a repetitive quality-control job on a real recycling line. It also showed how much harder real conditions are than a lab: the same system that scored 97% on a tidy feed reached about 83% on real waste. Closing that gap would take more training data from the plant itself, and that lesson about building datasets from real operating conditions has shaped how I approach vision projects since.

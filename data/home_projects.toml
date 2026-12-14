@@ -23,7 +23,7 @@ summary = "Collision-aware manipulation pipeline for a custom bionic panda robot
 [[carousel]]
 page = "posts/post_06"
 label = "Industrial AI Vision"
-summary = "Industrial AI sorting system using YOLOv4, GPU inference, conveyor tracking, and delta robot picking, reaching up to 97% accuracy, ~21 FPS, and ~60 cycles/min."
+summary = "YOLO vision and fast-picking logic for a delta robot that sorts plastic waste on a moving conveyor, taken from lab tests into a recycling plant."
 
 [[categories]]
 name = "Control & Robot Platforms"

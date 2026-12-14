@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1234" viewBox="0 0 560 1234" role="img" aria-labelledby="title desc">
+  <title id="title">Vision and motion pipeline of the plastic sorter</title>
+  <desc id="desc">A vision thread captures color and depth, detects and classifies items with YOLO, and sends their 3D positions over Modbus. A motion thread tracks the items on the conveyor, plans feasible picks, and drives the delta robot to pick and drop them.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .mstep { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #0f766e; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="560" height="1234" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">Two threads, one</text>
+  <text x="28" y="88" class="heading">picking decision</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+  <path class="flow" d="M280 1019 V1047"/>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">VISION · 01</text>
+    <text x="24" y="62" class="label">Capture color and depth</text>
+    <text x="24" y="92" class="copy">A 3D camera above the conveyor sends</text>
+    <text x="24" y="117" class="copy">a color image and a depth map of</text>
+    <text x="24" y="142" class="copy">everything passing underneath.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">VISION · 02</text>
+    <text x="24" y="62" class="label">Detect and classify</text>
+    <text x="24" y="92" class="copy">YOLO on the GPU finds each item, its</text>
+    <text x="24" y="117" class="copy">type, and a confidence score, then</text>
+    <text x="24" y="142" class="copy">filters out duplicates and misfires.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">VISION · 03</text>
+    <text x="24" y="62" class="label">Locate in 3D</text>
+    <text x="24" y="92" class="copy">Each item gets X and Y on the belt</text>
+    <text x="24" y="117" class="copy">and a height from the depth map, and</text>
+    <text x="24" y="142" class="copy">is sent to motion over Modbus.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="mstep">MOTION · 04</text>
+    <text x="24" y="62" class="label">Track items on the belt</text>
+    <text x="24" y="92" class="copy">Detected items go into a list that</text>
+    <text x="24" y="117" class="copy">follows the conveyor, so the robot</text>
+    <text x="24" y="142" class="copy">knows where each one is now.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="mstep">MOTION · 05</text>
+    <text x="24" y="62" class="label">Plan a feasible pick</text>
+    <text x="24" y="92" class="copy">Only items the robot can still reach</text>
+    <text x="24" y="117" class="copy">in time get a trajectory; the rest</text>
+    <text x="24" y="142" class="copy">are skipped rather than missed.</text>
+  </g>
+
+  <g transform="translate(24 1049)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="mstep">MOTION · 06</text>
+    <text x="24" y="62" class="label">Pick and drop</text>
+    <text x="24" y="92" class="copy">The delta robot dives, grabs the</text>
+    <text x="24" y="117" class="copy">item with suction, and drops it in</text>
+    <text x="24" y="142" class="copy">the right bin, about once a second.</text>
+  </g>
+</svg>
