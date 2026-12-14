@@ -5,9 +5,9 @@ summary = "C++ EtherCAT motion-control platform unifying 84+ devices, expanding 
 
 [[carousel]]
 page = "posts/post_09"
-title = "Quadruped Locomotion & Control Platform"
+title = "Teaching an In-House Quadruped Robot to Walk"
 label = "Legged Robotics"
-summary = "Torque-controlled quadruped locomotion platform with EtherCAT/RS485/LCM motor interfaces, sub-ms system latency, <10 ms communication, and 6+ hour validation."
+summary = "Motor communication, a real-time control loop, and stand, walk, and trot switching for an in-house quadruped, from simulation to walking outdoors."
 
 [[carousel]]
 page = "posts/post_08"

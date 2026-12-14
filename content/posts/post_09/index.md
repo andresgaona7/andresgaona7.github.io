@@ -1,121 +1,82 @@
 ---
-title: Quadruped Locomotion & Control Platform
+title: Teaching an In-House Quadruped Robot to Walk
+subtitle: Motor communication, a real-time control loop, and gait switching for a four-legged robot, and where a robot panda began
 date: 2026-01-27T17:18:00+08:00
 weight: 20
 author: Andrés Gaona
-featuredImage: post_09/cover.webp
+featuredImage: post_09/cover-authentic.webp
 categories:
   - Robotics
-  - Artificial intelligence
-tags:
-  - Robotics
-  - Model-based control
   - Control systems
+tags:
+  - Legged robots
+  - Real-time Linux
+  - EtherCAT
+  - Motor control
+  - Gait control
 draft: false
 ---
 
-Core quadruped platform engineering for deterministic motor communication, real-time Linux control, gait execution, and long-duration locomotion validation.
+I led the control software for a four-legged robot built in-house by a small team. I wrote the layer that talks to all twelve leg motors, set up the real-time loop that commands them on a fixed beat, and built the state machine that decides when the robot stands, walks, or trots. The robot went from simulation, to stepping in a safety harness, to walking outdoors with its finished shell. The same quadruped work was also the starting point for a robot panda, which later became a project of its own.
 
 <!--more-->
 
-## 🚀 Overview & Challenges
+## The problem in plain language
 
-This project focused on the **robotics platform underneath legged locomotion**: deterministic actuator communication, real-time Linux tuning, gait execution, safety behavior, and long-duration validation. The engineering problem was not only making a quadruped walk, but building a reusable control foundation that could support stable experiments across hardware, middleware, and locomotion modules.
+A walking robot is always falling, and always catching itself. Every few milliseconds, it has to read where each leg is, decide where it should be, and send twelve motors new commands. If one of those commands arrives late, the robot doesn't just slow down. It stumbles.
 
-The primary challenge was to keep the full control stack predictable under real robot constraints: motor buses, timing jitter, safety checks, gait transitions, and continuous operation all had to work together without compromising stability.
+That makes the software underneath the walking as important as the walking itself. The controllers that plan each step only work if the plumbing below them is fast and predictable. That plumbing was my main responsibility.
 
----
+## How the control software is layered
 
-## 🛠️ General Project Description
+![Control stack from the gait state machine through locomotion controllers, the real-time control loop, and motor communication down to the twelve leg motors](post_09/quadruped-control-stack-portrait.svg "Solid boxes are the layers I built. The locomotion controllers and the hardware were built by teammates.")
 
-This project delivered a fully functional four-legged robotic platform that integrates:
+At the top, a gait state machine decides what the robot should be doing. Below it, model-based controllers, built by teammates, work out where each foot should land and how hard each joint should push. My layers carry those decisions to the motors: a real-time loop that runs on a fixed beat, and the communication that delivers each command and reads back what the joint did.
 
-- Real-time system infrastructure 
-- Robust motor communication interfaces
-- Model-based and optimization-based locomotion control
-- Seamless integration between high-level and low-level modules
+## Talking to twelve motors on time
 
-The outcome is a modular, extensible, real-time quadruped, capable of standing, walking, and trotting with high stability and performance — ready for advanced research and future autonomous behaviors.
+The leg motors and supporting electronics used more than one communication standard. I wrote interfaces for three of them: EtherCAT, a fast industrial network; RS485, a simpler serial bus; and LCM, a lightweight messaging library common in legged robotics. Each interface hides its protocol's details behind the same small set of operations, so the controllers above don't need to know which kind of link a motor is on.
 
----
+Fast links aren't enough on their own. An ordinary operating system can pause any program for a moment to do something else, and for a walking robot that moment can mean a missed step. I set up and tuned real-time Linux (PREEMPT-RT) so the control loop runs on a steady, predictable schedule, like a drummer who never rushes or drags.
 
-## 📌 My Contributions
+## Deciding how to move: stand, walk, trot
 
-### 🔌 Motor Communication & Low-Level Infrastructure
+On top of the motor layer, I built the state machine that manages the robot's behaviors: standing up, standing still, walking, and trotting. The tricky part is the moments in between. Switching from standing to trotting means moving every leg from one pattern to another without jolting the body. The state machine only allows safe transitions and hands each behavior a clean starting point.
 
-- Architected and implemented motor communication interfaces supporting multiple protocols (EtherCAT, RS485, LCM)
-- Built a robust OSC2-based actuator pipeline
-- Tuned real-time Linux (PREEMPT-RT) for low latency & deterministic cycles
+## From simulation to the harness to the street
 
-### 🧠 High-Level Locomotion Control
+The team tested new behaviors in a Gazebo simulation first. That way a bad parameter crashed a virtual robot, not a real one.
 
-- Designed and deployed gait control algorithms supporting:
-  - Standing
-  - Walking
-  - Trotting  
-- Integrated model-based and whole-body control (MPC/WBC) strategies
-- Ensured smooth hand-off between high-level planner and low-level motor control
+{{< project-video src="post_09/quadruped-simulation.mp4" poster="post_09/quadruped-simulation-poster.webp" caption="The quadruped walking in the team's Gazebo simulation, where new gaits were tried before running on hardware." >}}
 
-<!-- ![1](post_09/img1.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img1.mp4" type="video/mp4">
-</video>
+On the real robot, the first steps happened in a gantry harness. The harness holds the body so the legs can move freely, but it catches the robot if something goes wrong.
 
-### 🔄 System Integration & Validation
+{{< project-video src="post_09/quadruped-harness-test.mp4" poster="post_09/quadruped-harness-test-poster.webp" caption="An early hardware test. The robot is hung from a gantry while its legs step, so a fall can't damage it." >}}
 
-- Led cross-team integration across software and hardware layers
-- Conducted comprehensive real-world testing & long-duration runs
-- Iteratively optimized balance and posture correction modules
+Once it was stable, the robot walked freely in the lab. During demonstrations, people nudged it with a foot to show it could keep its footing.
 
-<!-- ![1](post_09/img2.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img2.mp4" type="video/mp4">
-</video>
+{{< project-video src="post_09/quadruped-lab-walking.mp4" poster="post_09/quadruped-lab-walking-poster.webp" caption="The prototype walking freely in the lab, staying on its feet when a person nudges it." >}}
 
----
+Later, with its finished blue shell, the robot walked outdoors on asphalt, curbs, and paving stones, alongside an earlier prototype.
 
-## 📊 Results & Impact
+{{< project-video src="post_09/quadruped-outdoor-walk.mp4" poster="post_09/quadruped-outdoor-walk-poster.webp" caption="The finished robot, in its blue shell, walking outdoors next to an earlier bare prototype." >}}
 
-### Real-Time Performance & System Reliability
+## Where the robot panda began
 
-- Achieved sub-millisecond system latency
-- Communication latency reliably < 10 ms, jitter < 1 ms
-- Safety mechanisms validated with > 99% reliability
-- Deterministic control loop performance > 50 Hz
+The team was also asked to explore a robot that moves like a panda, including climbing. We started with what we already had: quadruped control.
 
-![1](post_09/img3.webp)
+To test the idea quickly, we dressed a commercial robot dog in a panda costume to try panda-like walking. We also built small climbing limbs from servo motors and tested how well they could grip a palm trunk. I worked on both, the behaviors on the costumed robot dog and the climbing-limb prototypes.
 
-### High-Quality Locomotion
+{{< project-video src="post_09/panda-concept-tests.mp4" poster="post_09/panda-concept-tests-poster.webp" caption="Early panda concept tests. Left: a commercial robot dog walking in a panda costume. Right: a plush panda with prototype climbing limbs gripping a palm trunk, with a safety strap attached." >}}
 
-- Parameter mismatch with real-time execution < 4%
-- End-to-end locomotion latency < 10 ms
-- Dynamic balance maintained with > 85% stability during motion
+![A prototype climbing limb made of small servo motors wrapped around a palm trunk, held by a red safety strap](post_09/panda-climbing-limb-prototype.webp "One of the servo-based climbing limbs, testing its grip on a palm trunk.")
 
-<!-- ![1](post_09/img4.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img4.mp4" type="video/mp4">
-</video>
+These tests showed that a panda's body and its climbing needed their own design rather than a costume over a robot dog. The panda then became a separate project with a custom-built robot, described in [the bionic panda project]({{< relref "posts/post_10" >}}).
 
-### Long-Duration Validation
+## My contribution
 
-- 6+ hours continuous operation without crashes
-- 90% success rate across real-world scenarios
-- 90% issue resolution through iterative optimization
+Over about a year, I led the quadruped's control software. I built the motor communication interfaces for EtherCAT, RS485, and LCM. I set up and tuned real-time Linux for a deterministic control loop. I built the state machine for standing, walking, and trotting. Teammates built the robot's hardware, the model-based locomotion controllers, and the Gazebo simulation. In the panda's concept phase, I worked on the robot-dog behaviors and the climbing-limb prototypes.
 
-### Strategic Impact
+## Why it matters
 
-- Built a high-performance, torque-controlled quadruped platform
-- Platform is real-time capable, modular, and extensible
-- Provides a scalable foundation for:
-  - Advanced locomotion research
-  - Perception and autonomy integration
-  - Adaptive, real-world robotic behavior development
-
-<!-- ![1](post_09/img5.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img5.mp4" type="video/mp4">
-</video>
-
----
-
-## 📎 Links
+Legged robots get attention for their walking, but walking depends on unglamorous foundations: every motor command arriving on time, and every change of gait being safe. This project gave me hands-on experience building those foundations on a real robot. It took the work from a simulator to the outdoors, and it gave a new robot, the panda, a place to start.
