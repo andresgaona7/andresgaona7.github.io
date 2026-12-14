@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1417" viewBox="0 0 560 1417" role="img" aria-labelledby="title desc">
+  <title id="title">Staged pick-and-place task</title>
+  <desc id="desc">Seven stages: receive the object pose, add it to the planning scene, generate grasp candidates, plan a safe approach, close the gripper and attach the object, move to the destination, and release and update the scene.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="560" height="1417" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">Picking up bamboo,</text>
+  <text x="28" y="88" class="heading">one checkable stage at a time</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+  <path class="flow" d="M280 1019 V1047"/>
+  <path class="flow" d="M280 1204 V1232"/>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STAGE · 01</text>
+    <text x="24" y="62" class="label">Receive the object pose</text>
+    <text x="24" y="92" class="copy">The perception system reports</text>
+    <text x="24" y="117" class="copy">where the bamboo is in front</text>
+    <text x="24" y="142" class="copy">of the robot.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STAGE · 02</text>
+    <text x="24" y="62" class="label">Add it to the scene</text>
+    <text x="24" y="92" class="copy">The bamboo becomes an object</text>
+    <text x="24" y="117" class="copy">in MoveIt's planning scene, so</text>
+    <text x="24" y="142" class="copy">the planner can avoid it.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STAGE · 03</text>
+    <text x="24" y="62" class="label">Generate grasp candidates</text>
+    <text x="24" y="92" class="copy">Many grasp angles around the</text>
+    <text x="24" y="117" class="copy">bamboo are tried, each with two</text>
+    <text x="24" y="142" class="copy">possible palm orientations.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STAGE · 04</text>
+    <text x="24" y="62" class="label">Plan a safe approach</text>
+    <text x="24" y="92" class="copy">MoveIt searches for an arm</text>
+    <text x="24" y="117" class="copy">motion that reaches the grasp</text>
+    <text x="24" y="142" class="copy">without hitting anything.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STAGE · 05</text>
+    <text x="24" y="62" class="label">Close and attach</text>
+    <text x="24" y="92" class="copy">The gripper closes and the</text>
+    <text x="24" y="117" class="copy">bamboo is attached to the robot</text>
+    <text x="24" y="142" class="copy">model, so it moves with the hand.</text>
+  </g>
+
+  <g transform="translate(24 1049)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STAGE · 06</text>
+    <text x="24" y="62" class="label">Move to the destination</text>
+    <text x="24" y="92" class="copy">The arm carries the bamboo while</text>
+    <text x="24" y="117" class="copy">the planner keeps checking it</text>
+    <text x="24" y="142" class="copy">against the robot and the scene.</text>
+  </g>
+
+  <g transform="translate(24 1234)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STAGE · 07</text>
+    <text x="24" y="62" class="label">Release and update</text>
+    <text x="24" y="92" class="copy">The gripper opens, the bamboo</text>
+    <text x="24" y="117" class="copy">is detached, and the scene is</text>
+    <text x="24" y="142" class="copy">updated for the next task.</text>
+  </g>
+</svg>

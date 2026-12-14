@@ -1,5 +1,6 @@
 ---
-title: Reliable Pick-and-Place with ROS 2 and MoveIt 2
+title: Teaching a Panda Robot to Pick Up Bamboo with MoveIt 2
+subtitle: Robot model, motion planning, a staged grasp pipeline, and a map of where the full task succeeds
 date: 2026-09-23T12:00:00+08:00
 weight: 5
 author: Andrés Gaona
@@ -18,287 +19,102 @@ tags:
 draft: false
 ---
 
-Building a pick-and-place system for a custom bionic panda robot, from the first robot model to reliable grasp planning with the complete upper body.
+The panda robot needed hands as well as legs. I built its grasping software with MoveIt 2: a robot model MoveIt could plan with, a bridge from planned motions to the robot's controller, a staged pick-and-place task for a piece of bamboo, and a collision model of the whole upper body. Then I tested where in front of the robot the complete task could succeed. This work was done in simulation, with the real arm following only simple single-arm motions.
 
 <!--more-->
 
-## Overview & Challenges
+## The other half of the panda
 
-The goal of this project was simple to describe: **make the panda robot see an object, plan how to reach it, pick it up, and place it somewhere else**.
+The [panda robot post]({{< relref "posts/post_10" >}}) covers how the robot climbs and walks. This post is about its arms. The goal sounds simple: see a piece of bamboo, plan how to reach it, pick it up, and put it somewhere else.
 
-Doing this reliably required more than moving an arm between two positions. The software had to understand the robot, locate the object, avoid collisions, and pass a safe motion to the low-level controller.
+Doing that reliably takes more than moving an arm between two positions. The software has to know the robot's exact shape, know where the bamboo is, avoid hitting anything (including the robot itself), and hand a safe motion to the controller. I used MoveIt 2, the standard motion-planning framework for ROS 2, to do it.
 
-The project grew in several steps:
+## Describing the robot so MoveIt can plan
 
-- Prepare the robot model for MoveIt
-- Configure motion planning for one arm
-- Connect planned trajectories to the existing control system
-- Build a complete pick-and-place sequence
-- Improve grasps that failed during planning
-- Add the torso, second arm, and head to collision checking
-- Test where the robot could complete the full task successfully
+A planner can only be as good as its description of the robot. The robot model (URDF) lists every link and joint, its limits, and its shape. Each moving link has a detailed shape for display and a simpler one for collision checking. A fixed point at the end of the arm marks exactly where the gripper should go.
 
-My work focused on preparing the robot model, configuring MoveIt, and connecting planned trajectories to low-level control. The wider project expanded this foundation with full-body modeling, grasp planning, and workspace testing.
-
----
-
-## From Robot Description to Executable Motion
-
-Before MoveIt can plan a motion, it needs an accurate description of the robot.
-
-The **URDF/Xacro model** describes the robot's links, joints, limits, and physical shape. MoveIt adds information about the arms, gripper, and allowed contacts.
-
-The motion pipeline can be summarized as:
-
-1. Read the robot model and its current joint positions.
-2. Receive a target for the arm or gripper.
-3. Search for a motion that respects joint limits and avoids collisions.
-4. Add timing to the motion.
-5. Send the trajectory to the controller.
-6. Monitor the real joint positions to confirm that the robot moved.
-
-This last step is important. Seeing a successful animation in RViz only means that MoveIt found a path. It does not prove that the controller received it or that the physical robot followed it.
+With the MoveIt Setup Assistant, I defined the arm's planning groups, the inverse-kinematics solver, a default planner, useful named poses, joint speed and acceleration limits, and the link to the trajectory controller.
 
 {{< image-pair
   left="post_12/img1_1.webp"
-  left_alt="MoveIt Setup Assistant configuration, first view"
+  left_alt="MoveIt Setup Assistant self-collision configuration for the panda arm"
   right="post_12/img1_2.webp"
-  right_alt="MoveIt Setup Assistant configuration, second view"
+  right_alt="MoveIt Setup Assistant planning group for the panda arm"
 >}}
 
-### Preparing the custom robot model
+Two small mistakes showed how sensitive the chain is. Without acceleration limits, MoveIt couldn't produce a usable trajectory. Without the controller's action name, it found a plan but had no one to send it to.
 
-The arm was built as a chain of joints and links. Each moving link included a visual shape for display and a simpler shape for collision checking. A fixed link at the end represented the gripper reference point.
+## A plan is not a movement
 
-That final reference point told MoveIt exactly where the gripper should go. Without it, the arm could still move, but the result would be harder to control.
+Seeing a smooth animation in RViz only means MoveIt found a path. It doesn't mean the controller received it, or that the arm followed it. So I treated planning, sending, execution, and feedback as separate steps to check.
 
-Using the MoveIt Setup Assistant, I configured:
+The panda already had its own low-level control system, so I wrote a C++ executor to connect the two. It smooths the planned points, applies speed limits, and passes the commands on. Then it keeps reading the joints, and moves on to the next target only when the arm has actually arrived. If the arm doesn't arrive in time, it reports a timeout instead of carrying on.
 
-- The connection between the robot and the world
-- The arm planning groups
-- The inverse-kinematics solver
-- A default motion planner
-- Useful predefined poses
-- Joint velocity and acceleration limits
-- The connection between MoveIt and the trajectory controller
+{{< project-video src="post_12/arm-trajectory-execution.mp4" poster="post_12/arm-trajectory-execution-poster.webp" caption="A single panda arm on the lab bench following simple motions, next to the plan shown in MoveIt." >}}
 
-Two small configuration problems showed how sensitive the complete pipeline can be. Missing acceleration limits prevented MoveIt from producing a usable trajectory. A missing action name prevented MoveIt from finding the controller that should execute it.
+## Picking up bamboo in stages
 
----
+With the arm following MoveIt's trajectories, I built the full pick-and-place task with the MoveIt Task Constructor (MTC). MTC splits a task into stages and plans them together.
 
-## Connecting MoveIt to the Existing Control Stack
+![Seven stages of the pick-and-place task, from receiving the object pose to releasing the bamboo](post_12/pick-and-place-stages-portrait.svg "The pick-and-place task as a chain of stages. When planning fails, the failing stage shows where the problem is.")
 
-The standard MoveIt demo uses a simulated controller. For this project, MoveIt had to work with the panda's existing low-level control system instead.
+The main benefit is in debugging. Instead of a bare "planning failed," each stage reports separately, so it's clear whether the problem is the object's position, the grasp angle, a joint limit, or a collision.
 
-The launch process started three main components:
+## Giving the planner better choices
 
-- A robot-state publisher to update the robot model from live joint data
-- MoveIt's `move_group` process to plan motions
-- RViz to display the robot, targets, and planned paths
+The first version often gave up while searching for a grasp, even when the bamboo was within reach. It tried too few arm configurations, and it approached with only one palm orientation. That's like trying to pick up a cup with your hand only ever turned one way.
 
-The low-level controller had to be running first and publishing current joint positions. Otherwise, MoveIt would not know the real starting position of the arm.
-
-The C++ application planned a trajectory for each target. A custom executor then smoothed the points, applied velocity limits, and passed commands to the motors.
-
-After sending a trajectory, the program continued reading the joints. It moved to the next target only when the current one was close enough to its goal. If the arm did not arrive in time, the program reported a timeout.
-
-The main lesson was straightforward: **sending a trajectory is not the same as completing a movement**. Planning, sending, execution, and feedback must all be checked separately.
-
-<!-- ![2](post_12/img2_2.mp4) -->
-<video controls style="display:block; margin:0 auto; width:75%;">
-  <source src="img2_2.mp4" type="video/mp4">
-</video>
-
-<!-- ### A practical integration
-
-The custom executor was a useful bridge to the existing controller, but it was not a hard real-time system. In a future version, I would use the standard `ros2_control` interface to handle execution, feedback, cancellation, and errors more consistently. -->
-
----
-
-## Building the Pick-and-Place Task with MTC
-
-Once the arm could follow MoveIt trajectories, the next step was to build a complete pick-and-place task with the MoveIt Task Constructor.
-
-The system divided the task into smaller stages:
-
-1. Receive the object's position from the perception system.
-2. Add the object to MoveIt's planning scene.
-3. Generate possible grasp positions.
-4. Find a safe way to approach the object.
-5. Close the gripper and attach the object to the robot model.
-6. Move the object to the destination.
-7. Release it and update the planning scene.
-
-Breaking the task into stages made failures easier to understand. Instead of seeing only “planning failed,” we could identify whether the problem came from the object position, grasp angle, joint limits, or a collision.
-
-<!--
-IMAGE SLOT: img3.webp
-Suggested source: Upper Body Pick and Place, page 3.
-Suggested caption: MTC pipeline from object-pose input through scene management, task construction, and execution.
-Add later as: ![MoveIt Task Constructor pipeline](post_12/img3.webp)
--->
-
-### Improving grasp reliability
-
-The first version often failed while searching for a valid grasp. The object was sometimes within reach, but the planner stopped before finding a suitable arm position.
-
-There were two main reasons:
-
-- The solver tried too few arm configurations.
-- The gripper approached the object with only one palm orientation.
-
-To improve this, the task was changed to:
-
-- Try up to 32 inverse-kinematics solutions
-- Generate 32 grasp angles around the bamboo
-- Avoid keeping several nearly identical solutions
-- Try a second grasp with the palm flipped in the opposite direction
-- Use simpler collision shapes where detailed meshes were unnecessary
-
-These changes gave the planner more useful choices. A grasp that failed with one hand orientation could succeed with the other.
+I changed the task to try up to 32 inverse-kinematics solutions and 32 grasp angles around the bamboo, to drop near-duplicate solutions, and to try a second grasp with the palm flipped. I also used simpler collision shapes where detailed meshes weren't needed. A grasp that failed one way could now succeed the other way.
 
 {{< image-pair
   left="post_12/img4_1.webp"
-  left_alt="Alternative grasp orientation, first view"
+  left_alt="Grasp candidate around the bamboo with the palm in one orientation"
   right="post_12/img4_2.webp"
-  right_alt="Alternative grasp orientation, second view"
+  right_alt="Grasp candidate around the bamboo with the palm flipped"
 >}}
 
-### What an IK failure really means
+An inverse-kinematics failure doesn't always mean the target is too far away. The requested hand angle may be awkward, a joint may hit its limit, part of the arm may collide, or the solver may start from a poor position. The improvements came from better grasp choices, more candidates, and more accurate collision settings, not from replacing MoveIt's solver.
 
-Inverse kinematics calculates the joint positions needed to place the gripper at a target. A failure does not always mean that the target is too far away.
+## Contact the planner should allow
 
-It can also mean that:
-
-- The requested gripper angle is difficult to reach
-- A joint would move beyond its limit
-- The arm or gripper would collide with something
-- The solver started from an unfavorable position
-- The arm is close to a position where some movement directions become difficult
-
-The improvements in this project came from better grasp choices, more IK candidates, and more accurate collision settings—not from replacing MoveIt's IK solver.
-
----
-
-## Planned Contact Is Not Compliant Contact
-
-The panda's custom gripper was designed so that part of the final arm link could touch the bamboo during a grasp. MoveIt originally treated this contact as a collision and rejected almost every valid grasp.
-
-The solution was to tell MoveIt which hand and arm links were intentionally allowed to touch the object. After the bamboo was picked up, it was also attached to the robot model so MoveIt would continue considering its size while moving it.
-
-This setting only tells the planner that a contact is expected. It does not measure force or make the arm physically compliant. Unexpected contact would need a separate safety layer with sensing, limits, and a defined stop or retreat response.
+The panda's gripper was designed so that part of the last arm link touches the bamboo during a grasp. MoveIt saw that as a collision and rejected almost every valid grasp. I told MoveIt which hand and arm links were allowed to touch the bamboo. Once picked up, the bamboo is attached to the robot model, so MoveIt keeps accounting for its size while carrying it.
 
 {{< image-pair
   left="post_12/img5_1.webp"
-  left_alt="Gripper collision geometry, first view"
+  left_alt="Collision shapes of the gripper and final arm link"
   right="post_12/img5_2.webp"
-  right_alt="Gripper collision geometry, second view"
+  right_alt="Simplified collision geometry of the gripper"
 >}}
 
----
+That setting only tells the planner the contact is expected. It doesn't measure force or make the arm soft. Handling unexpected contact on a real robot would need a separate safety layer with sensing and a defined stop.
 
-## Extending Planning to the Full Upper Body
+## Planning with the whole upper body
 
-The first tests used only one arm. This was useful for development, but it ignored possible collisions with the rest of the robot.
-
-The model was therefore expanded to include:
-
-- The left arm and hand
-- The right arm and hand
-- The torso
-- The panda head and its collision geometry
-
-This changed the planning problem. A gripper target could look valid while the elbow touched the body, the arm crossed the head, or the carried object hit another part of the robot.
-
-<!-- During this work, the MoveIt Setup Assistant also started crashing while loading valid robot files. Testing with standard robot models showed that the problem was not our URDF. It came from a regression in the installed `rviz-common` package. Using a known working package version restored the setup process. -->
+The first tests used one arm alone, which ignored the rest of the robot. I extended the model to the left and right arms and hands, the torso, and the panda head. Now a target could look reachable for the hand while the elbow hit the body, or the arm crossed in front of the head, and the planner would catch it.
 
 {{< image-pair
   left="post_12/img6_1.webp"
-  left_alt="Upper-body collision model, first view"
+  left_alt="Upper-body collision model with both arms, torso and head"
   right="post_12/img6_2.webp"
-  right_alt="Upper-body collision model, second view"
+  right_alt="Upper-body collision model seen from above"
 >}}
 
----
+## Mapping where the full task works
 
-## Reachability as a Task-Level Test
+To find where the robot could work reliably, I wrote a test that moved a virtual bamboo through a 3D grid. At every point, it ran the same complete pick-and-place planner as the application: approach, grasp, lift, carry, and place. Green means the whole task planned successfully; red means it didn't.
 
-To understand where the robot could work reliably, a test program moved the virtual bamboo through a three-dimensional grid.
+The grid covered x = 0.20–0.40 m, y = −0.30–0.20 m, and z = 0.10–0.50 m, in 0.05 m steps. Successful tasks clustered in a smaller region, roughly x = 0.20–0.35 m, y = −0.30–0.15 m, and z = 0.15–0.40 m.
 
-At each position, the program ran the same complete pick-and-place planner used by the application. Green markers represented positions where the full task succeeded. Red markers represented positions where it failed.
+{{< project-video src="post_12/reachability-map.mp4" poster="post_12/reachability-map-poster.webp" caption="The task-level reachability map. Each green cell is a bamboo position where the full pick-and-place planned successfully; red cells failed." >}}
 
-The test covered:
+This is more useful than asking whether the hand can touch each point, because it tests the whole task. It's still a planning result, not a hardware success rate. On a real robot, camera accuracy, calibration, motor tracking, and contact all matter too.
 
-- `x = 0.20` to `0.40 m`
-- `y = -0.30` to `0.20 m`
-- `z = 0.10` to `0.50 m`
-- A spacing of `0.05 m` between test points
+## What I contributed
 
-Successful tasks were found within a smaller region: approximately `x = 0.20-0.35 m`, `y = -0.30-0.15 m`, and `z = 0.15-0.40 m`.
+I did the grasping work described here: preparing the robot model and MoveIt configuration, writing the trajectory executor with its arrival and timeout checks, building the MTC pick-and-place pipeline and its grasp improvements, extending collision checking to the full upper body, and writing the reachability test. The work was validated in simulation. The real arm was used only for simple single-arm motions.
 
-This was more useful than checking whether the arm could simply touch each point. A green result meant that the planner found the complete sequence: approach, grasp, lift, transfer, and placement.
+## What planning can and can't do
 
-It was still a planning result, not a hardware success rate. Real operation also depends on camera accuracy, calibration, motor tracking, contact, and changes in the environment.
+The most useful result wasn't one successful pick. It was a system split into parts that could each be checked: robot model, object pose, grasp, collision scene, planner, trajectory, feedback, and control. When something failed, I could find where.
 
-<!-- ![7](post_12/img7_1.mp4) -->
-<video controls style="display:block; margin:0 auto; width:75%;">
-  <source src="img7_1.mp4" type="video/mp4">
-</video>
-
----
-
-## Debugging a Valid Plan That Does Not Execute
-
-When RViz shows a valid path but the arm does not move, I check the system in order:
-
-1. Was the motion executed, or only previewed?
-2. Did MoveIt report a successful plan?
-3. Is the correct controller running and connected?
-4. Do the trajectory joints match the controller joints?
-5. Are the measured joint positions and robot frames current?
-6. Is the low-level controller enabled and free of faults?
-
-Following the data from one component to the next is usually faster than changing planner settings at random. It also shows whether the problem belongs to planning, communication, feedback, or the motor-control system.
-
----
-
-## Engineering Tradeoffs & What I Would Improve Next
-
-This project also revealed several useful tradeoffs:
-
-- The custom executor connected quickly to the existing controller, but a standard `ros2_control` connection would simplify feedback, cancellation, and error handling.
-- Trying more grasp options improved reliability, but increased planning time.
-- Detailed meshes looked better, while simpler shapes made collision checking faster and more stable.
-- The reachability map helped choose good working positions, but could not guarantee success in a changing environment.
-
-A future version should combine the planning tests with repeated hardware trials and measured execution results.
-
----
-
-## Results & Takeaways
-
-- Prepared a custom panda-arm model for MoveIt
-- Configured planning groups, poses, joint limits, and controller connections
-- Connected MoveIt trajectories to the existing low-level control path
-- Added measured completion and timeout checks between motions
-- Built a staged pick-and-place task using MTC
-- Improved grasp planning with more IK candidates and two palm orientations
-- Added the second arm, torso, and head to collision checking
-- Created a three-dimensional map of successful pick-and-place positions
-
-The most valuable result was not one successful demonstration. It was learning how to separate the system into clear parts and identify where a failure happened: the robot model, object pose, grasp, collision scene, planner, trajectory connection, feedback, or low-level control.
-
-That structure made the system easier to understand, test, and improve.
-
----
-
-<!--
-AUTHOR CONFIRMATION BEFORE PUBLISHING
-1. Confirm which MTC, upper-body, head-URDF, and reachability components you personally implemented versus contributed to by teammates.
-2. Confirm whether the custom trajectory path was tested on physical hardware, simulation, or both.
-3. Add any measured planning success rate, execution success rate, timing, or repeat-trial count only if you can recover the test method.
-4. Confirm whether the public post may name RF_L6, the bamboo object, and the internal package structure.
-5. Review the restored images and videos together with the final text before publishing.
--->
-
-## Links
+The work also showed the limits of planning. Every new object, grasp, or contact needs to be modeled by hand. Trying more grasp options improves success but costs planning time. A planner assumes the world matches its model, and on a real robot it often doesn't. That's the same wall the walking work hit, and it's why the next stage of the panda project moved to reinforcement learning: training a controller in simulation to learn behavior from experience instead of planning every motion. That approach is the subject of the next post.

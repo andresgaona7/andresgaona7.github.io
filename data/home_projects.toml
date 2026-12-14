@@ -16,9 +16,9 @@ summary = "A low-cost ROS robot co-built from scratch as a student, then the Eth
 
 [[carousel]]
 page = "posts/post_12"
-title = "Reliable Pick-and-Place with ROS 2 and MoveIt 2"
+title = "Teaching a Panda Robot to Pick Up Bamboo with MoveIt 2"
 label = "Motion Planning & Manipulation"
-summary = "Collision-aware manipulation pipeline for a custom bionic panda robot, covering MoveIt configuration, trajectory execution, robust grasp planning, upper-body collision modeling, and task-level reachability testing."
+summary = "A MoveIt 2 grasping pipeline for the panda robot: robot model, trajectory execution checks, a staged bamboo pick-and-place, full upper-body collision checking, and a task-level reachability map."
 
 [[carousel]]
 page = "posts/post_06"
