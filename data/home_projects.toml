@@ -40,6 +40,11 @@ page = "posts/post_03"
 label = "Auto-Tuning"
 summary = "A particle swarm tuner that found gantry synchronization gains and aligned optics from live sensor feedback."
 
+[[categories.projects]]
+page = "posts/post_14"
+label = "Parallel Robots"
+summary = "Operator software for an in-house Stewart platform used as a drone motion simulator, with preset motions and live keyboard control."
+
 [[categories]]
 name = "Manipulation & Perception"
 description = "Systems that turn visual information and planning into reliable physical robot actions."
@@ -47,7 +52,7 @@ description = "Systems that turn visual information and planning into reliable p
 [[categories.projects]]
 page = "posts/post_05"
 label = "Robotic Manipulation"
-summary = "AI grasping system validated on physical robot experiments with 1.5M+ augmented samples, 91.5% CNN accuracy, 94% grasp success, and ~10x faster inference."
+summary = "A CNN and particle swarm that find a safe two-finger grasp on unfamiliar objects in about 2 s, with 94% success on a real robot arm."
 
 [[categories.projects]]
 page = "posts/post_04"
@@ -73,12 +78,7 @@ page = "posts/post_07"
 label = "Mechatronics"
 summary = "A closed-loop mechatronic tracking system combining sensing, control, and precision antenna positioning."
 
-[[carousel]]
+[[categories.projects]]
 page = "posts/post_13"
 label = "CNC Interpreter"
 summary = "A G-code interpreter, 3D toolpath preview, and operator HMI that let an EtherCAT motion controller run CNC programs."
-
-[[carousel]]
-page = "posts/post_14"
-label = "Parallel Robots"
-summary = "Operator software for an in-house Stewart platform used as a drone motion simulator, with preset motions and live keyboard control."

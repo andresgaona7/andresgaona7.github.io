@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1234" viewBox="0 0 560 1234" role="img" aria-labelledby="title desc">
+  <title id="title">Grasp estimation workflow</title>
+  <desc id="desc">The object is segmented from a camera image; a particle swarm of candidate grasp rectangles is scored by a CNN and converges in about 25 iterations; grasps below 90 percent confidence are rejected; stereo depth turns the result into a 3D grasp for the robot.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .loop { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .gate { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .back { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="560" height="1234" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">From a photo</text>
+  <text x="28" y="88" class="heading">to a safe grasp</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+  <path class="flow" d="M280 1019 V1047"/>
+  <path class="back" d="M522 756 H546 V386 H526"/>
+  <text x="546" y="571" class="loop" text-anchor="middle" transform="rotate(-90 546 571)" dy="-6">repeat</text>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">01 · SEE</text>
+    <text x="24" y="62" class="label">Find the object on the table</text>
+    <text x="24" y="92" class="copy">A camera image is cleaned up so</text>
+    <text x="24" y="117" class="copy">only the object remains, and its</text>
+    <text x="24" y="142" class="copy">center is marked.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">02 · PROPOSE</text>
+    <text x="24" y="62" class="label">Scatter candidate grasps</text>
+    <text x="24" y="92" class="copy">A swarm of rectangles, each a</text>
+    <text x="24" y="117" class="copy">possible gripper position, angle,</text>
+    <text x="24" y="142" class="copy">and opening, spreads over the object.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">03 · SCORE</text>
+    <text x="24" y="62" class="label">Ask the network about each one</text>
+    <text x="24" y="92" class="copy">A small CNN looks at the patch under</text>
+    <text x="24" y="117" class="copy">each rectangle and rates how likely</text>
+    <text x="24" y="142" class="copy">the gripper is to hold it.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">04 · EVOLVE</text>
+    <text x="24" y="62" class="label">Let the swarm converge</text>
+    <text x="24" y="92" class="copy">Candidates drift toward high scores</text>
+    <text x="24" y="117" class="copy">near the object's center. About 25</text>
+    <text x="24" y="142" class="copy">rounds settle on one grasp in ~2 s.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="gate" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">05 · CHECK</text>
+    <text x="24" y="62" class="label">Refuse doubtful grasps</text>
+    <text x="24" y="92" class="copy">If the best grasp scores under 90%,</text>
+    <text x="24" y="117" class="copy">the system reports no grasp instead</text>
+    <text x="24" y="142" class="copy">of letting the robot try.</text>
+  </g>
+
+  <g transform="translate(24 1049)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">06 · GRASP</text>
+    <text x="24" y="62" class="label">Add depth and move the robot</text>
+    <text x="24" y="92" class="copy">Stereo cameras measure height, and</text>
+    <text x="24" y="117" class="copy">the 3D grasp is sent to the arm to</text>
+    <text x="24" y="142" class="copy">pick the object up.</text>
+  </g>
+</svg>
