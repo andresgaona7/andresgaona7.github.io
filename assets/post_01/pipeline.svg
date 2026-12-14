@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="940" viewBox="0 0 1000 940" role="img" aria-labelledby="title desc">
+  <title id="title">Point-cloud path generation and robot-control architecture</title>
+  <desc id="desc">Six stages connect a RealSense camera to inspection and painting experiments on a 6-axis robot.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1000" height="940" rx="18" fill="#f8fafc"/>
+  <text x="60" y="62" class="heading">From depth data to robot motion</text>
+  <text x="60" y="92" class="copy">The software turns a live scan into calibrated target poses, then validates them before execution.</text>
+
+  <path class="flow" d="M500 218 V248"/>
+  <path class="flow" d="M500 348 V378"/>
+  <path class="flow" d="M500 478 V508"/>
+  <path class="flow" d="M500 608 V638"/>
+  <path class="flow" d="M500 738 V768"/>
+
+  <g transform="translate(90 118)">
+    <rect class="box" width="820" height="100" rx="12"/>
+    <text x="28" y="31" class="step">01 · CAPTURE</text>
+    <text x="28" y="62" class="label">RealSense depth and color data</text>
+    <text x="430" y="50" class="copy">RealSense SDK captures aligned depth and color.</text>
+    <text x="430" y="72" class="copy">The depth frame becomes a live 3D point cloud.</text>
+  </g>
+
+  <g transform="translate(90 248)">
+    <rect class="box" width="820" height="100" rx="12"/>
+    <text x="28" y="31" class="step">02 · PREPARE</text>
+    <text x="28" y="62" class="label">Filter and describe the surface</text>
+    <text x="430" y="50" class="copy">Depth limits and voxel downsampling reduce noise.</text>
+    <text x="430" y="72" class="copy">PCL estimates boundaries and surface normals.</text>
+  </g>
+
+  <g transform="translate(90 378)">
+    <rect class="box" width="820" height="100" rx="12"/>
+    <text x="28" y="31" class="step">03 · PLAN</text>
+    <text x="28" y="62" class="label">Slice the cloud into path rows</text>
+    <text x="430" y="50" class="copy">A plane sweeps across the object to extract rows.</text>
+    <text x="430" y="72" class="copy">Alternating direction creates a continuous path.</text>
+  </g>
+
+  <g transform="translate(90 508)">
+    <rect class="box" width="820" height="100" rx="12"/>
+    <text x="28" y="31" class="step">04 · CALIBRATE</text>
+    <text x="28" y="62" class="label">Transform camera points to the robot</text>
+    <text x="430" y="50" class="copy">Checkerboard calibration maps camera coordinates</text>
+    <text x="430" y="72" class="copy">into the robot-base coordinate frame.</text>
+  </g>
+
+  <g transform="translate(90 638)">
+    <rect class="box" width="820" height="100" rx="12"/>
+    <text x="28" y="31" class="step">05 · TRANSFER</text>
+    <text x="28" y="62" class="label">Send poses over TCP/IP</text>
+    <text x="430" y="50" class="copy">TCP/IP sends each target position and tool direction</text>
+    <text x="430" y="72" class="copy">to the C# motion-control application.</text>
+  </g>
+
+  <g transform="translate(90 768)">
+    <rect class="box" width="820" height="100" rx="12"/>
+    <text x="28" y="31" class="step">06 · VALIDATE AND EXECUTE</text>
+    <text x="28" y="62" class="label">V-REP preview, then MCCL motion</text>
+    <text x="430" y="50" class="copy">V-REP checks the path before MCCL commands</text>
+    <text x="430" y="72" class="copy">move the physical 6-DoF robot.</text>
+  </g>
+
+  <path d="M500 868 V892 M500 892 H285 V898 M500 892 H715 V898" fill="none" stroke="#64748b" stroke-width="2.5"/>
+  <rect x="160" y="898" width="250" height="30" rx="15" fill="#dbeafe"/>
+  <text x="285" y="919" text-anchor="middle" class="copy" fill="#1d4ed8">Camera-guided weld inspection</text>
+  <rect x="590" y="898" width="250" height="30" rx="15" fill="#ccfbf1"/>
+  <text x="715" y="919" text-anchor="middle" class="copy" fill="#0f766e">Spray-painting path test</text>
+</svg>

@@ -1,57 +1,74 @@
-[[featured]]
+[[carousel]]
+page = "posts/post_11"
+label = "Real-Time Motion Control"
+summary = "C++ EtherCAT motion-control platform unifying 84+ devices, expanding motion-profile compatibility by ~20%, and improving customer adoption through faster device onboarding."
+
+[[carousel]]
 page = "posts/post_09"
 title = "Quadruped Locomotion & Control Platform"
 label = "Legged Robotics"
 summary = "Torque-controlled quadruped locomotion platform with EtherCAT/RS485/LCM motor interfaces, sub-ms system latency, <10 ms communication, and 6+ hour validation."
 
-[[featured]]
-page = "posts/post_10"
-title = "Bio-Inspired Bionic Panda Robot"
-label = "Bio-Inspired Robotics"
-summary = "Bio-inspired quadruped behavior system for adaptive movement, climbing, balance recovery, and autonomous behavior selection, validated through 1+ hour continuous operation and simulation-informed control."
+[[carousel]]
+page = "posts/post_08"
+label = "Autonomous Mobile Robots"
+summary = "ROS/ROS2 AMR platform with system integration across ROS2 navigation, EtherCAT actuation, odometry, and semantic mapping."
 
-[[featured]]
+[[carousel]]
 page = "posts/post_12"
 title = "Reliable Pick-and-Place with ROS 2 and MoveIt 2"
 label = "Motion Planning & Manipulation"
 summary = "Collision-aware manipulation pipeline for a custom bionic panda robot, covering MoveIt configuration, trajectory execution, robust grasp planning, upper-body collision modeling, and task-level reachability testing."
 
-[[featured]]
-page = "posts/post_11"
-label = "Real-Time Motion Control"
-summary = "C++ EtherCAT motion-control platform unifying 84+ devices, expanding motion-profile compatibility by ~20%, and improving customer adoption through faster device onboarding."
-
-[[featured]]
-page = "posts/post_08"
-label = "Autonomous Mobile Robots"
-summary = "ROS/ROS2 AMR platform with system integration across ROS2 navigation, EtherCAT actuation, odometry, and semantic mapping."
-
-[[featured]]
+[[carousel]]
 page = "posts/post_06"
 label = "Industrial AI Vision"
 summary = "Industrial AI sorting system using YOLOv4, GPU inference, conveyor tracking, and delta robot picking, reaching up to 97% accuracy, ~21 FPS, and ~60 cycles/min."
 
-[[featured]]
+[[categories]]
+name = "Control & Robot Platforms"
+description = "Robot platforms and control systems where hardware integration, deterministic behavior, and validation matter."
+
+[[categories.projects]]
+page = "posts/post_10"
+title = "Bio-Inspired Bionic Panda Robot"
+label = "Bio-Inspired Robotics"
+summary = "Adaptive locomotion, climbing, balance recovery, and autonomous behavior selection with simulation-informed control."
+
+[[categories.projects]]
+page = "posts/post_03"
+label = "Servo Optimization"
+summary = "Automated servo tuning and control optimization for faster commissioning and more repeatable machine performance."
+
+[[categories]]
+name = "Manipulation & Perception"
+description = "Systems that turn visual information and planning into reliable physical robot actions."
+
+[[categories.projects]]
 page = "posts/post_05"
 label = "Robotic Manipulation"
 summary = "AI grasping system validated on physical robot experiments with 1.5M+ augmented samples, 91.5% CNN accuracy, 94% grasp success, and ~10x faster inference."
 
-[[more]]
+[[categories.projects]]
 page = "posts/post_04"
 label = "Vision-Guided Control"
+summary = "Robot controller and vision integration for detection, coordinate transformation, and guided manipulation workflows."
 
-[[more]]
-page = "posts/post_03"
-label = "Servo Optimization"
-
-[[more]]
+[[categories.projects]]
 page = "posts/post_01"
 label = "Path Planning"
+summary = "Automated robot paths generated from point-cloud geometry and exported to industrial motion-control systems."
 
-[[more]]
+[[categories]]
+name = "Applied Automation"
+description = "Practical automation concepts that improve programming, operation, and real-world system usability."
+
+[[categories.projects]]
 page = "posts/post_02"
 label = "AR/VR Teaching"
+summary = "An intuitive AR/VR teaching workflow designed to reduce the effort required to program industrial robot tasks."
 
-[[more]]
+[[categories.projects]]
 page = "posts/post_07"
 label = "Mechatronics"
+summary = "A closed-loop mechatronic tracking system combining sensing, control, and precision antenna positioning."

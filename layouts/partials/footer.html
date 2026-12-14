@@ -1,0 +1,5 @@
+{{- if site.Params.footer.enable -}}
+  <footer class="site-footer">
+    <p>&copy; {{ now.Year }} {{ site.Params.author.name | default site.Title }}</p>
+  </footer>
+{{- end -}}

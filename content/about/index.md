@@ -20,7 +20,7 @@ title = 'About me'
           <i class="fas fa-diagram-project" aria-hidden="true"></i>
           <span>View Projects</span>
         </a>
-        <a class="about-button about-button-primary" href="mailto:adgaona7@gmail.com">
+        <a class="about-button" href="mailto:adgaona7@gmail.com">
           <i class="fas fa-envelope" aria-hidden="true"></i>
           <span>Email me</span>
         </a>
@@ -210,11 +210,11 @@ title = 'About me'
         <span>Download CV</span>
       </a>
       <a class="about-contact-button" href="https://www.linkedin.com/in/andresgaona7" rel="noopener noreferrer me" target="_blank">
-        <i class="fab fa-linkedin" aria-hidden="true"></i>
+        <span class="social-logo social-logo-linkedin" aria-hidden="true"></span>
         <span>LinkedIn</span>
       </a>
       <a class="about-contact-button" href="https://github.com/andresgaona7" rel="noopener noreferrer me" target="_blank">
-        <i class="fab fa-github" aria-hidden="true"></i>
+        <span class="social-logo social-logo-github" aria-hidden="true"></span>
         <span>GitHub</span>
       </a>
       <a class="about-contact-button" href="/posts/">

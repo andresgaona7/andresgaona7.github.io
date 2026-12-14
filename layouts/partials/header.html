@@ -1,0 +1,27 @@
+<header class="site-header" id="site-header">
+  <div class="header-wrapper">
+    <div class="header-title">
+      <a href="{{ site.Home.RelPermalink }}" title="{{ site.Title }}">
+        {{ site.Params.header.title.name | default site.Title }}
+      </a>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation" data-menu-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="site-menu" aria-label="Main navigation" data-site-menu>
+      <div class="menu-inner">
+        {{- range site.Menus.main -}}
+          {{- $url := .URL | relURL -}}
+          {{- with .Page }}{{ $url = .RelPermalink }}{{ end -}}
+          {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (eq $.RelPermalink $url) -}}
+          {{- if and (eq .Identifier "posts") (hasPrefix $.RelPermalink "/posts/") }}{{ $active = true }}{{ end -}}
+          <a class="menu-item{{ if $active }} active{{ end }}" href="{{ $url }}"{{ if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ .Name }}</a>
+        {{- end -}}
+        <span class="menu-item delimiter" aria-hidden="true"></span>
+        <button class="menu-item theme-switch" type="button" title="Switch theme" aria-label="Switch between light and dark themes" data-theme-switch>
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

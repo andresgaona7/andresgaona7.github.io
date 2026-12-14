@@ -1,5 +1,5 @@
 {{- define "title" }}
-    {{- with .Title -}}{{ . }}{{- else -}}{{ .Data.Term | default .Section }}{{- end }} - {{ .Site.Title -}}
+    {{- with .Title -}}{{ . }}{{- else -}}{{ .Data.Term | default .Section }}{{- end }} — {{ .Site.Title -}}
 {{- end -}}
 
 {{- define "content" -}}

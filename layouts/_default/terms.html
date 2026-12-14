@@ -1,0 +1,14 @@
+{{- define "title" }}{{ .Title }} — {{ site.Title }}{{ end -}}
+{{- define "content" -}}
+  <div class="page archive taxonomy-page">
+    <header class="archive-header">
+      <p class="archive-kicker">Browse the portfolio</p>
+      <h1>{{ .Title }}</h1>
+    </header>
+    <div class="term-grid">
+      {{- range .Data.Terms.Alphabetical -}}
+        <a class="term-card" href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span><strong>{{ .Count }}</strong></a>
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}

@@ -1,0 +1,25 @@
+{{- $src := .Src -}}
+{{- $url := $src | relURL -}}
+{{- $width := .Width -}}
+{{- $height := .Height -}}
+{{- with .Resources -}}
+  {{- with .GetMatch $src -}}
+    {{- $url = .RelPermalink -}}
+    {{- if ne .MediaType.SubType "svg" -}}
+      {{- $width = $width | default .Width -}}
+      {{- $height = $height | default .Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with resources.Get $src -}}
+  {{- $url = .RelPermalink -}}
+  {{- if ne .MediaType.SubType "svg" -}}
+    {{- $width = $width | default .Width -}}
+    {{- $height = $height | default .Height -}}
+  {{- end -}}
+{{- end -}}
+{{- $alt := .Alt | default .Title | default "" -}}
+{{- $loading := .Loading | default "lazy" -}}
+{{- if .Linked }}<a class="lightgallery" href="{{ $url }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ end -}}
+<img{{ with .Class }} class="{{ . }}"{{ end }} src="{{ $url }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async">
+{{- if .Linked }}</a>{{ end -}}

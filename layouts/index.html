@@ -1,5 +1,4 @@
 {{- define "content" -}}
-    {{- $params := .Scratch.Get "params" -}}
     {{- $profile := .Site.Params.home.profile -}}
     {{- $posts := .Site.Params.home.posts -}}
     {{- $homeProjects := .Site.Data.home_projects -}}
@@ -7,28 +6,23 @@
     <div class="page home custom-home"{{ if ne $posts.enable false }} data-home="posts"{{ end }}>
         <section class="home-banner" aria-label="Profile introduction">
             <div class="home-banner-content">
-                <h1 class="home-banner-title">Andrés Gaona</h1>
+                <p class="home-banner-kicker">Andrés Gaona <span aria-hidden="true">/</span> Robotics R&amp;D Engineer</p>
+                <h1 class="home-banner-title">Robotics systems,<br><span>built from the motor up.</span></h1>
                 {{- with $profile.subtitle -}}
                     <div class="home-banner-subtitle">
-                        {{- if $profile.typeit -}}
-                            {{- $id := dict "Content" . "Scratch" $.Scratch | partial "function/id.html" -}}
-                            <div id="{{ $id }}" class="typeit"></div>
-                            {{- dict $id (slice $id) | dict "typeitMap" | merge ($.Scratch.Get "this") | $.Scratch.Set "this" -}}
-                        {{- else -}}
-                            {{- . | safeHTML -}}
-                        {{- end -}}
+                        {{- . | safeHTML -}}
                     </div>
                 {{- end -}}
                 <div class="home-banner-links" aria-label="Profile links">
                     <div class="home-banner-socials">
                     {{- with .Site.Params.social.GitHub -}}
                         <a class="home-banner-link home-banner-link-icon" href="https://github.com/{{ . }}" rel="noopener noreferrer me" target="_blank" aria-label="GitHub">
-                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span class="social-logo social-logo-github" aria-hidden="true"></span>
                         </a>
                     {{- end -}}
                     {{- with .Site.Params.social.LinkedIn -}}
                         <a class="home-banner-link home-banner-link-icon" href="https://www.linkedin.com/in/{{ . }}" rel="noopener noreferrer me" target="_blank" aria-label="LinkedIn">
-                            <i class="fab fa-linkedin" aria-hidden="true"></i>
+                            <span class="social-logo social-logo-linkedin" aria-hidden="true"></span>
                         </a>
                     {{- end -}}
                     </div>
@@ -36,40 +30,49 @@
                         <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
                         <span>Download CV</span>
                     </a>
-                    <a class="home-banner-link home-banner-link-primary" href="mailto:adgaona7@gmail.com">
+                    <a class="home-banner-link" href="mailto:adgaona7@gmail.com">
                         <i class="fas fa-envelope" aria-hidden="true"></i>
                         <span>Email me</span>
                     </a>
                 </div>
+                <p class="home-banner-note"><span aria-hidden="true"></span> Based in Taiwan · Building real-world robotics</p>
             </div>
             <div class="home-banner-media">
                 <div class="home-banner-avatar">
-                    {{- dict "Src" "images/avatar.webp" "Alt" "Andrés Gaona" "Class" "home-banner-image" | partial "plugin/img.html" -}}
+                    {{- dict "Src" "images/avatar.webp" "Alt" "Andrés Gaona" "Class" "home-banner-image" "Loading" "eager" | partial "plugin/img.html" -}}
                 </div>
             </div>
         </section>
 
-        {{- with $homeProjects.featured -}}
+        {{- with $homeProjects.carousel -}}
             <section class="home-projects home-projects-featured" aria-labelledby="featured-projects-title">
                 <div class="home-section-header">
-                    <h2 id="featured-projects-title">Featured Robotics Projects</h2>
-                    <p>Selected robotics systems demonstrating real-time control, autonomy, industrial deployment, and AI-enabled perception.</p>
+                    <p class="home-section-kicker">Selected work</p>
+                    <div class="home-section-heading-row">
+                        <h2 id="featured-projects-title">Robotics in the real world</h2>
+                        <a href="/posts/">View all projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                    <p>Control, autonomy, and perception projects built for real hardware—not just the lab bench.</p>
                 </div>
-                <div class="home-project-grid home-project-grid-featured">
-                    {{- range $index, $item := . -}}
+                {{- $carouselProjects := . -}}
+                <div class="home-project-carousel" data-project-carousel aria-roledescription="carousel" aria-label="Featured robotics projects">
+                    <div class="home-project-carousel-viewport">
+                        <div class="home-project-carousel-track" data-carousel-track>
+                    {{- range $index, $item := $carouselProjects -}}
                         {{- $project := $.Site.GetPage .page -}}
                         {{- if $project -}}
                             {{- $cardTitle := .title | default $project.Title -}}
                             {{- $cardSummary := .summary | default ($project.Summary | plainify) -}}
                             {{- $cardLabel := .label -}}
                             {{- $image := $project.Params.featuredimagepreview | default $project.Params.featuredimage -}}
-                            <article class="home-project-card home-project-card-featured{{ if lt $index 2 }} home-project-card-lead{{ end }}">
+                            <article class="home-project-card home-project-slide" data-carousel-slide aria-roledescription="slide" aria-label="{{ add $index 1 }} of {{ len $carouselProjects }}">
                                 {{- with $image -}}
                                     <a class="home-project-image" href="{{ $project.RelPermalink }}" aria-label="{{ $cardTitle }}">
                                         {{- dict "Src" . "Title" $cardTitle "Resources" $project.Resources | partial "plugin/img.html" -}}
                                     </a>
                                 {{- end -}}
                                 <div class="home-project-body">
+                                    <span class="home-project-index" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
                                     {{- with $cardLabel -}}
                                         <div class="home-project-kicker">{{ . }}</div>
                                     {{- end -}}
@@ -83,35 +86,61 @@
                             </article>
                         {{- end -}}
                     {{- end -}}
+                        </div>
+                    </div>
+                    <div class="home-project-carousel-controls">
+                        <button type="button" class="home-carousel-button" data-carousel-prev aria-label="Previous featured project">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <div class="home-carousel-progress" aria-live="polite" aria-atomic="true">
+                            <span data-carousel-current>01</span><span aria-hidden="true"> / </span><span>{{ printf "%02d" (len $carouselProjects) }}</span>
+                        </div>
+                        <div class="home-carousel-dots" aria-label="Choose a featured project">
+                            {{- range $index, $item := $carouselProjects -}}
+                                <button type="button" data-carousel-dot aria-label="Show featured project {{ add $index 1 }}"{{ if eq $index 0 }} aria-current="true"{{ end }}></button>
+                            {{- end -}}
+                        </div>
+                        <button type="button" class="home-carousel-button" data-carousel-next aria-label="Next featured project">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
             </section>
         {{- end -}}
 
-        {{- with $homeProjects.more -}}
-            <section class="home-projects home-projects-more" aria-labelledby="more-projects-title">
+        {{- with $homeProjects.categories -}}
+            <section class="home-projects home-project-categories" aria-labelledby="more-projects-title">
                 <div class="home-section-header">
-                    <h2 id="more-projects-title">More Robotics Projects</h2>
+                    <div class="home-section-heading-row">
+                        <h2 id="more-projects-title">More robotics projects</h2>
+                        <a href="/posts/">Browse the full archive <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
                 </div>
-                <div class="home-project-grid home-project-grid-more">
+                <div class="home-project-grid home-category-grid home-more-project-grid">
                     {{- range . -}}
-                        {{- $project := $.Site.GetPage .page -}}
-                        {{- if $project -}}
-                            {{- $cardTitle := .title | default $project.Title -}}
-                            {{- $cardLabel := .label -}}
-                            {{- $image := $project.Params.featuredimagepreview | default $project.Params.featuredimage -}}
-                            <article class="home-project-card home-project-card-compact">
-                                {{- with $image -}}
-                                    <a class="home-project-image" href="{{ $project.RelPermalink }}" aria-label="{{ $cardTitle }}">
-                                        {{- dict "Src" . "Title" $cardTitle "Resources" $project.Resources | partial "plugin/img.html" -}}
-                                    </a>
-                                {{- end -}}
-                                <div class="home-project-body">
-                                    {{- with $cardLabel -}}
-                                        <div class="home-project-kicker">{{ . }}</div>
+                        {{- range .projects -}}
+                                    {{- $project := $.Site.GetPage .page -}}
+                                    {{- if $project -}}
+                                        {{- $cardTitle := .title | default $project.Title -}}
+                                        {{- $cardSummary := .summary | default ($project.Summary | plainify) -}}
+                                        {{- $cardLabel := .label -}}
+                                        {{- $image := $project.Params.featuredimagepreview | default $project.Params.featuredimage -}}
+                                        <article class="home-project-card home-project-card-category">
+                                            {{- with $image -}}
+                                                <a class="home-project-image" href="{{ $project.RelPermalink }}" aria-label="{{ $cardTitle }}">
+                                                    {{- dict "Src" . "Title" $cardTitle "Resources" $project.Resources | partial "plugin/img.html" -}}
+                                                </a>
+                                            {{- end -}}
+                                            <div class="home-project-body">
+                                                {{- with $cardLabel -}}<div class="home-project-kicker">{{ . }}</div>{{- end -}}
+                                                <h3><a href="{{ $project.RelPermalink }}">{{ $cardTitle }}</a></h3>
+                                                <p>{{ $cardSummary }}</p>
+                                                <a class="home-project-link" href="{{ $project.RelPermalink }}">
+                                                    <span>View project</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                                </a>
+                                            </div>
+                                        </article>
                                     {{- end -}}
-                                    <h3><a href="{{ $project.RelPermalink }}">{{ $cardTitle }}</a></h3>
-                                </div>
-                            </article>
                         {{- end -}}
                     {{- end -}}
                 </div>
@@ -134,13 +163,13 @@
                 </a>
                 {{- with .Site.Params.social.LinkedIn -}}
                     <a class="home-contact-button" href="https://www.linkedin.com/in/{{ . }}" rel="noopener noreferrer me" target="_blank">
-                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                        <span class="social-logo social-logo-linkedin" aria-hidden="true"></span>
                         <span>LinkedIn</span>
                     </a>
                 {{- end -}}
                 {{- with .Site.Params.social.GitHub -}}
                     <a class="home-contact-button" href="https://github.com/{{ . }}" rel="noopener noreferrer me" target="_blank">
-                        <i class="fab fa-github" aria-hidden="true"></i>
+                        <span class="social-logo social-logo-github" aria-hidden="true"></span>
                         <span>GitHub</span>
                     </a>
                 {{- end -}}
@@ -155,7 +184,7 @@
         {{- if .Content -}}
             <div class="single">
                 <div class="content" id="content">
-                    {{- dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
+                    {{- .Content -}}
                 </div>
             </div>
         {{- end -}}

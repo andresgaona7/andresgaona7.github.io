@@ -1,0 +1,9 @@
+{{- with .Paginator -}}
+  {{- if gt .TotalPages 1 -}}
+    <nav class="pagination" aria-label="Pagination">
+      {{- with .Prev }}<a href="{{ .URL }}" rel="prev">Previous</a>{{ end -}}
+      <span>Page {{ .PageNumber }} of {{ .TotalPages }}</span>
+      {{- with .Next }}<a href="{{ .URL }}" rel="next">Next</a>{{ end -}}
+    </nav>
+  {{- end -}}
+{{- end -}}

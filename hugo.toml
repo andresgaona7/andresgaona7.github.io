@@ -1,5 +1,5 @@
-theme = "LoveIt"
-title = "AG website"
+title = "Andrés Gaona — Robotics R&D Engineer"
+languageCode = "en"
 ignoreErrors = [
 "error-remote-getjson",
 "error-missing-instagram-accesstoken"
@@ -44,6 +44,7 @@ url = "/andres-gaona-cv.pdf"
 [params]
 defaultTheme = "light"
 title = "Andres Gaona"
+description = "Robotics R&D engineer building real-time systems across motion control, legged robots, autonomous mobile robots, and manipulation."
 
 
 [params.author]
@@ -59,7 +60,7 @@ mobileMode = "auto"
 
 [params.header.title]
 logo = ""
-name = ""
+name = "Andrés Gaona"
 pre = ""
 post = ""
 typeit = false
@@ -93,10 +94,6 @@ disclaimer = ""
 enable = true
 paginate = 6
 defaultHiddenFromHomePage = false
-
-
-[params.page.library]
-js = ["js/two-state-theme.js"]
 
 
 [params.social]

@@ -1,0 +1,4 @@
+<figure class="project-media">
+  {{- dict "Src" .Destination "Alt" .Text "Title" .Title "Resources" .Page.Resources "Linked" true | partial "plugin/img.html" -}}
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end -}}
+</figure>

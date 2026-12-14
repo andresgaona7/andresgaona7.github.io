@@ -6,9 +6,10 @@ This repository contains the Hugo source for Andres Gaona's robotics portfolio a
 
 - `content/`: editable Hugo pages and posts.
 - `assets/`: optimized images and videos used by the site.
+- `layouts/`: site-owned Hugo templates for the shared shell, homepage, archives, and project pages.
 - `project_sources/`: source notes and project writeups used to prepare portfolio posts.
 - `scripts/`: local maintenance scripts, including media conversion tools.
-- `themes/LoveIt/`: vendored Hugo theme.
+- `themes/LoveIt/`: legacy vendored theme retained for reference; it is no longer loaded by Hugo.
 - `public/`: generated Hugo output currently kept in the repository.
 
 ## Editing Workflow

@@ -1,0 +1,19 @@
+{{- $src := .Get "src" -}}
+{{- $video := resources.Get $src -}}
+{{- if not $video -}}
+  {{- errorf "project-video: asset %q was not found" $src -}}
+{{- end -}}
+{{- $posterURL := "" -}}
+{{- with .Get "poster" -}}
+  {{- $poster := resources.Get . -}}
+  {{- if $poster -}}
+    {{- $posterURL = $poster.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<figure class="project-media">
+  <video controls playsinline preload="metadata"{{ with $posterURL }} poster="{{ . }}"{{ end }}>
+    <source src="{{ $video.RelPermalink }}" type="{{ $video.MediaType.Type }}">
+    Your browser does not support embedded video.
+  </video>
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end -}}
+</figure>

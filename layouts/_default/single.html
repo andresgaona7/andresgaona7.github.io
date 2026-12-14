@@ -1,0 +1,7 @@
+{{- define "title" }}{{ .Title }} — {{ site.Title }}{{ end -}}
+{{- define "content" -}}
+  <article class="page single special">
+    {{- if not (eq .Section "about") }}<h1 class="single-title">{{ .Title }}</h1>{{ end -}}
+    <div class="content" id="content">{{ .Content }}</div>
+  </article>
+{{- end -}}

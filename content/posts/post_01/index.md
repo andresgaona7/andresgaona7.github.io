@@ -1,9 +1,10 @@
 ---
-title: Robotic Arm Automatic Path Generation Technology
+title: From Point Clouds to Automatic Robot Paths
+subtitle: Turning a 3D scan into a surface-following motion program
 date: 2026-01-26T19:25:15+08:00
 weight: 90
 author: Andrés Gaona
-featuredImage: post_01/cover.webp
+featuredImage: post_01/cover-authentic.webp
 categories:
   - Robotics
 tags:
@@ -14,86 +15,106 @@ tags:
 draft: false
 ---
 
-Automated path generation using point cloud data with MCCL-compatible motion output, reducing robot programming time.
+This prototype turns a 3D scan into a path for a 6-DoF industrial robot. I built it during my first three to four months on the project to support two surface-following tasks: camera-based weld inspection and spray painting.
 
 <!--more-->
 
-## 📌 Overview and Challenges
+## The problem in plain language
 
-Industrial robotic automation often suffers from:
+Inspection and painting over a curved part can require hundreds of closely spaced robot positions. Teaching every position with a handheld controller is slow, and a change in the part can mean teaching the path again.
 
-- ⏱️ **Long programming and commissioning time**  
-- 👷 **High dependence on expert operators**
-- 🔄 **Low adaptability to changes in geometry or task variation**
+This prototype takes a different approach: **scan the surface, calculate the path, check it in simulation, and send it to the robot**.
 
-This project tackles these limitations by building an **automated pipeline** that generates optimal robot motion paths **directly from 3D point cloud data**, eliminating the need for manual teach-pendant programming.
+## What is a point cloud?
 
-➡️ The core objective was to **automate path planning**, **enable rapid program generation**, and ensure **compatibility with existing industrial motion control libraries (e.g. MCCL)**.
+A RealSense depth camera does not see a solid 3D model. It returns thousands of measured points. Together, those points form a *point cloud*: a rough digital copy of the visible surface.
 
----
+![A reconstructed point cloud containing objects with different sizes and surface shapes](post_01/pointcloud-reconstruction.webp "A depth-camera recording reconstructed as a 3D point cloud. The gaps and rough edges show the real sensor data rather than an ideal CAD model.")
 
-## 🧠 What the System Does
+Before planning can start, the software removes points outside the selected depth range and applies voxel downsampling to reduce the data to a manageable density. These controls matter because real scans contain noise, missing areas, and background surfaces.
 
-This system transforms raw 3D perception into executable robot programs through several automated stages:
+## How the system works
 
-### 🎯 Point Cloud–Based Path Generation
+![Six-stage architecture from RealSense capture through calibrated robot execution](post_01/pipeline.svg "The project architecture: capture, prepare, plan, calibrate, transfer, and execute.")
 
-- Acquired dense 3D surface data using vision sensors from real workpieces
-- Processed and segmented point cloud data to extract meaningful geometry
-- Applied slicing-based algorithms to generate **continuous and task-specific paths**
+The central idea is a **slicer algorithm**. Imagine moving a flat sheet through the scanned object. Where that sheet intersects the surface, the algorithm estimates the boundary and selects a row of points. Repeating the operation produces the parallel passes needed for a surface task.
 
-### 🔌 Controller-Level Integration
+### The main technical challenge
 
-- Exported generated paths into **MCCL-compatible motion programs**
-- Enabled direct execution on industrial robotic arms without offline manual editing
-- Eliminated traditional teach-pendant and post-processing steps
+The difficult part was not simply displaying the point cloud. It was deciding which measured points belonged to a usable trajectory and which points came from another surface, a gap, or background noise. The path also had to remain ordered so that what looked correct on the screen would translate into sensible robot motion.
 
-### 🤖 Motion Execution Support
+The preserved implementation handles this as a sequence: isolate a narrow band around the slicing plane, estimate its surface boundary, project the candidates onto the working plane, trace the connected boundary points, and discard candidates that fall outside the trajectory. Every second pass is reversed so the robot can continue in a back-and-forth pattern instead of returning to the same side after each row.
 
-- Provided low-level motion control and smooth trajectory execution
-- Supported communication with operator HMI for operation and monitoring
+In brief: **select the band → keep its connected boundary → sample the path → reverse every second pass**.
 
-![1](post_01/img1.webp)
+[Download the sanitized slicer sample](/downloads/point-cloud-slicer-sample.zip). It is a small educational reconstruction of the preserved prototype, without camera drivers, organization-specific configuration, networking, or robot-control commands.
 
-This end-to-end pipeline turns vision input into real robot movement, enabling automation where manual programming was once required.
+The operator can adjust:
 
----
+- the part of the scan that should be used;
+- the distance between neighboring passes;
+- the direction of the slicing plane; and
+- the point density used to describe the path.
 
-## 🛠️ Contributions
+PCL estimates surface normals so the camera or spray tool can remain oriented toward the part. Consecutive rows are stored in alternating directions—left to right, then right to left—to avoid unnecessary travel back to the start of each pass.
 
-The project delivered several technical innovations spanning perception, planning, and industrial deployment:
+I calibrated the camera using a checkerboard, then transformed the selected points from the camera coordinate frame into the robot-base frame. Each result becomes a target pose: a position plus the direction in which the tool should face. The perception application sends these poses over TCP/IP to a C# motion-control application, which issues position commands through MCCL.
 
-- ✨ **Automatic Path Generation from Point Clouds**  
-  Designed and implemented algorithms that convert 3D geometric data into continuous, optimized robotic motion paths.
+![A generated path shown as green points over the measured white surface](post_01/generated-path.webp "Green points mark the generated robot path on the measured surface. The same scene also shows the simulator and the path-generation controls.")
 
-![1](post_01/img2.webp)
+## From calculation to robot motion
 
-- 🔗 **Industrial Controller Compatibility (MCCL)**  
-  Ensured the generated paths are directly executable on MCCL-based motion control systems used in real industrial robots — no offline editing needed.
+Simulation in V-REP provides a safety check before moving the physical arm. It makes it possible to inspect the robot posture, path order, and reachable workspace. The demonstration then shows the generated path in the point-cloud viewer, the simulated motion, and the real robot executing the task.
 
-- 🤖 **Fully Automated Vision-to-Motion Pipeline**  
-  Built a unified system that integrates perception, planning, and motion execution into a single deployable workflow.
+{{< project-video src="post_01/path-execution-clean.mp4" poster="post_01/cover-authentic.webp" caption="A short extract from the project recording, showing the generated points, simulated motion, and physical robot side by side." >}}
 
----
+## Two tested applications
 
-# 📊 Results and Impact
+### Camera-guided weld inspection
 
-This work produced measurable improvements and demonstrated real industrial value:
+The robot moved a camera along a path generated over welded areas. The system positioned the camera; a human operator reviewed the imagery for the actual inspection. It did **not** perform automatic defect detection.
 
-- 🧠 **True End-to-End Automation**  
-  The full pipeline — from vision sensing to motion execution — runs automatically, removing manual steps.
+### Spray painting
 
-- ⏱️ **Significant Reduction in Setup Time**  
-  Tasks that previously took hours of expert programming are now generated in minutes.
+The robot followed generated paths over simple objects with curved bodies. My work controlled the robot path, not spray triggering or paint-flow regulation. Complex shapes were outside the scope of this early prototype.
 
-- 🔄 **Enhanced Flexibility and Adaptability**  
-  The system adapts to changes in workpiece geometry without the need for reprogramming — improving uptime and responsiveness.
+## What the prototype demonstrated
 
-- 🤝 **Industrial Deployment Ready**  
-  With MCCL compatibility and robust motion control, the solution integrates cleanly into existing automation environments.
+- **Paths generated from measured geometry.** The planner worked from RealSense depth data rather than a manually prepared CAD path.
+- **Control over coverage.** Depth range, point-cloud density, pass spacing, and slicing direction could be adjusted for the task.
+- **A complete test loop.** The workflow connected perception, path generation, calibration, frame transformation, TCP/IP communication, simulation, MCCL motion control, and physical execution.
+- **Two physical demonstrations.** Both camera-guided weld inspection and spray-painting paths were tested on the robot.
 
-![1](post_01/img3.webp)
+![Path samples produced with different coverage areas and slicing directions](post_01/img3.webp "Examples of how the selected area and slicing direction change the generated path.")
 
----
+### Observed processing time
 
-# 🔗 Links
+In one recorded run, the path-generation dialog is visible at approximately 00:54.5 and the generated path appears at approximately 00:56.0—about **1.5 seconds** for that object and parameter set. This is an observation from the project recording, not a formal benchmark. Other objects could take a few seconds depending on their complexity, point density, pass spacing, and the selected parameters.
+
+Camera capture ran at the rate supported by the RealSense SDK. Because this was an early prototype, we did not formally measure teaching-time reduction, coverage accuracy, or tracking error.
+
+## How I built the system
+
+I developed the pipeline in stages, starting with camera acquisition and ending with an ordered path the robot could follow. The saved prototypes capture most of my work on **3D perception and path generation**, including the operator interface and the slicer algorithm.
+
+**RealSense capture → point-cloud preparation → surface slicing → path preview → path export**
+
+**Capture and preparation.** I used the RealSense SDK to acquire aligned depth and color images. OpenCV displayed the camera feed, while NumPy and PCL converted the measurements into a point cloud and removed data outside the selected working range.
+
+**Path generation.** The slicer was built around PCL operations exposed through `pclpy`. It estimated surface normals and boundaries, projected candidate points onto the working planes, and arranged the result into continuous back-and-forth passes.
+
+**Operator control.** I built a PyQt5 interface so the user could connect the camera, select the working area, change the depth limits and point density, choose a slicing direction, and preview the result before saving it.
+
+**Robot handoff.** The application exported the ordered points and normals together with `LIN`, `ARC`, and tool on/off commands. I checked the generated motion in V-REP, then sent the target poses over TCP/IP to a separate C# application that commanded the robot through MCCL.
+
+Alongside the main prototype, I also used smaller C++ experiments to test RealSense capture and direct PCL integration. The saved source is strongest on the perception and slicer side, which is why the downloadable sample focuses on the path-generation algorithm.
+
+## My contribution
+
+I was the main developer and ran the experiments. I owned the point-cloud processing, slicer and path-generation algorithms, checkerboard calibration, camera-to-robot frame transformation, TCP/IP data transfer, user interface, MCCL configuration, and implementation of the robot position commands.
+
+A mentor defined the initial algorithm requirements and taught me how to use the MCCL library; most of the physical hardware was already installed. Integrating the MCCL control board was my introduction to hard real-time motion systems and to the boundary between perception software and deterministic machine control.
+
+## Why it matters
+
+The useful result is not only a path on a screen. It is a repeatable way to move from real, imperfect depth data to verified robot motion. The project also connected several disciplines—3D perception, calibration, geometry, networking, simulation, and hard real-time control—inside one working prototype.

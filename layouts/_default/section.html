@@ -1,5 +1,5 @@
 {{- define "title" }}
-    {{- with .Title -}}{{ . }}{{- else -}}{{ .Params.Title | default (T .Section) | default .Section | dict "Some" | T "allSome" }}{{- end }} - {{ .Site.Title -}}
+    {{- .Title | default .Section }} — {{ .Site.Title -}}
 {{- end -}}
 
 {{- define "content" -}}
@@ -7,15 +7,17 @@
         {{- $homeProjects := .Site.Data.home_projects -}}
         {{- $projectLabels := dict -}}
         {{- $projectSummaries := dict -}}
-        {{- range $homeProjects.featured -}}
+        {{- range $homeProjects.carousel -}}
             {{- $projectLabels = merge $projectLabels (dict .page .label) -}}
             {{- $dataPage := .page -}}
             {{- with .summary -}}{{- $projectSummaries = merge $projectSummaries (dict $dataPage .) -}}{{- end -}}
         {{- end -}}
-        {{- range $homeProjects.more -}}
-            {{- $projectLabels = merge $projectLabels (dict .page .label) -}}
-            {{- $dataPage := .page -}}
-            {{- with .summary -}}{{- $projectSummaries = merge $projectSummaries (dict $dataPage .) -}}{{- end -}}
+        {{- range $homeProjects.categories -}}
+            {{- range .projects -}}
+                {{- $projectLabels = merge $projectLabels (dict .page .label) -}}
+                {{- $dataPage := .page -}}
+                {{- with .summary -}}{{- $projectSummaries = merge $projectSummaries (dict $dataPage .) -}}{{- end -}}
+            {{- end -}}
         {{- end -}}
 
         <div class="page archive projects-page">
@@ -73,7 +75,7 @@
     <div class="page archive">
         {{- /* Title */ -}}
         <h2 class="single-title animate__animated animate__pulse animate__faster">
-            {{- with .Title -}}{{ . }}{{- else -}}{{ .Params.Title | default (T .Section) | default .Section | dict "Some" | T "allSome" }}{{- end -}}
+            {{- .Title | default .Section -}}
         </h2>
 
         {{- /* Project archive */ -}}
