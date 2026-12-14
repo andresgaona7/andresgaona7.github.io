@@ -12,7 +12,7 @@ summary = "Torque-controlled quadruped locomotion platform with EtherCAT/RS485/L
 [[carousel]]
 page = "posts/post_08"
 label = "Autonomous Mobile Robots"
-summary = "ROS/ROS2 AMR platform with system integration across ROS2 navigation, EtherCAT actuation, odometry, and semantic mapping."
+summary = "A low-cost ROS robot co-built from scratch as a student, then the EtherCAT drive interface, teleoperation, and odometry for an industrial AMR."
 
 [[carousel]]
 page = "posts/post_12"

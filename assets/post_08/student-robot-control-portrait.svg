@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1234" viewBox="0 0 560 1234" role="img" aria-labelledby="title desc">
+  <title id="title">Control architecture of the student mobile robot</title>
+  <desc id="desc">Joystick commands and an ultrasonic sensor ring feed a reactive navigation node in ROS, which limits the commands. A control node sends speeds to Arduino boards that drive stepper motors and read encoders and a gyroscope, and an odometry node estimates the robot position.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .hw { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #0f766e; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="560" height="1234" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">How the student robot</text>
+  <text x="28" y="88" class="heading">decides where to move</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+  <path class="flow" d="M280 1019 V1047"/>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">INPUT · 01</text>
+    <text x="24" y="62" class="label">Joystick and sonar ring</text>
+    <text x="24" y="92" class="copy">The operator drives with a joystick,</text>
+    <text x="24" y="117" class="copy">while eight ultrasonic sensors watch</text>
+    <text x="24" y="142" class="copy">for obstacles all around the robot.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">ROS · 02</text>
+    <text x="24" y="62" class="label">Reactive navigation filter</text>
+    <text x="24" y="92" class="copy">A navigation node checks which sides</text>
+    <text x="24" y="117" class="copy">are blocked and limits the joystick</text>
+    <text x="24" y="142" class="copy">commands to directions that are free.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">ROS · 03</text>
+    <text x="24" y="62" class="label">Control node</text>
+    <text x="24" y="92" class="copy">The allowed command becomes a</text>
+    <text x="24" y="117" class="copy">linear and an angular speed, sent</text>
+    <text x="24" y="142" class="copy">over a serial link to the Arduinos.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="hw">ARDUINO · 04</text>
+    <text x="24" y="62" class="label">Drive the stepper motors</text>
+    <text x="24" y="92" class="copy">One board turns the speeds into</text>
+    <text x="24" y="117" class="copy">direction and timing; a second one</text>
+    <text x="24" y="142" class="copy">generates the motor step pulses.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="hw">ARDUINO · 05</text>
+    <text x="24" y="62" class="label">Read encoders and gyroscope</text>
+    <text x="24" y="92" class="copy">Wheel encoders and a gyroscope</text>
+    <text x="24" y="117" class="copy">report how far each wheel turned</text>
+    <text x="24" y="142" class="copy">and which way the robot faces.</text>
+  </g>
+
+  <g transform="translate(24 1049)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">ROS · 06</text>
+    <text x="24" y="62" class="label">Odometry</text>
+    <text x="24" y="92" class="copy">A differential-drive model turns</text>
+    <text x="24" y="117" class="copy">those readings into the robot's</text>
+    <text x="24" y="142" class="copy">position and heading on the floor.</text>
+  </g>
+</svg>
