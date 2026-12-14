@@ -37,8 +37,8 @@ summary = "Adaptive locomotion, climbing, balance recovery, and autonomous behav
 
 [[categories.projects]]
 page = "posts/post_03"
-label = "Servo Optimization"
-summary = "Automated servo tuning and control optimization for faster commissioning and more repeatable machine performance."
+label = "Auto-Tuning"
+summary = "A particle swarm tuner that found gantry synchronization gains and aligned optics from live sensor feedback."
 
 [[categories]]
 name = "Manipulation & Perception"

@@ -34,7 +34,7 @@ The operator wore an HTC Vive headset and used a tracked controller to trace a m
 
 The virtual path then passed to the real-robot controller over TCP/IP. MCCL handled the physical robot control. This separation kept the interactive VR environment on one side and the machine-control layer on the other.
 
-![Physical robot and Unity model shown at corresponding points over the workpiece](post_02/img4.webp "The physical and virtual robots following the same taught route over the workpiece.")
+![Operator in a VR headset beside the Unity view of the controller tracing a path over the workpiece](post_02/cover-operator.webp "Teaching in progress: the operator traces the route with a Vive controller while the Unity view shows the path forming over the workpiece. The camera at top left watches the real robot cell.")
 
 ## The main challenge: making two coordinate systems agree
 

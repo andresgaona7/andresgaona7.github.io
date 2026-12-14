@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1147" viewBox="0 0 560 1147" role="img" aria-labelledby="title desc">
+  <title id="title">Automatic tuning loop with particle swarm optimization</title>
+  <desc id="desc">Five steps repeat until the score converges: propose settings, run them on the machine, measure feedback, score the result, and update the swarm. The same loop tuned a gantry controller and aligned optics against a spectrometer.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .loop { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+      .pill { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor: middle; }
+      .pill-blue { fill: #1d4ed8; }
+      .pill-teal { fill: #0f766e; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .back { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+      .line { fill: none; stroke: #64748b; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="560" height="1147" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">One tuning loop,</text>
+  <text x="28" y="88" class="heading">two machines</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+  <path class="back" d="M522 941 H546 V201 H526"/>
+  <text x="546" y="571" class="loop" text-anchor="middle" transform="rotate(-90 546 571)" dy="-6">repeat</text>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">01 · PROPOSE</text>
+    <text x="24" y="62" class="label">The swarm suggests settings</text>
+    <text x="24" y="92" class="copy">Each particle is one candidate: two</text>
+    <text x="24" y="117" class="copy">controller gains for the gantry, or</text>
+    <text x="24" y="142" class="copy">three motor positions for the optics.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">02 · RUN</text>
+    <text x="24" y="62" class="label">Try them on the real machine</text>
+    <text x="24" y="92" class="copy">The gantry runs a 10-second sine</text>
+    <text x="24" y="117" class="copy">move; the optics move into position</text>
+    <text x="24" y="142" class="copy">and the spectrometer takes a reading.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">03 · MEASURE</text>
+    <text x="24" y="62" class="label">Read the sensor feedback</text>
+    <text x="24" y="92" class="copy">Encoder positions every millisecond,</text>
+    <text x="24" y="117" class="copy">or light counts at the chosen</text>
+    <text x="24" y="142" class="copy">wavelength.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">04 · SCORE</text>
+    <text x="24" y="62" class="label">Turn noisy data into one number</text>
+    <text x="24" y="92" class="copy">Filter the noise, ignore trials that</text>
+    <text x="24" y="117" class="copy">break the pattern, and reject</text>
+    <text x="24" y="142" class="copy">settings that drift toward instability.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">05 · UPDATE</text>
+    <text x="24" y="62" class="label">Move the swarm toward the best</text>
+    <text x="24" y="92" class="copy">Particles move toward their own and</text>
+    <text x="24" y="117" class="copy">the group's best result until the</text>
+    <text x="24" y="142" class="copy">score stops improving.</text>
+  </g>
+
+  <path class="line" d="M280 1019 V1045 M146 1045 H414 M146 1045 V1055 M414 1045 V1055"/>
+  <rect x="24" y="1055" width="244" height="64" rx="14" fill="#dbeafe"/>
+  <text x="146" y="1082" class="pill pill-blue">Gantry motor</text>
+  <text x="146" y="1106" class="pill pill-blue">synchronization</text>
+  <rect x="292" y="1055" width="244" height="64" rx="14" fill="#ccfbf1"/>
+  <text x="414" y="1082" class="pill pill-teal">Spectrometer-guided</text>
+  <text x="414" y="1106" class="pill pill-teal">optical alignment</text>
+</svg>
