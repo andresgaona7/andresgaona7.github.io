@@ -75,8 +75,8 @@ summary = "A robot trajectory taught with a VR controller, previewed on a Unity 
 
 [[categories.projects]]
 page = "posts/post_07"
-label = "Mechatronics"
-summary = "A closed-loop mechatronic tracking system combining sensing, control, and precision antenna positioning."
+label = "Satellite Tracking"
+summary = "SGP4 orbit prediction and antenna pointing angles for a satellite ground station, within 1° of online trackers and 2° of commercial software on a real antenna."
 
 [[categories.projects]]
 page = "posts/post_13"
