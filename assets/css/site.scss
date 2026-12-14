@@ -283,6 +283,12 @@ body[theme=dark] .theme-icon {
   margin: 0;
 }
 
+/* Tall, stacked diagrams (*-portrait.svg): full width on phones, capped on wide screens. */
+.single .content .project-media:has(img[src$="-portrait.svg"]) {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
 .single .content .project-media figcaption {
   margin-top: .55rem;
   color: var(--site-muted);

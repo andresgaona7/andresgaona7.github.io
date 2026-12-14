@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1047" viewBox="0 0 560 1047" role="img" aria-labelledby="title desc">
+  <title id="title">VR robot teaching and execution workflow</title>
+  <desc id="desc">Five stages connect an HTC Vive teaching motion to calibrated execution and measurement on a physical robot.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="560" height="1047" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">From a VR gesture</text>
+  <text x="28" y="88" class="heading">to measured robot motion</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">01 · TEACH</text>
+    <text x="24" y="62" class="label">Trace a route with HTC Vive</text>
+    <text x="24" y="92" class="copy">The tracked controller describes the</text>
+    <text x="24" y="117" class="copy">desired motion over the workpiece</text>
+    <text x="24" y="142" class="copy">inside the Unity environment.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">02 · CALIBRATE</text>
+    <text x="24" y="62" class="label">Align virtual and physical space</text>
+    <text x="24" y="92" class="copy">QR markers and Vive reference points</text>
+    <text x="24" y="117" class="copy">establish a shared origin, orientation,</text>
+    <text x="24" y="142" class="copy">and scale.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">03 · TRANSFER</text>
+    <text x="24" y="62" class="label">Send the mapped route over TCP/IP</text>
+    <text x="24" y="92" class="copy">The virtual application passes</text>
+    <text x="24" y="117" class="copy">trajectory data to the real-robot</text>
+    <text x="24" y="142" class="copy">controller.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">04 · EXECUTE</text>
+    <text x="24" y="62" class="label">Reproduce the route through MCCL</text>
+    <text x="24" y="92" class="copy">The physical robot follows the taught</text>
+    <text x="24" y="117" class="copy">motion while spraying water over the</text>
+    <text x="24" y="142" class="copy">test workpiece.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">05 · MEASURE</text>
+    <text x="24" y="62" class="label">Check the path and final position</text>
+    <text x="24" y="92" class="copy">Laser distance readings and physical</text>
+    <text x="24" y="117" class="copy">references verify the virtual-to-real</text>
+    <text x="24" y="142" class="copy">motion.</text>
+  </g>
+</svg>

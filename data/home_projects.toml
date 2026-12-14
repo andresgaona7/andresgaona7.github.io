@@ -65,8 +65,8 @@ description = "Practical automation concepts that improve programming, operation
 
 [[categories.projects]]
 page = "posts/post_02"
-label = "AR/VR Teaching"
-summary = "An intuitive AR/VR teaching workflow designed to reduce the effort required to program industrial robot tasks."
+label = "VR Teaching"
+summary = "A robot trajectory taught with a VR controller, previewed on a Unity digital twin, and reproduced on a physical robot."
 
 [[categories.projects]]
 page = "posts/post_07"

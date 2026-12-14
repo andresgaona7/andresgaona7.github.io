@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1332" viewBox="0 0 560 1332" role="img" aria-labelledby="title desc">
+  <title id="title">Point-cloud path generation and robot-control architecture</title>
+  <desc id="desc">Six stages connect a RealSense camera to inspection and painting experiments on a 6-axis robot.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .pill { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor: middle; }
+      .pill-blue { fill: #1d4ed8; }
+      .pill-teal { fill: #0f766e; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .line { fill: none; stroke: #64748b; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="560" height="1332" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">From depth data</text>
+  <text x="28" y="88" class="heading">to robot motion</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+  <path class="flow" d="M280 1019 V1047"/>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">01 · CAPTURE</text>
+    <text x="24" y="62" class="label">RealSense depth and color data</text>
+    <text x="24" y="92" class="copy">RealSense SDK captures aligned depth</text>
+    <text x="24" y="117" class="copy">and color. The depth frame becomes a</text>
+    <text x="24" y="142" class="copy">live 3D point cloud.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">02 · PREPARE</text>
+    <text x="24" y="62" class="label">Filter and describe the surface</text>
+    <text x="24" y="92" class="copy">Depth limits and voxel downsampling</text>
+    <text x="24" y="117" class="copy">reduce noise. PCL estimates boundaries</text>
+    <text x="24" y="142" class="copy">and surface normals.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">03 · PLAN</text>
+    <text x="24" y="62" class="label">Slice the cloud into path rows</text>
+    <text x="24" y="92" class="copy">A plane sweeps across the object to</text>
+    <text x="24" y="117" class="copy">extract rows. Alternating direction</text>
+    <text x="24" y="142" class="copy">creates a continuous path.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">04 · CALIBRATE</text>
+    <text x="24" y="62" class="label">Transform camera points to the robot</text>
+    <text x="24" y="92" class="copy">Checkerboard calibration maps camera</text>
+    <text x="24" y="117" class="copy">coordinates into the robot-base</text>
+    <text x="24" y="142" class="copy">coordinate frame.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">05 · TRANSFER</text>
+    <text x="24" y="62" class="label">Send poses over TCP/IP</text>
+    <text x="24" y="92" class="copy">TCP/IP sends each target position and</text>
+    <text x="24" y="117" class="copy">tool direction to the C# motion-control</text>
+    <text x="24" y="142" class="copy">application.</text>
+  </g>
+
+  <g transform="translate(24 1049)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">06 · VALIDATE AND EXECUTE</text>
+    <text x="24" y="62" class="label">V-REP preview, then MCCL motion</text>
+    <text x="24" y="92" class="copy">V-REP checks the path before MCCL</text>
+    <text x="24" y="117" class="copy">commands move the physical 6-DoF</text>
+    <text x="24" y="142" class="copy">robot.</text>
+  </g>
+
+  <path class="line" d="M280 1204 V1230 M146 1230 H414 M146 1230 V1240 M414 1230 V1240"/>
+  <rect x="24" y="1240" width="244" height="64" rx="14" fill="#dbeafe"/>
+  <text x="146" y="1267" class="pill pill-blue">Camera-guided</text>
+  <text x="146" y="1291" class="pill pill-blue">weld inspection</text>
+  <rect x="292" y="1240" width="244" height="64" rx="14" fill="#ccfbf1"/>
+  <text x="414" y="1267" class="pill pill-teal">Spray-painting</text>
+  <text x="414" y="1291" class="pill pill-teal">path test</text>
+</svg>

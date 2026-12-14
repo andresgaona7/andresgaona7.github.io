@@ -35,7 +35,7 @@ Before planning can start, the software removes points outside the selected dept
 
 ## How the system works
 
-![Six-stage architecture from RealSense capture through calibrated robot execution](post_01/pipeline.svg "The project architecture: capture, prepare, plan, calibrate, transfer, and execute.")
+![Six-stage architecture from RealSense capture through calibrated robot execution](post_01/pipeline-portrait.svg "The project architecture: capture, prepare, plan, calibrate, transfer, and execute.")
 
 The central idea is a **slicer algorithm**. Imagine moving a flat sheet through the scanned object. Where that sheet intersects the surface, the algorithm estimates the boundary and selects a row of points. Repeating the operation produces the parallel passes needed for a surface task.
 

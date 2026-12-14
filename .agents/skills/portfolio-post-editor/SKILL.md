@@ -52,6 +52,10 @@ Use the technology stack to explain how the system was built, not merely to list
 
 Prefer authentic project material. Select frames from provided videos when they explain the workflow better than an existing still image. Preserve useful captions and explain what the reader should notice.
 
+Audit every image the post already uses, not only the ones you add, even when the text is the only thing that needs work. That includes the `featuredImage` in the front matter (shown as the page header and on project cards), every image in the body, and the `poster` of each `project-video`. Open each one and ask whether it is documentary footage of this project. Promotional composites, stock photos, slide graphics, staged renders, and anything that looks AI-generated should be replaced. Use a frame or crop from the project's own videos or photos in `info/post_xx/` instead. Name the replacement `cover-authentic.webp` (as in `post_01`), and give each video its own poster taken from that video rather than reusing the cover. Keep the replaced file, and tell the user it is no longer used. If no authentic replacement exists, tell the user instead of keeping the image silently.
+
+For a tall, stacked diagram, draw it about 560 px wide with text large enough to read on a phone, and name it `*-portrait.svg`. The site CSS shows those full width on phones and limits them to 480 px on desktop.
+
 When a diagram needs improvement, favor a restrained SVG or other editable, code-native graphic that matches the site's typography and spacing. It should look intentionally designed, technically legible, and consistent with the website—not glossy, illustrative, or visibly AI-generated.
 
 Do not generate synthetic project imagery unless the user explicitly requests it. Do not present reconstructed or illustrative visuals as documentary evidence.
@@ -75,7 +79,8 @@ Before calling the post finished:
 3. Inspect the rendered target page in the browser at a representative desktop size.
 4. Check narrow/mobile rendering when media, tables, diagrams, navigation, or layout changed.
 5. Confirm that captions, downloads, images, videos, anchors, and links work.
-6. Review the final section sequence as a reader unfamiliar with the topic.
+6. Confirm that the cover, every body image, and every video poster passed the image audit above, and check the cover on the projects list page too.
+7. Review the final section sequence as a reader unfamiliar with the topic.
 
 Report what changed, what was verified, and any remaining factual or media limitation. Ask for additional information only when it would materially improve accuracy or the portfolio story.
 
