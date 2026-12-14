@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1232" viewBox="0 0 560 1232" role="img" aria-labelledby="title desc">
+  <title id="title">How the panda robot takes one step</title>
+  <desc id="desc">Six steps: shift the body over three paws, check the balance margin, lift one paw, swing and place it, settle the landing, and repeat for the next paw in the order right front, left rear, left front, right rear.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="560" height="1232" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">One careful step at a time:</text>
+  <text x="28" y="88" class="heading">the balance-aware gait</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+  <path class="flow" d="M280 1019 V1047"/>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STEP · 01</text>
+    <text x="24" y="62" class="label">Shift the body</text>
+    <text x="24" y="92" class="copy">Move the body sideways, up to</text>
+    <text x="24" y="117" class="copy">40 mm, so its weight sits over</text>
+    <text x="24" y="142" class="copy">the three paws that stay down.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STEP · 02</text>
+    <text x="24" y="62" class="label">Check the balance margin</text>
+    <text x="24" y="92" class="copy">The robot model confirms the</text>
+    <text x="24" y="117" class="copy">center of mass lies inside the</text>
+    <text x="24" y="142" class="copy">triangle formed by those paws.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STEP · 03</text>
+    <text x="24" y="62" class="label">Lift one paw</text>
+    <text x="24" y="92" class="copy">Raise the free paw while the</text>
+    <text x="24" y="117" class="copy">other three hold their places</text>
+    <text x="24" y="142" class="copy">on the floor.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STEP · 04</text>
+    <text x="24" y="62" class="label">Swing and place it</text>
+    <text x="24" y="92" class="copy">Move the paw forward along a</text>
+    <text x="24" y="117" class="copy">smooth path and set it down</text>
+    <text x="24" y="142" class="copy">in its new spot.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STEP · 05</text>
+    <text x="24" y="62" class="label">Settle the landing</text>
+    <text x="24" y="92" class="copy">Pause briefly so the paw takes</text>
+    <text x="24" y="117" class="copy">weight before the body starts</text>
+    <text x="24" y="142" class="copy">moving again.</text>
+  </g>
+
+  <g transform="translate(24 1049)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">STEP · 06</text>
+    <text x="24" y="62" class="label">Repeat for the next paw</text>
+    <text x="24" y="92" class="copy">Shift to the other side and</text>
+    <text x="24" y="117" class="copy">continue: right front, left rear,</text>
+    <text x="24" y="142" class="copy">left front, then right rear.</text>
+  </g>
+</svg>

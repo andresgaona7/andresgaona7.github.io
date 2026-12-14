@@ -31,9 +31,9 @@ description = "Robot platforms and control systems where hardware integration, d
 
 [[categories.projects]]
 page = "posts/post_10"
-title = "Bio-Inspired Bionic Panda Robot"
+title = "Building a Panda Robot That Grips, Climbs, and Walks"
 label = "Bio-Inspired Robotics"
-summary = "Adaptive locomotion, climbing, balance recovery, and autonomous behavior selection with simulation-informed control."
+summary = "Climbing-limb grip tests, then a custom four-legged panda with a ROS 2 software stack and a balance-aware gait, from simulation to joystick-driven walking."
 
 [[categories.projects]]
 page = "posts/post_03"

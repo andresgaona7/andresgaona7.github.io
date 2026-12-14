@@ -1,133 +1,96 @@
 ---
-title: Bio-Inspired Bionic Panda Robot
+title: Building a Panda Robot That Grips, Climbs, and Walks
+subtitle: From servo climbing limbs to a custom four-legged panda with a balance-aware walking gait
 date: 2026-01-27T17:21:21+08:00
 weight: 30
 author: Andrés Gaona
-featuredImage: post_10/cover.webp
+featuredImage: post_10/cover-authentic.webp
 categories:
+  - Robotics
   - Four-legged robotics
-  - Artificial intelligence
 tags:
-  - Bionic robotics
   - Legged robots
-  - Torque control
-  - Model predictive control
-  - Whole-body control
-  - ROS
-  - Simulation
+  - Bio-inspired robotics
+  - ROS 2
+  - Gazebo
+  - MoveIt
+  - Gait control
 draft: false
 ---
 
-Bio-inspired quadruped behavior development for a bionic panda robot, focused on adaptive movement, climbing, balance recovery, autonomy, and simulation-to-real validation.
+The robot panda started as a costume on a robot dog. In its third version, it became a custom four-legged robot with stronger motors and a new body. I led its software, from the motor drivers to a walking gait that keeps the robot balanced by shifting its weight before every step. Over about four months, the robot went from simulation, to stepping on a support stand, to walking across the lab floor in its panda costume under joystick control.
 
 <!--more-->
 
-## Overview & Challenges
+## Where the panda left off
 
-The Bionic Panda project focused on **bio-inspired behavior and autonomy** for a quadruped robot with a panda-like morphology. Unlike the general four-legged platform work, this project emphasized how the robot should adapt, recover balance, climb, and choose behaviors in realistic scenarios using simulation-informed control and autonomous decision logic.
+The panda began inside the quadruped project described in [the in-house quadruped post]({{< relref "posts/post_09" >}}). We tested panda-like walking by dressing a commercial robot dog in a costume, and we built small climbing limbs to see whether a robot could hold onto a tree. Those tests made the goal clear. A panda needs its own body, one that can grip like a climber and walk like a heavy, deliberate animal.
 
-The core challenges were:
+## Testing whether robot limbs could climb
 
-- Simulating and controlling a complex quadruped with realistic dynamics
-- Translating bio-inspired movement goals into executable robot behaviors
-- Handling disturbances during adaptive movements and transitions
-- Enabling advanced behaviors like balance recovery, climbing, and autonomy
-- Ensuring long-duration stability in real-world tests
+Before designing a new body, we needed to know whether a limb made of small servo motors could do the basic work of climbing: wrap around a trunk, hold on, and pull itself along. We built a climbing rig with two pairs of grasping limbs on a short frame and tested it on two surfaces, first a ridged plastic pipe and then a real log.
 
-This project demanded both software engineering excellence and applied robotic systems expertise — from simulation to real-world deployment.
+{{< project-video src="post_10/climbing-grip-pipe.mp4" poster="post_10/climbing-grip-pipe-poster.webp" caption="The climbing rig gripping a horizontal pipe with two pairs of servo limbs, testing its grip and pull-up motion." >}}
 
----
+The log was the harder test. Its bark is uneven, its diameter changes along its length, and it can't be gripped the same way at every point.
 
-## 🚀 Project Description
+{{< project-video src="post_10/climbing-grip-log.mp4" poster="post_10/climbing-grip-log-poster.webp" caption="The same rig on a real log, where the limbs have to adapt to bark and a changing diameter." >}}
 
-This project bridges the gap between simulation and physical hardware for a bio-inspired robot with highly dynamic behaviors. We built scalable control architecture using ROS and the OSC2 control framework, enabling the robot to balance, adapt to disturbances, climb structures, and make autonomous decisions. In some scenarios, reinforcement learning was used to mimic some realistic behavior.
+I worked on these climbing prototypes. They showed that the gripping and pull-up motions could work, and they shaped how the limbs and paws of the next robot were designed.
 
-We focused on:
+## What changed in version three
 
-- Realistic physics and torque control
-- Low-level actuation with minimal latency
-- Smooth state transitions and motion coordination
-- Integration of whole-body control and AI-based decision-making
+Version three was a new robot, not an upgrade of the old parts. Four things changed:
 
-This wasn’t just about making a robot walk — it was about making it walk well, adaptively, and continuously in real environments.
+- **Stronger motors.** The legs moved to CubeMars actuators, with smaller Dynamixel motors where less force was needed. The earlier small servos couldn't carry a full panda-sized body.
+- **A new body.** The mechanical team designed a sturdier frame, new paws, and a fitted panda costume.
+- **A rebuilt software stack.** I organized the software as a single ROS 2 workspace, the standard framework for connecting robot programs. Drivers, control, sitting, walking, and state estimation each live in their own package, and a supervised startup checks the motors before enabling them and turns them off first when shutting down.
+- **A balance-aware gait.** Instead of moving legs on a fixed rhythm, the robot moves its weight before every step, as described below.
 
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img0.mp4" type="video/mp4">
-</video>
+## Trying it in simulation first
 
----
+Every motion was tried on a virtual copy of the robot in Gazebo, a robot simulator, before it reached the hardware. Before each run, the motion planning library MoveIt checked every paw path against the real joints' limits, so impossible or overly fast motions were rejected in software instead of discovered on the robot.
 
-## 🛠️ Key Contributions
+{{< project-video src="post_10/panda-v3-simulation.mp4" poster="post_10/panda-v3-simulation-poster.webp" caption="The version-three panda walking in Gazebo, where each gait was checked before running on hardware." >}}
 
-Throughout the project, I led and delivered on the following core technical achievements:
+## Walking with one paw off the ground
 
-### 🔹 Control & Simulation Architecture
-- Designed and implemented a dynamic simulation + control framework for a bio-inspired quadruped.
-- Ensured high-fidelity simulation matched real-world robot behavior.
+A four-legged animal walking slowly always keeps three paws on the ground. Think of a stool with three legs: it stands as long as its weight sits inside the triangle the legs form. Lift one leg of a four-legged stool without moving its weight first, and it tips over.
 
-<!-- ![1](post_10/img1.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img1.mp4" type="video/mp4">
-</video>
+![Six steps of the balance-aware gait, from shifting the body to repeating for the next paw](post_10/balance-aware-gait-portrait.svg "How the robot takes each step. It moves its weight over three paws before it lifts the fourth.")
 
-### 🔹 Torque-Mode Integration
-- Developed torque-based control seamlessly tied into high-level locomotion planning.
-- Achieved precise torque tracking with low latency (<10 ms and high actuation accuracy (>90%).
+The robot does the same. Before lifting a paw, it shifts its body sideways so the center of mass moves inside the triangle formed by the other three paws. A model of the robot checks that the center of mass really is inside the triangle, and by how much. Only then does the paw lift, swing forward, and land. The robot pauses so the paw can take weight, then shifts to the other side for the next paw.
 
-<!-- ![2](post_10/img2.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img2.mp4" type="video/mp4">
-</video>
+## From the stand to the floor
 
-### 🔹 State Machines & Smooth Motion Transitions
-- Built modular state machines for motion coordination.
-- Created interpolation systems for smooth, jerk-free transitions between behaviors.
+The first hardware tests kept the robot on a support stand, so its legs could practice the walking motion without the risk of a fall.
 
-### 🔹 Advanced Behaviors
-- Engineered and validated tree-climbing mechanisms with high grip control and safety margins.
-- Led integration of AI-based autonomous decision-making for motion selection and environmental interaction (~85% accuracy in tests).
+{{< project-video src="post_10/panda-v3-support-stand.mp4" poster="post_10/panda-v3-support-stand-poster.webp" caption="The bare robot on a support stand, moving its legs through the walking motion without carrying its own weight." >}}
 
-<!-- ![3](post_10/img3.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img3.mp4" type="video/mp4">
-</video>
+Next came the floor. The early free-standing tests were slow and careful, one paw at a time.
 
-### 🔹 System Integration & Testing
-- Completed full-stack integration with long-duration stability validation.
-- Addressed issues rapidly, achieving >90% resolution during testing cycles.
+{{< project-video src="post_10/panda-v3-first-steps.mp4" poster="post_10/panda-v3-first-steps-poster.webp" caption="Early free-standing steps on the lab floor, before the costume was fitted." >}}
 
----
+The first floor gait took 25 seconds per walking cycle. Tightening the timing brought that down to 8.3 seconds without changing the paw paths. In two recorded floor trials of this faster gait, all four legs lifted and landed as planned, without slipping or dragging that the operator could see, and both runs ended with the motors safely disabled.
 
-## 📊 Results & Impact
+The last step was a version of the gait that a person could drive with a joystick instead of replaying a saved sequence. With the costume on, the robot walked across the lab floor.
 
-The outcomes of this work demonstrate real technical impact:
+{{< project-video src="post_10/panda-v3-floor-walk.mp4" poster="post_10/panda-v3-floor-walk-poster.webp" caption="The costumed panda walking across the lab floor, driven with a joystick using the balance-aware gait." >}}
 
-### ✔️ Performance & Reliability
-- 1+ hour of continuous robot operation with no system crashes
-- ~90% success rate in real-world tests
+## What the planned gait couldn't do
 
-<!-- ![4](post_10/img4.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img4.mp4" type="video/mp4">
-</video>
+The balance-aware gait did what it was designed to do. The robot walked without falling. But the same carefulness that kept it upright also showed the limits of planning every motion by hand.
 
-### ✔️ Control Quality
-- Smooth motion control with effective torque tracking
-- Robust performance under disturbances and dynamic transitions
+- **It was slow.** Shifting the body before every single step means most of the time goes to moving sideways, not forward. The planned forward pace was only about a centimeter per second.
+- **It didn't look like a panda.** Hand-tuned paw paths are safe, but they move like a careful machine, not like an animal.
+- **It was hard to change.** A longer stride or a faster pace meant designing new paths and re-checking them against every joint limit. A 150 mm stride, for example, failed those checks at the existing pace and stance.
 
-### ✔️ Advanced Capability Demonstrations
-- Stable torque-controlled locomotion
-- Bio-inspired climbing and balance strategies validated experimentally
+The joint logs also showed the left-front leg sometimes lagging behind its planned position at the end of a swing. That's a reminder that a plan written in advance can't react to what the real robot is doing.
 
-<!-- ![5](post_10/img5.mp4) -->
-<video controls style="display:block; margin:0 auto; width:50%;">
-  <source src="img5.mp4" type="video/mp4">
-</video>
+## What I contributed
 
-### ✔️ Scalable Architecture for Future Work
-- Modular and extensible control framework designed for next-generation autonomous legged robots
-- Foundations laid for more sophisticated autonomous behaviors
+I led the software for the panda's third version over about four months, with a small team. I built the ROS 2 workspace and its supervised startup and shutdown, integrated the motor and sensor drivers, and developed the balance-aware gait: the body shift, the balance check, the paw paths, the timing, and the joystick-driven version. I ran the simulation and hardware tests. The mechanical team designed the body, paws, and costume. Earlier, I also worked on the climbing-limb prototypes.
 
----
+## What comes next: letting the robot learn to walk
 
-## 📎 Links
+The planned gait proved that the panda's body and software could walk safely. The next question was how to make it walk faster and more like a real animal, without hand-designing every motion. For the next version, we turned to reinforcement learning: training a walking controller in simulation to imitate recorded animal motion, then running it on the robot. That approach, and what it took to make it work on real hardware, is the subject of the next post.
