@@ -77,3 +77,8 @@ summary = "A closed-loop mechatronic tracking system combining sensing, control,
 page = "posts/post_13"
 label = "CNC Interpreter"
 summary = "A G-code interpreter, 3D toolpath preview, and operator HMI that let an EtherCAT motion controller run CNC programs."
+
+[[carousel]]
+page = "posts/post_14"
+label = "Parallel Robots"
+summary = "Operator software for an in-house Stewart platform used as a drone motion simulator, with preset motions and live keyboard control."

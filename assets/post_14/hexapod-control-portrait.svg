@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1049" viewBox="0 0 560 1049" role="img" aria-labelledby="title desc">
+  <title id="title">Stewart platform control workflow</title>
+  <desc id="desc">The operator picks a preset motion or uses a joystick; the application turns it into a target pose; the real-time library computes six actuator lengths with inverse kinematics; the six actuators move together over EtherCAT; and positions return to the operator screen. The input, pose and feedback steps were the author's work; kinematics and motion came from the team.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .pill { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="560" height="1049" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">From a command</text>
+  <text x="28" y="88" class="heading">to six moving legs</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+
+  <g transform="translate(24 124)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">01 · INPUT</text>
+    <rect x="402" y="15" width="86" height="24" rx="12" fill="#dbeafe"/>
+    <text x="445.0" y="32" class="pill" text-anchor="middle">MY WORK</text>
+    <text x="24" y="62" class="label">Choose how to move</text>
+    <text x="24" y="92" class="copy">Preset motions like roll and pitch</text>
+    <text x="24" y="117" class="copy">vibration, or live commands from a</text>
+    <text x="24" y="142" class="copy">joystick or keyboard.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">02 · TARGET POSE</text>
+    <rect x="402" y="15" width="86" height="24" rx="12" fill="#dbeafe"/>
+    <text x="445.0" y="32" class="pill" text-anchor="middle">MY WORK</text>
+    <text x="24" y="62" class="label">Describe the top plate</text>
+    <text x="24" y="92" class="copy">Position and tilt: X, Y, Z plus roll,</text>
+    <text x="24" y="117" class="copy">pitch, and yaw, kept within the</text>
+    <text x="24" y="142" class="copy">limits set for the platform.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">03 · INVERSE KINEMATICS</text>
+    <rect x="430" y="15" width="58" height="24" rx="12" fill="#ccfbf1"/>
+    <text x="459.0" y="32" class="pill" text-anchor="middle">TEAM</text>
+    <text x="24" y="62" class="label">Work out six leg lengths</text>
+    <text x="24" y="92" class="copy">The real-time motion library</text>
+    <text x="24" y="117" class="copy">calculates how long each actuator</text>
+    <text x="24" y="142" class="copy">must be to reach that pose.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">04 · MOTION</text>
+    <rect x="430" y="15" width="58" height="24" rx="12" fill="#ccfbf1"/>
+    <text x="459.0" y="32" class="pill" text-anchor="middle">TEAM</text>
+    <text x="24" y="62" class="label">Drive six actuators together</text>
+    <text x="24" y="92" class="copy">Coordinated, blended moves over</text>
+    <text x="24" y="117" class="copy">EtherCAT keep all six legs in step</text>
+    <text x="24" y="142" class="copy">so the plate moves smoothly.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="512" height="155" rx="12"/>
+    <text x="24" y="32" class="step">05 · FEEDBACK</text>
+    <rect x="402" y="15" width="86" height="24" rx="12" fill="#dbeafe"/>
+    <text x="445.0" y="32" class="pill" text-anchor="middle">MY WORK</text>
+    <text x="24" y="62" class="label">Show where the platform is</text>
+    <text x="24" y="92" class="copy">Encoder readings and the current</text>
+    <text x="24" y="117" class="copy">pose go back to the operator screen,</text>
+    <text x="24" y="142" class="copy">with errors and an abort button.</text>
+  </g>
+</svg>
