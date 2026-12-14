@@ -93,4 +93,4 @@ I led the software for the panda's third version over about four months, with a 
 
 ## What comes next: letting the robot learn to walk
 
-The planned gait proved that the panda's body and software could walk safely. The next question was how to make it walk faster and more like a real animal, without hand-designing every motion. For the next version, we turned to reinforcement learning: training a walking controller in simulation to imitate recorded animal motion, then running it on the robot. That approach, and what it took to make it work on real hardware, is the subject of the next post.
+The planned gait proved that the panda's body and software could walk safely. The next question was how to make it walk faster and more like a real animal, without hand-designing every motion. For the next version, we turned to reinforcement learning: training a walking controller in simulation to imitate an animal's walk, then preparing it to run on the robot. That approach is the subject of [the reinforcement learning post]({{< relref "posts/post_15" >}}).

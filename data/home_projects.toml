@@ -36,6 +36,12 @@ label = "Bio-Inspired Robotics"
 summary = "Climbing-limb grip tests, then a custom four-legged panda with a ROS 2 software stack and a balance-aware gait, from simulation to joystick-driven walking."
 
 [[categories.projects]]
+page = "posts/post_15"
+title = "Teaching the Panda Robot to Walk with Reinforcement Learning"
+label = "Reinforcement Learning"
+summary = "A walking policy trained in MuJoCo to imitate animal motion: speed changes, turns, stops, and a behavior selector, running in Gazebo through the robot's ROS 2 stack."
+
+[[categories.projects]]
 page = "posts/post_03"
 label = "Auto-Tuning"
 summary = "A particle swarm tuner that found gantry synchronization gains and aligned optics from live sensor feedback."
