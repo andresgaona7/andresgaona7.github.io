@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1049" viewBox="0 0 560 1049" role="img" aria-labelledby="title desc">
+  <title id="title">Vision-guided SCARA workflow</title>
+  <desc id="desc">After a one-time checkerboard calibration, the system repeatedly captures an image, finds the target with pattern matching, converts its position into robot coordinates, and moves the SCARA there over EtherCAT.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .label { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .copy { font: 400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .step { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .loop { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+      .box { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .once { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 6 5; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .back { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="560" height="1049" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">From a camera image</text>
+  <text x="28" y="88" class="heading">to robot motion</text>
+
+  <path class="flow" d="M280 279 V307"/>
+  <path class="flow" d="M280 464 V492"/>
+  <path class="flow" d="M280 649 V677"/>
+  <path class="flow" d="M280 834 V862"/>
+  <path class="back" d="M522 941 H546 V386 H526"/>
+  <text x="546" y="663" class="loop" text-anchor="middle" transform="rotate(-90 546 663)" dy="-6">repeat</text>
+
+  <g transform="translate(24 124)">
+    <rect class="once" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">01 · CALIBRATE</text>
+    <text x="24" y="62" class="label">Relate the camera to the robot</text>
+    <text x="24" y="92" class="copy">A checkerboard calibration, done once,</text>
+    <text x="24" y="117" class="copy">links positions in the image to the</text>
+    <text x="24" y="142" class="copy">SCARA's own coordinate frame.</text>
+  </g>
+
+  <g transform="translate(24 309)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">02 · CAPTURE</text>
+    <text x="24" y="62" class="label">Grab an image of the table</text>
+    <text x="24" y="92" class="copy">An industrial camera above the work</text>
+    <text x="24" y="117" class="copy">area sends a fresh image to the</text>
+    <text x="24" y="142" class="copy">vision software.</text>
+  </g>
+
+  <g transform="translate(24 494)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">03 · FIND</text>
+    <text x="24" y="62" class="label">Locate the target</text>
+    <text x="24" y="92" class="copy">Pattern matching finds the marker</text>
+    <text x="24" y="117" class="copy">card and reports its position, angle,</text>
+    <text x="24" y="142" class="copy">and a match score.</text>
+  </g>
+
+  <g transform="translate(24 679)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">04 · MAP</text>
+    <text x="24" y="62" class="label">Convert pixels into a robot target</text>
+    <text x="24" y="92" class="copy">The calibration turns the image</text>
+    <text x="24" y="117" class="copy">position into X and Y coordinates</text>
+    <text x="24" y="142" class="copy">the robot can reach.</text>
+  </g>
+
+  <g transform="translate(24 864)">
+    <rect class="box" width="498" height="155" rx="12"/>
+    <text x="24" y="32" class="step">05 · MOVE</text>
+    <text x="24" y="62" class="label">Send the SCARA to the target</text>
+    <text x="24" y="92" class="copy">The motion library commands the</text>
+    <text x="24" y="117" class="copy">robot over EtherCAT, then the loop</text>
+    <text x="24" y="142" class="copy">starts again for the next image.</text>
+  </g>
+</svg>

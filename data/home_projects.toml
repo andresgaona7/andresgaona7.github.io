@@ -52,7 +52,7 @@ summary = "AI grasping system validated on physical robot experiments with 1.5M+
 [[categories.projects]]
 page = "posts/post_04"
 label = "Vision-Guided Control"
-summary = "Robot controller and vision integration for detection, coordinate transformation, and guided manipulation workflows."
+summary = "A SCARA robot that finds a target with a camera and follows it, using checkerboard calibration and EtherCAT motion control."
 
 [[categories.projects]]
 page = "posts/post_01"
@@ -72,3 +72,8 @@ summary = "A robot trajectory taught with a VR controller, previewed on a Unity 
 page = "posts/post_07"
 label = "Mechatronics"
 summary = "A closed-loop mechatronic tracking system combining sensing, control, and precision antenna positioning."
+
+[[carousel]]
+page = "posts/post_13"
+label = "CNC Interpreter"
+summary = "A G-code interpreter, 3D toolpath preview, and operator HMI that let an EtherCAT motion controller run CNC programs."
