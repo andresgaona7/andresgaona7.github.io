@@ -14,7 +14,7 @@
     function show(index) {
       current = (index + slides.length) % slides.length;
       track.style.transform = 'translate3d(-' + (current * 100) + '%, 0, 0)';
-      currentLabel.textContent = String(current + 1).padStart(2, '0');
+      if (currentLabel) currentLabel.textContent = String(current + 1).padStart(2, '0');
 
       slides.forEach(function (slide, slideIndex) {
         var active = slideIndex === current;

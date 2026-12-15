@@ -6,36 +6,34 @@
     <div class="page home custom-home"{{ if ne $posts.enable false }} data-home="posts"{{ end }}>
         <section class="home-banner" aria-label="Profile introduction">
             <div class="home-banner-content">
-                <p class="home-banner-kicker">Andrés Gaona <span aria-hidden="true">/</span> Robotics R&amp;D Engineer</p>
-                <h1 class="home-banner-title">Robotics systems,<br><span>built from the motor up.</span></h1>
+                <h1 class="home-banner-title">Software that makes<br><span>robots move.</span></h1>
                 {{- with $profile.subtitle -}}
                     <div class="home-banner-subtitle">
                         {{- . | safeHTML -}}
                     </div>
                 {{- end -}}
                 <div class="home-banner-links" aria-label="Profile links">
-                    <div class="home-banner-socials">
-                    {{- with .Site.Params.social.GitHub -}}
-                        <a class="home-banner-link home-banner-link-icon" href="https://github.com/{{ . }}" rel="noopener noreferrer me" target="_blank" aria-label="GitHub">
-                            <span class="social-logo social-logo-github" aria-hidden="true"></span>
-                        </a>
-                    {{- end -}}
-                    {{- with .Site.Params.social.LinkedIn -}}
-                        <a class="home-banner-link home-banner-link-icon" href="https://www.linkedin.com/in/{{ . }}" rel="noopener noreferrer me" target="_blank" aria-label="LinkedIn">
-                            <span class="social-logo social-logo-linkedin" aria-hidden="true"></span>
-                        </a>
-                    {{- end -}}
-                    </div>
                     <a class="home-banner-link home-banner-link-primary" href="/andres-gaona-cv.pdf">
-                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
-                        <span>Download CV</span>
+                        <span class="social-logo social-logo-document" aria-hidden="true"></span>
+                        <span>CV (PDF)</span>
                     </a>
                     <a class="home-banner-link" href="mailto:adgaona7@gmail.com">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                        <span>Email me</span>
+                        <span class="social-logo social-logo-mail" aria-hidden="true"></span>
+                        <span>Email</span>
                     </a>
+                    {{- with .Site.Params.social.LinkedIn }}
+                    <a class="home-banner-link" href="https://www.linkedin.com/in/{{ . }}" rel="noopener noreferrer me" target="_blank">
+                        <span class="social-logo social-logo-linkedin" aria-hidden="true"></span>
+                        <span>LinkedIn</span>
+                    </a>
+                    {{- end }}
+                    {{- with .Site.Params.social.GitHub }}
+                    <a class="home-banner-link" href="https://github.com/{{ . }}" rel="noopener noreferrer me" target="_blank">
+                        <span class="social-logo social-logo-github" aria-hidden="true"></span>
+                        <span>GitHub</span>
+                    </a>
+                    {{- end }}
                 </div>
-                <p class="home-banner-note"><span aria-hidden="true"></span> Based in Taiwan · Building real-world robotics</p>
             </div>
             <div class="home-banner-media">
                 <div class="home-banner-avatar">
@@ -47,12 +45,10 @@
         {{- with $homeProjects.carousel -}}
             <section class="home-projects home-projects-featured" aria-labelledby="featured-projects-title">
                 <div class="home-section-header">
-                    <p class="home-section-kicker">Selected work</p>
                     <div class="home-section-heading-row">
-                        <h2 id="featured-projects-title">Robotics in the real world</h2>
-                        <a href="/posts/">View all projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <h2 id="featured-projects-title">Featured projects</h2>
+                        <a href="/posts/">All projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
-                    <p>Control, autonomy, and perception projects built for real hardware—not just the lab bench.</p>
                 </div>
                 {{- $carouselProjects := . -}}
                 <div class="home-project-carousel" data-project-carousel aria-roledescription="carousel" aria-label="Featured robotics projects">
@@ -72,16 +68,11 @@
                                     </a>
                                 {{- end -}}
                                 <div class="home-project-body">
-                                    <span class="home-project-index" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
                                     {{- with $cardLabel -}}
                                         <div class="home-project-kicker">{{ . }}</div>
                                     {{- end -}}
                                     <h3><a href="{{ $project.RelPermalink }}">{{ $cardTitle }}</a></h3>
                                     <p>{{ $cardSummary }}</p>
-                                    <a class="home-project-link" href="{{ $project.RelPermalink }}">
-                                        <span>View project</span>
-                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                    </a>
                                 </div>
                             </article>
                         {{- end -}}
@@ -92,9 +83,6 @@
                         <button type="button" class="home-carousel-button" data-carousel-prev aria-label="Previous featured project">
                             <i class="fas fa-arrow-left" aria-hidden="true"></i>
                         </button>
-                        <div class="home-carousel-progress" aria-live="polite" aria-atomic="true">
-                            <span data-carousel-current>01</span><span aria-hidden="true"> / </span><span>{{ printf "%02d" (len $carouselProjects) }}</span>
-                        </div>
                         <div class="home-carousel-dots" aria-label="Choose a featured project">
                             {{- range $index, $item := $carouselProjects -}}
                                 <button type="button" data-carousel-dot aria-label="Show featured project {{ add $index 1 }}"{{ if eq $index 0 }} aria-current="true"{{ end }}></button>
@@ -112,8 +100,8 @@
             <section class="home-projects home-project-categories" aria-labelledby="more-projects-title">
                 <div class="home-section-header">
                     <div class="home-section-heading-row">
-                        <h2 id="more-projects-title">More robotics projects</h2>
-                        <a href="/posts/">Browse the full archive <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <h2 id="more-projects-title">More projects</h2>
+                        <a href="/posts/">All projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
                 <div class="home-project-grid home-category-grid home-more-project-grid">
@@ -122,7 +110,6 @@
                                     {{- $project := $.Site.GetPage .page -}}
                                     {{- if $project -}}
                                         {{- $cardTitle := .title | default $project.Title -}}
-                                        {{- $cardSummary := .summary | default ($project.Summary | plainify) -}}
                                         {{- $cardLabel := .label -}}
                                         {{- $image := $project.Params.featuredimagepreview | default $project.Params.featuredimage -}}
                                         <article class="home-project-card home-project-card-category">
@@ -134,10 +121,6 @@
                                             <div class="home-project-body">
                                                 {{- with $cardLabel -}}<div class="home-project-kicker">{{ . }}</div>{{- end -}}
                                                 <h3><a href="{{ $project.RelPermalink }}">{{ $cardTitle }}</a></h3>
-                                                <p>{{ $cardSummary }}</p>
-                                                <a class="home-project-link" href="{{ $project.RelPermalink }}">
-                                                    <span>View project</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                                </a>
                                             </div>
                                         </article>
                                     {{- end -}}
@@ -146,39 +129,6 @@
                 </div>
             </section>
         {{- end -}}
-
-        <section class="home-contact-cta" aria-labelledby="home-contact-title">
-            <div class="home-contact-copy">
-                <h2 id="home-contact-title">Let's talk robotics</h2>
-                <p>Interested in robotics R&amp;D, control systems, EtherCAT motion, AMRs, or AI-enabled manipulation? Reach me directly or review the full project archive.</p>
-            </div>
-            <div class="home-contact-actions">
-                <a class="home-contact-button home-contact-button-primary" href="mailto:adgaona7@gmail.com">
-                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                    <span>Email me</span>
-                </a>
-                <a class="home-contact-button" href="/andres-gaona-cv.pdf">
-                    <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
-                    <span>Download CV</span>
-                </a>
-                {{- with .Site.Params.social.LinkedIn -}}
-                    <a class="home-contact-button" href="https://www.linkedin.com/in/{{ . }}" rel="noopener noreferrer me" target="_blank">
-                        <span class="social-logo social-logo-linkedin" aria-hidden="true"></span>
-                        <span>LinkedIn</span>
-                    </a>
-                {{- end -}}
-                {{- with .Site.Params.social.GitHub -}}
-                    <a class="home-contact-button" href="https://github.com/{{ . }}" rel="noopener noreferrer me" target="_blank">
-                        <span class="social-logo social-logo-github" aria-hidden="true"></span>
-                        <span>GitHub</span>
-                    </a>
-                {{- end -}}
-                <a class="home-contact-button" href="/posts/">
-                    <i class="fas fa-diagram-project" aria-hidden="true"></i>
-                    <span>All projects</span>
-                </a>
-            </div>
-        </section>
 
         {{- /* Content */ -}}
         {{- if .Content -}}

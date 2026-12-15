@@ -1,0 +1,23 @@
+# Sections on the Projects page, in display order.
+# Projects inside a section follow their front matter `weight`.
+# A project not listed here appears in a final "More projects" section.
+
+[[groups]]
+id = "motion-control"
+name = "Motion control"
+pages = ["post_11", "post_13", "post_14", "post_03"]
+
+[[groups]]
+id = "legged-robots"
+name = "Legged robots and robot learning"
+pages = ["post_09", "post_10", "post_15"]
+
+[[groups]]
+id = "manipulation-vision"
+name = "Manipulation and vision"
+pages = ["post_12", "post_06", "post_05", "post_04", "post_01"]
+
+[[groups]]
+id = "mobile-automation"
+name = "Mobile robots and other automation"
+pages = ["post_08", "post_02", "post_07"]

@@ -44,7 +44,7 @@ url = "/andres-gaona-cv.pdf"
 [params]
 defaultTheme = "light"
 title = "Andres Gaona"
-description = "Robotics R&D engineer building real-time systems across motion control, legged robots, autonomous mobile robots, and manipulation."
+description = "Robotics R&D engineer and project leader: real-time motion control, legged robots and reinforcement learning, motion planning, and vision-guided manipulation."
 
 
 [params.author]
@@ -84,7 +84,7 @@ rss = 10
 enable = true
 avatarURL = "images/avatar.png"
 title = ""
-subtitle = "Robotics R&D engineer building real-time robotic systems across motion control, legged robots, and AMRs."
+subtitle = "Robotics project leader with eight years of R&D, from EtherCAT motor control to MoveIt 2 grasping and reinforcement-learning walking."
 typeit = false
 social = true
 disclaimer = ""

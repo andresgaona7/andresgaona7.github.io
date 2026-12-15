@@ -8,10 +8,9 @@ featuredImage: post_01/cover-authentic.webp
 categories:
   - Robotics
 tags:
-  - Robotics
-  - Path Planning
-  - Point Cloud
-  - Motion Control
+  - Path planning
+  - Point clouds
+  - Motion control
 draft: false
 ---
 

@@ -10,7 +10,6 @@ categories:
   - Robotics
 tags:
   - Virtual reality
-  - Robotics
   - Digital twin
   - Robot calibration
 draft: false

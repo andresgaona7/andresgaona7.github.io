@@ -9,7 +9,6 @@ categories:
   - Motion control
   - Robotics control
 tags:
-  - Robotics
   - Computer vision
   - Motion control
   - EtherCAT

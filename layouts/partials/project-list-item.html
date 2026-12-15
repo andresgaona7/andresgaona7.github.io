@@ -1,0 +1,26 @@
+{{- $project := .project -}}
+{{- $pageKey := strings.TrimSuffix "/" $project.File.Dir -}}
+{{- $cardLabel := index .labels $pageKey | default (index $project.Params.categories 0) | default (index $project.Params.tags 0) -}}
+{{- $cardSummary := index .summaries $pageKey | default ($project.Summary | plainify | htmlUnescape | truncate 170) -}}
+{{- $image := $project.Params.featuredImagePreview | default $project.Params.featuredImage -}}
+<article class="project-list-item">
+    {{- with $image -}}
+        <div class="project-list-image">
+            {{- dict "Src" . "Title" $project.Title "Resources" $project.Resources | partial "plugin/img.html" -}}
+        </div>
+    {{- end -}}
+    <div class="project-list-body">
+        {{- with $cardLabel -}}
+            <div class="project-list-label">{{ . }}</div>
+        {{- end -}}
+        <h3><a href="{{ $project.RelPermalink }}">{{ $project.Title | emojify }}</a></h3>
+        <p>{{ $cardSummary }}</p>
+        {{- with $project.Params.tags -}}
+            <div class="project-list-chips" aria-label="Project topics">
+                {{- range first 3 . -}}
+                    <span>{{ . }}</span>
+                {{- end -}}
+            </div>
+        {{- end -}}
+    </div>
+</article>

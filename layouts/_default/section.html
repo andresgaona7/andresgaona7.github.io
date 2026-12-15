@@ -20,52 +20,44 @@
             {{- end -}}
         {{- end -}}
 
+        {{- $groups := .Site.Data.project_groups.groups -}}
+        {{- $grouped := slice -}}
+        {{- range $groups -}}{{- range .pages -}}{{- $grouped = $grouped | append . -}}{{- end -}}{{- end -}}
+        {{- $ungrouped := slice -}}
+        {{- range .Pages -}}
+            {{- if not (in $grouped (path.Base (strings.TrimSuffix "/" .File.Dir))) -}}{{- $ungrouped = $ungrouped | append . -}}{{- end -}}
+        {{- end -}}
+
         <div class="page archive projects-page">
             <header class="projects-hero">
-                <p class="projects-kicker">Robotics portfolio</p>
                 <h1>Projects</h1>
-                <p>A compact index of robotics systems across real-time control, legged robots, AMRs, industrial AI vision, manipulation, and automation.</p>
+                <p>From real-time motor control to legged robots, motion planning and vision.</p>
             </header>
 
-            {{- if .Pages -}}
-                <section class="projects-section" aria-labelledby="projects-index-title">
+            {{- range $groups -}}
+                {{- $names := .pages -}}
+                <section class="projects-section" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
                     <div class="projects-section-header">
-                        <h2 id="projects-index-title">Project Index</h2>
+                        <h2 id="{{ .id }}-title">{{ .name }}</h2>
                     </div>
                     <div class="project-list">
-                        {{- range $index, $project := .Pages -}}
-                            {{- $pageKey := strings.TrimSuffix "/" $project.File.Dir -}}
-                            {{- $cardLabel := index $projectLabels $pageKey | default (index $project.Params.categories 0) | default (index $project.Params.tags 0) -}}
-                            {{- $cardSummary := index $projectSummaries $pageKey | default ($project.Summary | plainify | htmlUnescape | truncate 170) -}}
-                            {{- $image := $project.Params.featuredImagePreview | default $project.Params.featuredImage -}}
-                            <article class="project-list-item">
-                                <div class="project-list-rank">{{ printf "%02d" (add $index 1) }}</div>
-                                {{- with $image -}}
-                                    <a class="project-list-image" href="{{ $project.RelPermalink }}" aria-label="{{ $project.Title }}">
-                                        {{- dict "Src" . "Title" $project.Title "Resources" $project.Resources | partial "plugin/img.html" -}}
-                                    </a>
-                                {{- end -}}
-                                <div class="project-list-body">
-                                    <div class="project-list-meta">
-                                        {{- with $cardLabel -}}
-                                            <span class="project-list-label">{{ . }}</span>
-                                        {{- end -}}
-                                    </div>
-                                    <h3><a href="{{ $project.RelPermalink }}">{{ $project.Title | emojify }}</a></h3>
-                                    <p>{{ $cardSummary }}</p>
-                                    {{- with $project.Params.tags -}}
-                                        <div class="project-list-chips" aria-label="Project topics">
-                                            {{- range first 4 . -}}
-                                                <span>{{ . }}</span>
-                                            {{- end -}}
-                                        </div>
-                                    {{- end -}}
-                                </div>
-                                <a class="project-list-link" href="{{ $project.RelPermalink }}">
-                                    <span>View project</span>
-                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                </a>
-                            </article>
+                        {{- range $.Pages -}}
+                            {{- if in $names (path.Base (strings.TrimSuffix "/" .File.Dir)) -}}
+                                {{- partial "project-list-item.html" (dict "project" . "labels" $projectLabels "summaries" $projectSummaries) -}}
+                            {{- end -}}
+                        {{- end -}}
+                    </div>
+                </section>
+            {{- end -}}
+
+            {{- with $ungrouped -}}
+                <section class="projects-section" aria-labelledby="more-projects-title">
+                    <div class="projects-section-header">
+                        <h2 id="more-projects-title">More projects</h2>
+                    </div>
+                    <div class="project-list">
+                        {{- range . -}}
+                            {{- partial "project-list-item.html" (dict "project" . "labels" $projectLabels "summaries" $projectSummaries) -}}
                         {{- end -}}
                     </div>
                 </section>

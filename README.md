@@ -22,23 +22,29 @@ Media processing tools live in `scripts/process_images/`. The scripts use their 
 
 ## Project Ordering
 
-The Projects archive uses each post's front matter `weight` value, sorted from lowest to highest. Keep these weights aligned with `data/home_projects.toml`, which controls the homepage project cards.
+The Projects page groups posts into the sections listed in `data/project_groups.toml`. Inside each section, posts are sorted by their front matter `weight`, from lowest to highest. A post missing from that file appears in a final "More projects" section.
 
-Current recruiter-impact ordering:
+The homepage carousel and project grid are set separately in `data/home_projects.toml`, which also holds the short summaries and labels both pages use.
+
+Current weights:
 
 | Weight | Post | Project |
 |---:|---|---|
-| 10 | `post_11` | Real-Time Multi-Vendor EtherCAT Motion Control (MCCL) |
-| 20 | `post_09` | Quadruped Locomotion & Control Platform |
-| 30 | `post_10` | Bio-Inspired Bionic Panda Robot |
-| 40 | `post_08` | Autonomous Mobile Robot (AMR) for Indoor Environments |
-| 50 | `post_06` | Deep Learning-Driven Robotic Plastic Waste Sorter |
-| 60 | `post_05` | Robotic Grasping Using Evolutionary Deep Neural Networks |
-| 70 | `post_04` | Robotic Controllers & Vision-Guided Manipulation |
-| 80 | `post_03` | Smart Tuning Technology |
-| 90 | `post_01` | Robotic Arm Automatic Path Generation Technology |
-| 100 | `post_02` | Intelligent AR/VR Robot Arm Teaching Technology |
-| 110 | `post_07` | Automated Satellite Antenna Tracking System |
+| 10 | `post_11` | One Motion API for EtherCAT Drives from Many Vendors |
+| 20 | `post_09` | Teaching an In-House Quadruped Robot to Walk |
+| 30 | `post_10` | Building a Panda Robot That Grips, Climbs, and Walks |
+| 31 | `post_15` | Teaching the Panda Robot to Walk with Reinforcement Learning |
+| 35 | `post_12` | Teaching a Panda Robot to Pick Up Bamboo with MoveIt 2 |
+| 40 | `post_08` | Building Indoor Mobile Robots, From a Student Prototype to an Industrial AMR |
+| 50 | `post_06` | A Robot That Sorts Plastic Waste on a Moving Conveyor |
+| 60 | `post_05` | Teaching a Robot Where to Grab Objects It Has Never Seen |
+| 70 | `post_04` | Teaching a SCARA to Follow What Its Camera Sees |
+| 75 | `post_13` | Turning G-code into Motion on an EtherCAT Controller |
+| 77 | `post_14` | Steering a Six-Legged Platform to Simulate Drone Motion |
+| 80 | `post_03` | Letting a Swarm Tune the Machine |
+| 90 | `post_01` | From Point Clouds to Automatic Robot Paths |
+| 100 | `post_02` | Teaching a Robot Trajectory in Virtual Reality |
+| 110 | `post_07` | Predicting Where a Satellite Will Be So an Antenna Can Follow It |
 
 ## Visualize Locally
 

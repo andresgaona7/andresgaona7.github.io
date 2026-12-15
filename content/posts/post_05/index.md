@@ -9,11 +9,10 @@ categories:
   - Robotics
   - Artificial Intelligence
 tags:
-  - Robotics
+  - Grasping
   - Deep learning
   - Computer vision
   - PSO
-  - Grasping
   - Stereo vision
 draft: false
 ---
