@@ -27,6 +27,9 @@ facts:
     value: "Tested on a real ground-station antenna"
   - label: Key result
     value: "Within 1° of online trackers, and 2° of commercial software on a real antenna"
+  - label: Code
+    value: satellite-tracker on GitHub
+    url: https://github.com/andresgaona7/satellite-tracker
 draft: false
 ---
 
@@ -68,8 +71,8 @@ The other two trackers agreed with the final version closely. Over two runs of a
 | --- | --- |
 | Latitude and longitude | 0.07° |
 | Altitude | 0.15 km |
-| Azimuth | 0.04° |
-| Elevation | 0.10° |
+| Azimuth | 0.10° |
+| Elevation | 0.04° |
 
 Those runs were short snapshots of one satellite, so I summarized the result conservatively as staying within 1° of the online trackers.
 

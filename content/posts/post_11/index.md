@@ -28,6 +28,9 @@ facts:
     value: Several internal releases, used in customer device bring-up
   - label: Key result
     value: One motion API across more than 100 devices from many vendors
+  - label: Code
+    value: cia402-drive-control (new sample, written from scratch)
+    url: https://github.com/andresgaona7/cia402-drive-control
 draft: false
 ---
 

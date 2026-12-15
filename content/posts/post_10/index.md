@@ -28,6 +28,9 @@ facts:
     value: "Walking on the lab floor under joystick control"
   - label: Key result
     value: "Walking cycle cut from 25 s to 8.3 s; the costumed robot walked across the lab"
+  - label: Code
+    value: panda-balance-gait on GitHub
+    url: https://github.com/andresgaona7/panda-balance-gait
 draft: false
 ---
 

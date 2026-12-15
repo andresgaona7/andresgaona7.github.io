@@ -28,6 +28,9 @@ facts:
     value: "Deployed in a recycling plant"
   - label: Key result
     value: "97% recognition and 60 picks a minute in the lab; about 83% vision accuracy in the plant"
+  - label: Code
+    value: waste-sorter-vision on GitHub
+    url: https://github.com/andresgaona7/waste-sorter-vision
 draft: false
 ---
 

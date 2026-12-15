@@ -26,6 +26,9 @@ facts:
     value: "Tested on a real gantry and a real optical setup"
   - label: Key result
     value: "Gantry synchronization error cut by about 90% at 3 and 5 Hz"
+  - label: Code
+    value: pso-autotuner on GitHub
+    url: https://github.com/andresgaona7/pso-autotuner
 draft: false
 ---
 

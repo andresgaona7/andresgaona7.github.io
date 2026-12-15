@@ -28,6 +28,9 @@ facts:
     value: "Working prototype on a three-axis stage"
   - label: Key result
     value: "Runs standard G-code, including tool radius compensation, on an EtherCAT controller"
+  - label: Code
+    value: gcode-interpreter on GitHub
+    url: https://github.com/andresgaona7/gcode-interpreter
 draft: false
 ---
 

@@ -28,6 +28,9 @@ facts:
     value: "Simulation; all motors and the IMU bench-tested, floor tests next"
   - label: Key result
     value: "Walks at 5–22 cm/s, turns and stops on command, and carries a 1.7 kg costume"
+  - label: Code
+    value: panda-rl-walking on GitHub
+    url: https://github.com/andresgaona7/panda-rl-walking
 draft: false
 ---
 

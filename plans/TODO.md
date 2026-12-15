@@ -18,7 +18,7 @@ one-line note under its task's **Result** heading.
 | [x] | [T7. Publish the waste-sorter vision module](#t7-publish-the-waste-sorter-vision-module-post_06) | — |
 | [x] | [T8. Publish the satellite tracker](#t8-publish-the-satellite-tracker-post_07) | — |
 | [x] | [T9. Draft the GitHub profile cleanup](#t9-draft-the-github-profile-cleanup) | T1 |
-| [ ] | [T10. Link the code and the CV from the website](#t10-link-the-code-and-the-cv-from-the-website) | T2, and any of T3–T8 and T11–T14 that are published |
+| [x] | [T10. Link the code and the CV from the website](#t10-link-the-code-and-the-cv-from-the-website) | T2, and any of T3–T8 and T11–T14 that are published |
 | [x] | [T11. New sample: Stewart platform control](#t11-new-sample-stewart-platform-control-post_14) | — |
 | [x] | [T12. Panda RL walking policy](#t12-panda-rl-walking-policy-post_15) | — |
 | [x] | [T13. Panda MoveIt 2 grasp pipeline](#t13-panda-moveit-2-grasp-pipeline-post_12) | — |
@@ -473,6 +473,7 @@ including T12's `panda-rl-walking`.
 | post_10 (panda gait) | T14 |
 
 **Result:**
+2026-12-15: Each of the ten posts has a `Code` row in its `facts:` linking to its repo (`layouts/posts/single.html` now renders a fact's optional `url` as a link; post_11 and post_14 say "new sample, written from scratch"). post_01's zip download is replaced by the repo link (the zip file is still in `static/downloads/`). post_07 azimuth/elevation fixed. All ten READMEs link to their post (committed in each repo). Live CV is the T2 CV with the new address.
 
 ---
 

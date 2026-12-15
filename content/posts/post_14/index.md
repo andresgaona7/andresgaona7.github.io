@@ -28,6 +28,9 @@ facts:
     value: "In-house test platform"
   - label: Key result
     value: "Preset vibration motions and live keyboard control of a six-legged platform"
+  - label: Code
+    value: stewart-platform-control (new sample, written from scratch)
+    url: https://github.com/andresgaona7/stewart-platform-control
 draft: false
 ---
 

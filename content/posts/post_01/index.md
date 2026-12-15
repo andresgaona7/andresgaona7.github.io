@@ -24,6 +24,9 @@ facts:
     value: "Prototype tested on a physical robot"
   - label: Key result
     value: "Robot paths generated from 3D scans for weld inspection and spray painting"
+  - label: Code
+    value: point-cloud-path-planner on GitHub
+    url: https://github.com/andresgaona7/point-cloud-path-planner
 draft: false
 ---
 
@@ -59,7 +62,7 @@ The preserved implementation handles this as a sequence: isolate a narrow band a
 
 In brief: **select the band → keep its connected boundary → sample the path → reverse every second pass**.
 
-[Download the sanitized slicer sample](/downloads/point-cloud-slicer-sample.zip). It is a small educational reconstruction of the preserved prototype, without camera drivers, organization-specific configuration, networking, or robot-control commands.
+[See the slicer on GitHub](https://github.com/andresgaona7/point-cloud-path-planner). It is a clean, dependency-free reimplementation of the prototype's path-planning core, with a synthetic point cloud and tests, and without camera drivers, organization-specific configuration, networking, or robot-control commands.
 
 The operator can adjust:
 
@@ -119,7 +122,7 @@ I developed the pipeline in stages, starting with camera acquisition and ending 
 
 **Robot handoff.** The application exported the ordered points and normals together with `LIN`, `ARC`, and tool on/off commands. I checked the generated motion in V-REP, then sent the target poses over TCP/IP to a separate C# application that commanded the robot through MCCL.
 
-Alongside the main prototype, I also used smaller C++ experiments to test RealSense capture and direct PCL integration. The saved source is strongest on the perception and slicer side, which is why the downloadable sample focuses on the path-generation algorithm.
+Alongside the main prototype, I also used smaller C++ experiments to test RealSense capture and direct PCL integration. The saved source is strongest on the perception and slicer side, which is why the public code focuses on the path-generation algorithm.
 
 ## My contribution
 

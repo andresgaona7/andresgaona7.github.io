@@ -29,6 +29,9 @@ facts:
     value: "Simulation; the real arm ran simple single-arm motions"
   - label: Key result
     value: "A task-level map of where the full pick-and-place plans successfully"
+  - label: Code
+    value: moveit-bamboo-grasp on GitHub
+    url: https://github.com/andresgaona7/moveit-bamboo-grasp
 draft: false
 ---
 
