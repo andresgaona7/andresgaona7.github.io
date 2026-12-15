@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="1097" viewBox="0 0 560 1097" role="img" aria-labelledby="title desc">
   <title id="title">Quadruped control stack</title>
-  <desc id="desc">From top to bottom: a gait state machine, model-based locomotion controllers, a deterministic real-time control loop, motor communication over EtherCAT, RS485 and LCM, and the twelve leg motors. Solid boxes are my work; dashed boxes are the team's.</desc>
+  <desc id="desc">From top to bottom: a gait state machine, model predictive control (MPC) and whole-body control (WBC), a deterministic real-time control loop, motor communication over EtherCAT, RS485 and LCM, and the twelve leg motors. Solid boxes are my work; dashed boxes are the team's.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
       <path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/>
@@ -38,10 +38,10 @@
   <g transform="translate(24 309)">
     <rect class="team" width="512" height="155" rx="12"/>
     <text x="24" y="32" class="tstep">CONTROL · 02</text>
-    <text x="24" y="62" class="label">Locomotion controllers</text>
-    <text x="24" y="92" class="copy">Model-based controllers work out</text>
-    <text x="24" y="117" class="copy">where each foot goes and how much</text>
-    <text x="24" y="142" class="copy">force each joint must apply.</text>
+    <text x="24" y="62" class="label">MPC + WBC controllers</text>
+    <text x="24" y="92" class="copy">MPC plans foot forces ahead, and</text>
+    <text x="24" y="117" class="copy">WBC turns them into the torque</text>
+    <text x="24" y="142" class="copy">each of the twelve joints applies.</text>
   </g>
 
   <g transform="translate(24 494)">

@@ -29,9 +29,9 @@ That makes the software underneath the walking as important as the walking itsel
 
 ## How the control software is layered
 
-![Control stack from the gait state machine through locomotion controllers, the real-time control loop, and motor communication down to the twelve leg motors](post_09/quadruped-control-stack-portrait.svg "Solid boxes are the layers I built. The locomotion controllers and the hardware were built by teammates.")
+![Control stack from the gait state machine through locomotion controllers, the real-time control loop, and motor communication down to the twelve leg motors](post_09/quadruped-control-stack-portrait.svg "Solid boxes are the layers I built. The MPC and WBC controllers and the hardware were built by teammates.")
 
-At the top, a gait state machine decides what the robot should be doing. Below it, model-based controllers, built by teammates, work out where each foot should land and how hard each joint should push. My layers carry those decisions to the motors: a real-time loop that runs on a fixed beat, and the communication that delivers each command and reads back what the joint did.
+At the top, a gait state machine decides what the robot should be doing. Below it, two controllers built by teammates decide how to do it. Model predictive control (MPC) looks a short time ahead, like a driver watching the road rather than the bonnet, and plans the forces each foot should push with. Whole-body control (WBC) turns that plan into a torque for each of the twelve joints, while keeping the whole body balanced. My layers carry those decisions to the motors: a real-time loop that runs on a fixed beat, and the communication that delivers each command and reads back what the joint did.
 
 ## Talking to twelve motors on time
 
@@ -75,7 +75,7 @@ These tests showed that a panda's body and its climbing needed their own design 
 
 ## My contribution
 
-Over about a year, I led the quadruped's control software. I built the motor communication interfaces for EtherCAT, RS485, and LCM. I set up and tuned real-time Linux for a deterministic control loop. I built the state machine for standing, walking, and trotting. Teammates built the robot's hardware, the model-based locomotion controllers, and the Gazebo simulation. In the panda's concept phase, I worked on the robot-dog behaviors and the climbing-limb prototypes.
+Over about a year, I led the quadruped's control software. I built the motor communication interfaces for EtherCAT, RS485, and LCM. I set up and tuned real-time Linux for a deterministic control loop. I built the state machine for standing, walking, and trotting. Teammates built the robot's hardware, the MPC and WBC locomotion controllers, and the Gazebo simulation. My layers are what those controllers ran on when the robot walked on hardware. In the panda's concept phase, I worked on the robot-dog behaviors and the climbing-limb prototypes.
 
 ## Why it matters
 

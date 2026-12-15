@@ -81,7 +81,7 @@ Both modes need the drive's state machine handled carefully: switching on, enabl
 
 ## Connecting to MCCL
 
-MCCL is the team's motion library. It turns high-level commands such as lines, arcs, helixes, blended paths, speed override and homing into the stream of positions each axis needs. I connected it to the new EtherCAT driver, so applications written for MCCL could run on EtherCAT drives. Test programs for the driver and for MCCL checked each layer separately. The integrated stack went through several internal releases between October 2021 and January 2022.
+MCCL is the team's motion library, which I helped maintain but didn't write. It turns high-level commands such as lines, arcs, helixes, blended paths, speed override and homing into the stream of positions each axis needs. I connected it to the new EtherCAT driver, so applications written for MCCL could run on EtherCAT drives. Test programs for the driver and for MCCL checked each layer separately. The integrated stack went through several internal releases between October 2021 and January 2022.
 
 ## Supporting customers
 
@@ -89,7 +89,7 @@ Much of the work happened when customers connected their own hardware. I helped 
 
 ## What I contributed
 
-I took over the Preset Tool and continued its development, including the ENI comparison work and support for devices that didn't fit its assumptions. I added PP and CSP modes to the EtherCAT driver, connected the driver and the Preset Tool to MCCL, and supported customers and a partner during device bring-up. EC-Master is a commercial EtherCAT master, and the first version of the Preset Tool and the MCCL library existed before I joined.
+I took over the Preset Tool and continued its development, including the ENI comparison work and support for devices that didn't fit its assumptions. I added PP and CSP modes to the EtherCAT driver, connected the driver and the Preset Tool to MCCL, and supported customers and a partner during device bring-up. I also helped maintain MCCL. EC-Master is a commercial EtherCAT master. The first version of the Preset Tool existed before I joined, and MCCL was developed by others in the team.
 
 ## What it taught me
 

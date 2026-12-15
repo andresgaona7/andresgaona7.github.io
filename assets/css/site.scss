@@ -505,6 +505,16 @@ body[theme=dark] .theme-icon {
   -webkit-mask-image: url('/icons/linkedin.svg');
 }
 
+.social-logo-document {
+  mask-image: url('/icons/document.svg');
+  -webkit-mask-image: url('/icons/document.svg');
+}
+
+.social-logo-mail {
+  mask-image: url('/icons/mail.svg');
+  -webkit-mask-image: url('/icons/mail.svg');
+}
+
 @media (max-width: 900px) {
   .project-layout {
     display: block;
