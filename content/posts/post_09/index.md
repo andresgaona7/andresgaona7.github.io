@@ -86,6 +86,14 @@ To test the idea quickly, we dressed a commercial robot dog in a panda costume t
 
 These tests showed that a panda's body and its climbing needed their own design rather than a costume over a robot dog. The panda then became a separate project with a custom-built robot, described in [the bionic panda project]({{< relref "posts/post_10" >}}).
 
+## Engineering notes
+
+- **Control loop:** 500 Hz, written in C++ and running on PREEMPT-RT Linux.
+- **EtherCAT cycle:** 1 ms.
+- **Motor links:** EtherCAT, RS485 and LCM behind one shared interface, so the controllers above never see the protocol.
+- **Gait states:** Stand up, stand, walk and trot, with only safe transitions allowed between them.
+- **Timing:** Loop jitter on PREEMPT-RT was not formally measured.
+
 ## My contribution
 
 Over about a year, I led the quadruped's control software and a team of four engineers. I built the motor communication interfaces for EtherCAT, RS485, and LCM. I set up and tuned real-time Linux for a deterministic control loop. I built the state machine for standing, walking, and trotting. Teammates built the robot's hardware, the MPC and WBC locomotion controllers, and the Gazebo simulation. My layers are what those controllers ran on when the robot walked on hardware. In the panda's concept phase, I worked on the robot-dog behaviors and the climbing-limb prototypes.

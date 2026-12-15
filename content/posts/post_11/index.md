@@ -27,7 +27,7 @@ facts:
   - label: Status
     value: Several internal releases, used in customer device bring-up
   - label: Key result
-    value: One motion API for drives from many vendors, tested against device files from 30+ manufacturers
+    value: One motion API across more than 100 devices from many vendors
 draft: false
 ---
 
@@ -100,6 +100,14 @@ MCCL is the team's motion library, which I helped maintain but didn't write. It 
 
 Much of the work happened when customers connected their own hardware. I helped customer integration teams and an overseas hardware partner bring up their devices. That usually meant reading their ESI files, finding why a generated ENI didn't match the device, and fixing the tool or the driver. Each new device became another test case.
 
+## Engineering notes
+
+- **Cycle times:** 1 ms and 2 ms, including a mixed-rate network checked against a commercial tool's configuration.
+- **Real-time side:** The driver, EC-Master and the network card driver run in C++ on the RTX64 real-time core.
+- **Drive modes:** CiA 402 profile position (PP) and cyclic synchronous position (CSP), with the drive state machine handled in the driver.
+- **Configuration:** The ENI is generated from vendor ESI files, from the tool or as a C++ library call at startup.
+- **Device coverage:** More than 100 devices brought up, with ESI files from over 30 manufacturers to test against.
+
 ## What I contributed
 
 I took over the Preset Tool and continued its development, including the ENI comparison work and support for devices that didn't fit its assumptions. I added PP and CSP modes to the EtherCAT driver, connected the driver and the Preset Tool to MCCL, and supported customers and a partner during device bring-up. I also helped maintain MCCL. EC-Master is a commercial EtherCAT master. The first version of the Preset Tool existed before I joined, and MCCL was developed by others in the team.
@@ -108,4 +116,4 @@ I took over the Preset Tool and continued its development, including the ENI com
 
 The difficult part of multi-vendor motion control isn't the motion math. It's that every device describes itself a little differently, and a small mistake in a configuration file becomes a drive that silently ignores commands. The work was mostly careful comparison: generated file against reference, log against expectation, one vendor's ESI against another's.
 
-The archive doesn't include formal measurements of setup time or compatibility, so I don't claim numbers here. What it does show is the pattern I'd use again: automate the configuration, test against a trusted reference, and treat every unusual device as a test case.
+The archive doesn't include formal measurements of setup time, so I don't claim numbers for it here. What it does show is the pattern I'd use again: automate the configuration, test against a trusted reference, and treat every unusual device as a test case.

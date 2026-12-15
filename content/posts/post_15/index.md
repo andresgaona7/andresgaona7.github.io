@@ -97,6 +97,17 @@ In Gazebo, the policy walks, turns, and stops from standard speed commands, usin
 
 On the hardware side, the Panda V4 has 20 motors on a single CAN bus and an IMU. All 20 motors and the IMU have passed bench tests, and a step-by-step test plan for the whole robot is ready, from checks on a support stand to first steps on the floor.
 
+## Engineering notes
+
+- **Algorithm:** PPO from Stable-Baselines3, trained directly in MuJoCo.
+- **Policy network:** A small network with two hidden layers of 128 units, trained alongside a critic of the same size.
+- **Training time:** About 2 hours on the CPU, with several MuJoCo simulations running in parallel.
+- **Rates:** The policy runs every 20 ms (50 Hz); a position controller turns its targets into torque at 500 Hz.
+- **Observation:** The robot's state plus the next part of the panda-style reference walk.
+- **Action:** An offset added to each of the 20 joints' target angles.
+- **Randomization:** Link masses and inertias, center of mass position, and a fabric cover of up to 1.7 kg.
+- **Deployment check:** On export, the ROS 2 walking node's output is compared with the training environment's.
+
 ## What I contributed
 
 Leading a team of four, I ran the reinforcement learning work: generating the dog motion references, building the MuJoCo model and fitting the motions to it, designing the staged training and its rewards, adding the robot randomization and the behavior selector, and building the ROS 2 stack that runs the policy in Gazebo and on the robot. The mechanical team designed the robot's body. Because the earlier prototypes had already taught us the robot's model, motors and software, the training phase took about a month. Testing is still ongoing.

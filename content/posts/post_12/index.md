@@ -122,6 +122,14 @@ The grid covered x = 0.20–0.40 m, y = −0.30–0.20 m, and z = 0.10–0.50 m,
 
 This is more useful than asking whether the hand can touch each point, because it tests the whole task. It's still a planning result, not a hardware success rate. On a real robot, camera accuracy, calibration, motor tracking, and contact all matter too.
 
+## Engineering notes
+
+- **Planner:** OMPL RRTConnect through MoveIt 2.
+- **Grasp search:** Up to 32 inverse-kinematics solutions and 32 grasp angles per target, near-duplicates removed, plus a flipped-palm alternative.
+- **Executor:** A C++ node that smooths and speed-limits the plan, waits for the arm to arrive at each point, and reports a timeout if it doesn't.
+- **Collision model:** Both arms and hands, the torso and the head, with the gripper links allowed to touch the bamboo.
+- **Reachability test:** A 5 cm grid over x = 0.20–0.40 m, y = −0.30–0.20 m and z = 0.10–0.50 m, running the full pick-and-place at every point.
+
 ## What I contributed
 
 I did the grasping work described here: preparing the robot model and MoveIt configuration, writing the trajectory executor with its arrival and timeout checks, building the MTC pick-and-place pipeline and its grasp improvements, extending collision checking to the full upper body, and writing the reachability test. The work was validated in simulation. The real arm was used only for simple single-arm motions.
