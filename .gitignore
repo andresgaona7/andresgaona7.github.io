@@ -5,3 +5,6 @@ scripts/process_images/venv/
 __pycache__
 
 .DS_Store
+
+# CV build output (the PDF is published to static/ by curriculum_vitae/.latexmkrc)
+curriculum_vitae/build/

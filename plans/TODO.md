@@ -202,7 +202,7 @@ website, or removed from the CV.
 
 - A link to the website in the header (once the address is confirmed).
 - For each project in `sections/projects.tex`, a short link to its post, for
-  example `andresgaona7.github.io/my_website/posts/post_11/` (using the
+  example `andresgaona7.github.io/posts/post_11/` (using the
   confirmed address). Keep project names consistent with the post titles.
 - Results the website supports that the CV lacks: 94% grasp success on 30
   unseen objects (post_05); about 90% lower gantry sync error (post_03);
@@ -423,6 +423,7 @@ The user makes all changes on GitHub; this task only **drafts** them.
 4. Give the user the list and drafts. Ask before creating any file.
 
 **Result:** 2026-12-15 (redone after T1–T8): drafts given in chat for the 9 remaining public repos and the 6 unpushed T3–T8 repos (pin all six once pushed), using the website address from the CV header (`andresgaona7.github.io/my_website`). Nothing changed on GitHub; no files created.
+**Note, 2026-12-15:** the website repo was later renamed to `andresgaona7.github.io`, so the address in these drafts is now `https://andresgaona7.github.io/`.
 
 ---
 
@@ -430,6 +431,15 @@ The user makes all changes on GitHub; this task only **drafts** them.
 
 **Depends on:** T2, and whichever of T3–T8 and T11–T14 the user has actually pushed to
 GitHub. Ask the user for each repo's final URL; don't assume.
+
+**Website address (confirmed 2026-12-15):** `https://andresgaona7.github.io/`.
+The website repo was renamed from `my_website` to `andresgaona7.github.io`;
+post links are `https://andresgaona7.github.io/posts/post_xx/`. The CV
+(`curriculum_vitae/`) already uses this address.
+
+**State before T10 (2026-12-15):** all ten repos in `~/Documents/portfolio_code/`
+are pushed to `https://github.com/andresgaona7/<folder-name>` with green CI,
+including T12's `panda-rl-walking`.
 
 **Steps**
 

@@ -1,0 +1,58 @@
+\section{Selected Projects}
+
+\begin{itemize}
+  \item \textbf{Real-Time Control Software for an In-House Quadruped}
+    \begin{itemize}
+      \item Led a team of four. Built motor communication over EtherCAT, RS485 and LCM behind one interface, a 500\,Hz C++ control loop on \mbox{PREEMPT-RT} Linux, and the stand, walk and trot state machine.
+      \item Teammates built the MPC and WBC controllers on these layers; the robot went from Gazebo to walking outdoors on asphalt, curbs and paving stones.
+    \end{itemize}
+
+  \item \textbf{Teaching the Panda Robot to Walk with Reinforcement Learning}
+    \begin{itemize}
+      \item Led the reinforcement learning work and built the robot's ROS~2 stack: a PPO policy trained in MuJoCo to imitate animal motion, with randomized masses and a fabric costume of up to 1.7\,kg.
+      \item In simulation it walks at 5--22\,cm/s and turns and stops on command through ROS~2 in Gazebo. All 20 motors and the IMU are bench-tested; floor tests are next.
+    \end{itemize}
+
+  \item \textbf{Building a Panda Robot That Grips, Climbs, and Walks}
+    \begin{itemize}
+      \item Led the software (ROS~2 workspace, CubeMars and Dynamixel motor drivers, balance-aware gait); cut the walking cycle from 25\,s to 8.3\,s.
+    \end{itemize}
+
+  \item \textbf{Planning a Panda Robot's Bamboo Grasp with MoveIt 2}
+    \begin{itemize}
+      \item Built the MoveIt 2 setup, a C++ trajectory executor, a MoveIt Task Constructor pick-and-place pipeline, and a reachability map of where the full task plans successfully.
+    \end{itemize}
+
+  \item \textbf{One Motion API for EtherCAT Drives from Many Vendors}
+    \begin{itemize}
+      \item Helped maintain MCCL (five-person team). Took over the ESI-to-ENI network configuration tool (two people), added CiA 402 PP and CSP modes to the C++ EtherCAT driver on RTX64, and connected both to MCCL.
+      \item 1\,ms and 2\,ms cycles; more than 100 devices brought up for customers, with ESI files from over 30 manufacturers.
+    \end{itemize}
+
+  \item \textbf{A Robot That Sorts Plastic Waste on a Moving Conveyor}
+    \begin{itemize}
+      \item Built the vision module (Python, OpenCV, YOLO on GPU, Intel RealSense depth, Modbus TCP) and designed the fast-picking algorithm for a delta robot on a moving conveyor.
+      \item 97\% recognition and 60 picks a minute in the lab; deployed in a recycling plant, where real waste brought vision accuracy to about 83\%.
+    \end{itemize}
+
+  \item \textbf{Turning G-code into Motion on an EtherCAT Controller}
+    \begin{itemize}
+      \item Built alone over about nine months: a C\# G-code interpreter with tool radius compensation, a 3D toolpath preview, the link to the EtherCAT motion library, and the operator screen.
+    \end{itemize}
+
+  \item \textbf{Letting a Swarm Tune the Machine}
+    \begin{itemize}
+      \item Designed a particle swarm auto-tuner with safeguards for noisy hardware; cut gantry synchronization error by about 90\% at 3 and 5\,Hz. Also built a spectrometer-guided optical alignment application.
+    \end{itemize}
+
+  \item \textbf{Finding Safe Grasps on Objects a Robot Has Never Seen}
+    \begin{itemize}
+      \item Master's research: a CNN and a particle swarm with a confidence check found a grasp in about 2\,s, with 94\% success on 30 unseen objects on a St\"aubli arm.
+    \end{itemize}
+
+  \item \textbf{From Point Clouds to Automatic Robot Paths}
+    \begin{itemize}
+      \item Generated robot paths from 3D scans (Python, PCL, Intel RealSense) for weld inspection and spray painting, with camera-to-robot calibration; tested on a physical robot.
+    \end{itemize}
+\end{itemize}
+
