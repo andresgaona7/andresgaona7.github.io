@@ -8,7 +8,6 @@ This repository contains the Hugo source for Andres Gaona's robotics portfolio a
 - `assets/`: optimized images and videos used by the site.
 - `layouts/`: site-owned Hugo templates for the shared shell, homepage, archives, and project pages.
 - `info/`: git-ignored raw source material per post (code, videos, photos, papers), used to prepare portfolio posts.
-- `scripts/`: local maintenance scripts, including media conversion tools.
 - `public/`: generated Hugo output; git-ignored and rebuilt by `hugo`.
 
 ## Editing Workflow
@@ -17,7 +16,6 @@ Edit portfolio posts in `content/posts/` and the About page in `content/about/`.
 
 Use `info/post_xx/` for each post's source material. Use `assets/` for the optimized media files referenced by Hugo content.
 
-Media processing tools live in `scripts/process_images/`. The scripts use their own folder as the base path, so they can be run from the repository root or from inside `scripts/process_images/`.
 
 ## Project Ordering
 

@@ -1,6 +1,5 @@
-/info/
+info/
 public/
-scripts/process_images/venv/
 __pycache__
 
 .DS_Store
