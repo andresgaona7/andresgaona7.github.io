@@ -1,9 +1,5 @@
 title = "Andrés Gaona — Robotics R&D Engineer"
 languageCode = "en"
-ignoreErrors = [
-"error-remote-getjson",
-"error-missing-instagram-accesstoken"
-]
 
 
 [caches.images]
@@ -82,7 +78,6 @@ rss = 10
 
 [params.home.profile]
 enable = true
-avatarURL = "images/avatar.png"
 title = ""
 subtitle = "Robotics engineer with 8+ years of experience in software, system integration and real-time motion control. I take robots from algorithm and simulation to real hardware."
 stack = ["C++", "Python", "ROS 2", "MoveIt 2", "EtherCAT", "CAN"]
