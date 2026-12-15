@@ -13,6 +13,14 @@
                         {{- . | safeHTML -}}
                     </div>
                 {{- end -}}
+                {{- with $profile.stack -}}
+                    <p class="home-banner-stack" aria-label="Main tools">
+                        {{- range $i, $item := . -}}
+                            {{- if $i }} · {{ end -}}
+                            <span>{{ $item }}</span>
+                        {{- end -}}
+                    </p>
+                {{- end -}}
                 <div class="home-banner-links" aria-label="Profile links">
                     <a class="home-banner-link home-banner-link-primary" href="/andres-gaona-cv.pdf">
                         <span class="social-logo social-logo-document" aria-hidden="true"></span>
