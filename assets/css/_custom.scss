@@ -1483,6 +1483,10 @@ a:hover {
   p {
     margin: 0 0 1rem;
     color: var(--site-text);
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
   }
 
   a {
