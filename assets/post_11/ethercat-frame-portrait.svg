@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="736" viewBox="0 0 560 736" role="img" aria-labelledby="title desc">
+  <title id="title">Layout of an EtherCAT frame and the working counter</title>
+  <desc id="desc">An EtherCAT frame is a standard Ethernet frame of 64 to 1518 bytes: a 14-byte Ethernet header, a 2-byte EtherCAT header, one or more datagrams and a 4-byte checksum. Each datagram has a 10-byte header, a data area with one slot per device (drive 1, drive 2 and an I/O module) and a 2-byte working counter. As the frame passes along the cable, each device reads and writes its slot and adds one to the working counter, so it leaves the master at 0 and returns at 3.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+    <marker id="arrowT" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 Z" fill="#0f766e"/></marker>
+    <marker id="arrowS" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="2" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M10 0 L0 5 L10 10 Z" fill="#64748b"/></marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .lab { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .labs { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .cp { font: 400 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .sm { font: 400 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .mono { font: 600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #172033; }
+      .monos { font: 500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #475569; }
+      .monob { font: 700 22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #172033; }
+      .tag { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .tagt { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #0f766e; }
+      .taga { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #b45309; }
+      .tagg { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #64748b; }
+      .card { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .dash { fill: #f8fafc; stroke: #0f766e; stroke-width: 2; stroke-dasharray: 6 5; }
+      .grey { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 2; }
+      .blue { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 2; }
+      .teal { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2; }
+      .amber { fill: #fef3c7; stroke: #b45309; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .flowt { fill: none; stroke: #0f766e; stroke-width: 2.5; stroke-dasharray: 6 5; marker-end: url(#arrowT); }
+      .line { fill: none; stroke: #64748b; stroke-width: 2; }
+      .cable { fill: none; stroke: #172033; stroke-width: 4; stroke-linecap: round; }
+      .grid { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 5; }
+      .zoom { fill: none; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .icon { fill: none; stroke: #172033; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="560" height="736" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">One frame carries data</text>
+  <text x="28" y="88" class="heading">for every device on the line</text>
+  <text x="24" y="128" class="tag">ONE ETHERNET FRAME · 64–1518 BYTES</text>
+  <rect class="grey" x="24" y="140" width="96" height="56" rx="6"/>
+  <text x="72" y="164" class="mono" text-anchor="middle">Ethernet</text>
+  <text x="72" y="186" class="monos" text-anchor="middle">14 B</text>
+  <rect class="grey" x="120" y="140" width="84" height="56" rx="6"/>
+  <text x="162" y="164" class="mono" text-anchor="middle">EtherCAT</text>
+  <text x="162" y="186" class="monos" text-anchor="middle">2 B</text>
+  <rect class="blue" x="204" y="140" width="252" height="56" rx="6"/>
+  <text x="330" y="164" class="labs" text-anchor="middle">Datagrams</text>
+  <text x="330" y="186" class="monos" text-anchor="middle">1…n</text>
+  <rect class="grey" x="456" y="140" width="80" height="56" rx="6"/>
+  <text x="496" y="164" class="mono" text-anchor="middle">Check</text>
+  <text x="496" y="186" class="monos" text-anchor="middle">4 B</text>
+  <path class="zoom" d="M204 196 L24 262 M456 196 L536 262"/>
+  <text x="280" y="240" class="tag" text-anchor="middle">ONE DATAGRAM</text>
+  <rect class="grey" x="24" y="262" width="118" height="58" rx="6"/>
+  <text x="83" y="287" class="mono" text-anchor="middle">Header</text>
+  <text x="83" y="309" class="monos" text-anchor="middle">10 B</text>
+  <rect class="blue" x="142" y="262" width="298" height="58" rx="6"/>
+  <rect class="teal" x="150" y="270" width="88" height="42" rx="5"/>
+  <text x="194" y="296" class="mono" text-anchor="middle">Drive 1</text>
+  <rect class="teal" x="246" y="270" width="88" height="42" rx="5"/>
+  <text x="290" y="296" class="mono" text-anchor="middle">Drive 2</text>
+  <rect class="teal" x="342" y="270" width="88" height="42" rx="5"/>
+  <text x="386" y="296" class="mono" text-anchor="middle">I/O</text>
+  <rect class="amber" x="440" y="262" width="96" height="58" rx="6"/>
+  <text x="488" y="287" class="mono" text-anchor="middle">WKC</text>
+  <text x="488" y="309" class="monos" text-anchor="middle">2 B</text>
+  <text x="24" y="368" class="tag">AS THE FRAME PASSES EACH DEVICE</text>
+  <rect class="card" x="24" y="388" width="84" height="48" rx="8"/>
+  <text x="66" y="418" class="labs" text-anchor="middle">Master</text>
+  <path class="cable" d="M108 412 H518"/>
+  <path d="M516 402 L532 412 L516 422 Z" fill="#172033"/>
+  <rect class="amber" x="109" y="399" width="62" height="26" rx="13"/>
+  <text x="140" y="417" class="monos" text-anchor="middle">WKC 0</text>
+  <path class="line" d="M196 414 V456"/>
+  <rect class="teal" x="146" y="456" width="100" height="98" rx="10"/>
+  <circle class="icon" cx="192" cy="484" r="13"/>
+  <circle class="icon" cx="192" cy="484" r="4"/>
+  <path class="icon" d="M205 484 H214"/>
+  <text x="196" y="520" class="labs" text-anchor="middle">Drive 1</text>
+  <text x="196" y="541" class="monos" text-anchor="middle">read·write</text>
+  <rect class="amber" x="221" y="399" width="62" height="26" rx="13"/>
+  <text x="252" y="417" class="monos" text-anchor="middle">WKC 1</text>
+  <path class="line" d="M308 414 V456"/>
+  <rect class="teal" x="258" y="456" width="100" height="98" rx="10"/>
+  <circle class="icon" cx="304" cy="484" r="13"/>
+  <circle class="icon" cx="304" cy="484" r="4"/>
+  <path class="icon" d="M317 484 H326"/>
+  <text x="308" y="520" class="labs" text-anchor="middle">Drive 2</text>
+  <text x="308" y="541" class="monos" text-anchor="middle">read·write</text>
+  <rect class="amber" x="333" y="399" width="62" height="26" rx="13"/>
+  <text x="364" y="417" class="monos" text-anchor="middle">WKC 2</text>
+  <path class="line" d="M420 414 V456"/>
+  <rect class="teal" x="370" y="456" width="100" height="98" rx="10"/>
+  <rect class="icon" x="406" y="474" width="28" height="16" rx="3"/>
+  <path class="icon" d="M411 490 V498 M417 490 V498 M423 490 V498 M429 490 V498"/>
+  <text x="420" y="520" class="labs" text-anchor="middle">I/O</text>
+  <text x="420" y="541" class="monos" text-anchor="middle">read·write</text>
+  <rect class="amber" x="445" y="399" width="62" height="26" rx="13"/>
+  <text x="476" y="417" class="monos" text-anchor="middle">WKC 3</text>
+  <rect class="card" x="24" y="580" width="512" height="128" rx="12"/>
+  <text x="44" y="610" class="cp">Each device that handles the datagram adds one.</text>
+  <text x="44" y="636" class="cp">Back at the master, 3 means all three answered.</text>
+  <text x="44" y="662" class="cp">In the mixed-timing test, one read came back</text>
+  <text x="44" y="688" class="cp">with 0 instead of 1.</text>
+</svg>

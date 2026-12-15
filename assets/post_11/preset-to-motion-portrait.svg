@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="946" viewBox="0 0 560 946" role="img" aria-labelledby="title desc">
+  <title id="title">From vendor device files to synchronized motion</title>
+  <desc id="desc">ESI files from vendors A, B and C flow into the Preset Tool, which scans the bus for vendor and product IDs, matches every device to its ESI file, and applies the chosen data and cycle time. It writes one ENI network file with device addresses, cyclic commands, clock sync and the process image. EC-Master uses it to move every device through INIT, PRE-OP and SAFE-OP to OP. MCCL then commands PP or CSP motion with the same calls for every drive brand.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+    <marker id="arrowT" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 Z" fill="#0f766e"/></marker>
+    <marker id="arrowS" viewBox="0 0 10 10" markerWidth="6.5" markerHeight="6.5" refX="2" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M10 0 L0 5 L10 10 Z" fill="#64748b"/></marker>
+    <style>
+      .heading { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .lab { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .labs { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+      .cp { font: 400 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .sm { font: 400 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .mono { font: 600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #172033; }
+      .monos { font: 500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #475569; }
+      .monob { font: 700 22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #172033; }
+      .tag { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #1d4ed8; }
+      .tagt { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #0f766e; }
+      .taga { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #b45309; }
+      .tagg { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; fill: #64748b; }
+      .card { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .dash { fill: #f8fafc; stroke: #0f766e; stroke-width: 2; stroke-dasharray: 6 5; }
+      .grey { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 2; }
+      .blue { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 2; }
+      .teal { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2; }
+      .amber { fill: #fef3c7; stroke: #b45309; stroke-width: 2; }
+      .flow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .flowt { fill: none; stroke: #0f766e; stroke-width: 2.5; stroke-dasharray: 6 5; marker-end: url(#arrowT); }
+      .line { fill: none; stroke: #64748b; stroke-width: 2; }
+      .cable { fill: none; stroke: #172033; stroke-width: 4; stroke-linecap: round; }
+      .grid { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 5; }
+      .zoom { fill: none; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .icon { fill: none; stroke: #172033; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="560" height="946" rx="18" fill="#f8fafc"/>
+  <text x="28" y="54" class="heading">From a vendor's device file</text>
+  <text x="28" y="88" class="heading">to synchronized motion</text>
+  <path class="card" d="M40 124 H142 L160 142 V214 H40 Z"/>
+  <path class="line" d="M142 124 V142 H160"/>
+  <text x="100" y="166" class="monob" text-anchor="middle">ESI</text>
+  <text x="100" y="192" class="sm" text-anchor="middle">Vendor A</text>
+  <path class="card" d="M220 124 H322 L340 142 V214 H220 Z"/>
+  <path class="line" d="M322 124 V142 H340"/>
+  <text x="280" y="166" class="monob" text-anchor="middle">ESI</text>
+  <text x="280" y="192" class="sm" text-anchor="middle">Vendor B</text>
+  <path class="card" d="M400 124 H502 L520 142 V214 H400 Z"/>
+  <path class="line" d="M502 124 V142 H520"/>
+  <text x="460" y="166" class="monob" text-anchor="middle">ESI</text>
+  <text x="460" y="192" class="sm" text-anchor="middle">Vendor C</text>
+  <path class="flow" d="M100 216 L228 268"/>
+  <path class="flow" d="M280 216 V266"/>
+  <path class="flow" d="M460 216 L332 268"/>
+  <rect class="card" x="24" y="270" width="512" height="196" rx="12"/>
+  <text x="44" y="298" class="tag">PRESET TOOL</text>
+  <text x="44" y="324" class="lab">Builds one network file</text>
+  <circle cx="58" cy="354" r="13" fill="#1d4ed8"/>
+  <text x="58" y="359" class="mono" text-anchor="middle" style="fill:#fff">1</text>
+  <text x="84" y="360" class="cp">Scan the bus for vendor and product IDs</text>
+  <circle cx="58" cy="390" r="13" fill="#1d4ed8"/>
+  <text x="58" y="395" class="mono" text-anchor="middle" style="fill:#fff">2</text>
+  <text x="84" y="396" class="cp">Match every device to its ESI file</text>
+  <circle cx="58" cy="426" r="13" fill="#1d4ed8"/>
+  <text x="58" y="431" class="mono" text-anchor="middle" style="fill:#fff">3</text>
+  <text x="84" y="432" class="cp">Pick the data to exchange and cycle time</text>
+  <path class="flow" d="M280 468 V500"/>
+  <path class="card" d="M150 504 H392 L410 522 V664 H150 Z"/>
+  <path class="line" d="M392 504 V522 H410"/>
+  <text x="174" y="542" class="monob">ENI</text>
+  <text x="386" y="542" class="monos" text-anchor="end">network file</text>
+  <rect x="176" y="561" width="10" height="10" rx="2" fill="#1d4ed8"/>
+  <text x="196" y="572" class="monos">device addresses</text>
+  <rect x="176" y="585" width="10" height="10" rx="2" fill="#1d4ed8"/>
+  <text x="196" y="596" class="monos">cyclic commands</text>
+  <rect x="176" y="609" width="10" height="10" rx="2" fill="#1d4ed8"/>
+  <text x="196" y="620" class="monos">clock sync</text>
+  <rect x="176" y="633" width="10" height="10" rx="2" fill="#1d4ed8"/>
+  <text x="196" y="644" class="monos">process image</text>
+  <path class="flow" d="M280 666 V698"/>
+  <text x="24" y="724" class="tag">EC-MASTER BRINGS EVERY DEVICE UP</text>
+  <rect class="grey" x="24" y="738" width="104" height="42" rx="21"/>
+  <text x="76" y="765" class="mono" text-anchor="middle">INIT</text>
+  <path class="flow" d="M132 759 H154"/>
+  <rect class="grey" x="160" y="738" width="104" height="42" rx="21"/>
+  <text x="212" y="765" class="mono" text-anchor="middle">PRE-OP</text>
+  <path class="flow" d="M268 759 H290"/>
+  <rect class="grey" x="296" y="738" width="104" height="42" rx="21"/>
+  <text x="348" y="765" class="mono" text-anchor="middle">SAFE-OP</text>
+  <path class="flow" d="M404 759 H426"/>
+  <rect class="teal" x="432" y="738" width="104" height="42" rx="21"/>
+  <text x="484" y="765" class="mono" text-anchor="middle">OP</text>
+  <path class="flow" d="M280 782 V814"/>
+  <rect class="card" x="24" y="818" width="512" height="100" rx="12"/>
+  <text x="44" y="846" class="tagt">MCCL</text>
+  <text x="44" y="872" class="lab">Command motion</text>
+  <text x="44" y="900" class="cp">The same calls, whatever the drive brand</text>
+  <rect class="blue" x="404" y="836" width="52" height="30" rx="15"/>
+  <text x="430" y="857" class="mono" text-anchor="middle">PP</text>
+  <rect class="teal" x="464" y="836" width="56" height="30" rx="15"/>
+  <text x="492" y="857" class="mono" text-anchor="middle">CSP</text>
+</svg>

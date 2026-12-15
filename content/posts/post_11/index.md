@@ -1,99 +1,98 @@
 ---
-title: Real-Time Multi-Vendor EtherCAT Motion Control (MCCL)
+title: One Motion API for EtherCAT Drives from Many Vendors
+subtitle: Taking over a network configuration tool, adding PP and CSP modes to the driver, and connecting it all to the MCCL motion library
 date: 2026-01-27T17:24:41+08:00
 weight: 10
 author: Andrés Gaona
 featuredImage: post_11/cover.webp
 categories:
-  - Motion control library
+  - Motion control
+  - Industrial automation
 tags:
-  - MCCL
   - EtherCAT
-  - Preset tool
-  - Profile position
-  - Control synchronous position
+  - MCCL
+  - C++
+  - RTX64
+  - CiA 402
+  - ESI and ENI
 draft: false
 ---
 
-A real-time, multi-vendor EtherCAT motion control platform was developed to abstract vendor differences while ensuring deterministic, synchronized multi-axis motion. 
+Industrial machines often mix servo drives and I/O modules from different brands on one EtherCAT network. I worked on the software that lets them all be configured and moved the same way. I took over a tool that turns each vendor's device file into a network configuration, added profile position (PP) and cyclic synchronous position (CSP) modes to the EtherCAT driver, and connected both to the MCCL motion library. I also helped customers bring up their own devices.
 
 <!--more-->
 
-## Summary
+## Many brands, one cable
 
-A real-time, multi-vendor EtherCAT motion control solution was developed to remove vendor-specific complexity while preserving deterministic performance. The project centered on a scalable compatibility layer that unified 84 EtherCAT devices from different manufacturers under a single motion control API, with full support for standard CSP and PP motion modes. To accelerate deployment and reduce configuration errors, an automated preset tool was created to convert vendor ESI files into compliant ENI configurations, significantly reducing setup time. Running on an RTX-based real-time platform and implemented in C++, the system improved motion compatibility by ~20% and enabled reliable multi-axis synchronization. Beyond the technical outcomes, the solution supported customer adoption and contributed to a 100% increase in customer requests through close collaboration with international industrial partners.
+EtherCAT is a fieldbus: one Ethernet cable runs from the controller through every drive and I/O module in a machine. A single frame travels down the line like a train, and each device drops off its data and picks up new commands as the frame passes, every millisecond or faster. That speed is what lets several motors move in sync.
 
-## 🧠 Overview & Challenges
+The catch is that every device has to be described exactly. Each vendor ships an **ESI** file, an XML datasheet that lists what the device can send and receive. Before the network can start, the controller needs an **ENI** file, a timetable for the whole train: which device sits where, which values travel in each cycle, and how the clocks are synchronized. Vendors provide desktop tools to build the ENI, but they're per-vendor and manual. A customer with drives from three brands would face three sets of differences.
 
-In industrial automation, achieving deterministic, synchronized motion control across multiple EtherCAT vendors remains a major bottleneck. Each vendor’s device behaves slightly differently — inconsistencies in parameter mapping, configuration files, and motion modes make real-time integration complex, error-prone, and unscalable.
+The team's goal was to hide those differences. A customer should plug in their devices, generate the configuration automatically, and command motion through one API.
 
-The challenge of this project was to:
+## How the stack is built
 
-- Abstract away vendor differences without sacrificing performance.
-- Build a scalable, real-time motion control stack that supports standard profiles like CoE, CSP, and PP.
-- Enable seamless multi-axis synchronization with predictable timing.
-- Reduce setup time and manual configuration errors across heterogeneous EtherCAT networks.
+![Seven layers of the motion stack, from customer programs through MCCL, EcDriver, the Preset Tool SDK, EC-Master and the network card down to the drives](post_11/motion-stack-portrait.svg "The layers of the motion stack. Everything in the shaded area runs on the RTX64 real-time core. The driver and the Preset Tool are the parts I worked on most. EC-Master is a commercial product.")
 
----
+Each layer has one job. Applications only talk to MCCL. MCCL turns paths into positions for each axis, and the driver turns those into commands each drive understands. EC-Master moves the data over the cable every cycle, using the network file the Preset Tool built at startup.
 
-## 📦 Project Description
+The stack ran on Windows with RTX64, which gives part of the PC a hard real-time core. The driver, EC-Master and the network card driver ran there in C++, so the motion cycle wasn't delayed by whatever else Windows was doing.
 
-This project delivered a full digital EtherCAT motion control solution built on a deterministic RTX-based platform in C++.
+## The pipeline from device file to motion
 
-The architecture consists of:
+![Six steps from loading vendor device files to commanding PP or CSP motion through MCCL](post_11/preset-to-motion-portrait.svg "The Preset Tool turns device files into a network file. EC-Master and the driver bring the network up, and MCCL gives applications one motion API.")
 
-- MCCL API – High-level motion control interface used by applications.
-- EcDriver – Low-level EtherCAT driver handling frame I/O, sync, and mode abstraction (CSP/PP).
-- Preset Tool SDK – Automated device onboarding via ESI parsing and ENI generation.
-- RTX Runtime – Hard real-time task execution to ensure predictable multi-axis behavior.
+## Taking over the Preset Tool
 
-Together, these technologies enable *plug-and-scale EtherCAT motion control* with consistent performance — eliminating vendor fragmentation while supporting industry-standard motion profiles.
+The Preset Tool already existed when I joined the project. Its original version supported drives from four brands. A colleague handed it over to me in mid-2021, and I continued its development from version 2.2.
 
----
+The tool works in a few steps. It loads every ESI file in a folder, scans the bus, and reads each connected device's vendor ID and product code to find its matching ESI. Then it asks which data to exchange and how often, and writes the ENI.
 
-## ⭐ Key Contributions
+The tool can also be called as a C++ library, so the motion software can generate the ENI on its own at startup. Over time, the project collected ESI files from more than 30 manufacturers to test against.
 
-### 1. **Multi-Vendor EtherCAT Compatibility Layer**
+## Learning the network file byte by byte
 
-Designed and developed a unified abstraction that:
+To generate an ENI that the master would accept, I had to understand what each section meant, not just copy a working example. I worked through how commands are packed into the EtherCAT frame, how each device's data is mapped to an address, and when a device needs separate read and write commands instead of a combined one.
 
-- Integrates 84 EtherCAT slave modules across multiple manufacturers.
-- Normalizes discrepancies in CoE objects, sync behavior, and motion mode semantics.
-- Provides a consistent API for motion applications.
+![Layout of an EtherCAT frame: Ethernet header, EtherCAT header, datagrams and checksum, with one datagram split into header, per-device data slots and working counter](post_11/ethercat-frame-portrait.svg "What travels on the cable. One standard Ethernet frame carries datagrams, and each datagram carries a slot for every device plus a working counter. The ENI decides where every slot sits.")
 
-### 2. **Preset Tool SDK**
+The hardest case was mixed timing. A real machine may run one group of devices every 1 ms and another every 2 ms. I tested a two-drive setup like that against an ENI made with a commercial configuration tool. My generated file matched 83% of the reference, and most of the difference was in the process image, the section that maps each device's data. On the bus, the network still reached its operational state, but the master reported a working-counter error on one read command, and the drives' clocks drifted apart.
 
-Created a configuration automation toolkit that:
+![Timeline of two tasks: task 1 exchanges data with drive 1 every millisecond, task 2 with drive 2 every two milliseconds](post_11/mixed-cycle-times-portrait.svg "The mixed-timing test. Both rhythms have to fit in one network file, each with its own place in the process image.")
 
-- Parses vendor ESI files and generates compliant ENI configurations.
-- Removes manual configurations and drastically reduces setup time.
-- Minimizes human errors during device integration.
+From that comparison, I proposed letting the configuration file assign devices to separate tasks, each with its own cycle time.
 
-### 3. **Full Digital Motion Control Solution**
+## A device that is neither a drive nor an I/O module
 
-Delivered end-to-end support for real-time EtherCAT motion:
+Customers kept finding devices the tool hadn't seen before. One was an EtherCAT junction, a box that splits the network into branches. The tool decided each device's type by reading its profile number from the ESI file: 402 means a servo drive, anything else an I/O module.
 
-- Implemented CSP and PP mode support with standardized state transitions.
-- Built scalable driver interfaces for adding new servo drives effortlessly.
-- Improved system compatibility by ~20% through software-first solutions.
+The junction's ESI had no profile section and no data objects, so the tool forced it into one of the two types and produced an ENI that didn't work. My report traced the problem to that assumption and proposed adding a third device type for devices like it.
 
-### 4. **Cross-Functional Collaboration**
+![Four cards: servo drive with profile 402, I/O module with another profile number, junction with no profile, and the proposed third device type](post_11/device-types-portrait.svg "How the tool sorted devices, and where the junction fell through.")
 
-Worked closely with:
+## Two ways to command a move
 
-- PCB and semiconductor partners in Malaysia
-- Customer integration teams
+Once the network is running, the driver has to tell each drive how to move. Drives that follow the standard CiA 402 profile offer several modes. I added two of them to the driver:
 
-This collaboration increased adoption and drove a 100% growth in customer requests for motion solutions, turning technical capability into real-world demand.
+- **Profile position (PP):** the controller sends a target, speed and acceleration, and the drive plans the move itself. It's like giving a taxi driver an address.
+- **Cyclic synchronous position (CSP):** the controller sends a new position every cycle, and the drive follows it. It's like steering the car yourself. This is how several axes trace a line or an arc together.
 
----
+Both modes need the drive's state machine handled carefully: switching on, enabling, clearing faults, and changing modes in the right order. A drive that's in the wrong state just ignores commands. I wrote that handling into the driver so the same calls work on drives from different vendors.
 
-## 📈 Results & Impact
+## Connecting to MCCL
 
-| Outcome | Impact |
-|---------|--------|
-| 🔧 Multi-vendor support | Unified motion control across 84+ EtherCAT devices |
-| ⏱ Deterministic performance | Predictable, real-time multi-axis synchronization |
-| 🚀 Onboarding automation | Faster setup & fewer errors from ESI → ENI generation |
-| 📊 Increased compatibility | ~20% broader support for standard motion profiles |
-| 🤝 Customer growth | 100% boost in customer requests through improved integration |
+MCCL is the team's motion library. It turns high-level commands such as lines, arcs, helixes, blended paths, speed override and homing into the stream of positions each axis needs. I connected it to the new EtherCAT driver, so applications written for MCCL could run on EtherCAT drives. Test programs for the driver and for MCCL checked each layer separately. The integrated stack went through several internal releases between October 2021 and January 2022.
+
+## Supporting customers
+
+Much of the work happened when customers connected their own hardware. I helped customer integration teams and an overseas hardware partner bring up their devices. That usually meant reading their ESI files, finding why a generated ENI didn't match the device, and fixing the tool or the driver. Each new device became another test case.
+
+## What I contributed
+
+I took over the Preset Tool and continued its development, including the ENI comparison work and support for devices that didn't fit its assumptions. I added PP and CSP modes to the EtherCAT driver, connected the driver and the Preset Tool to MCCL, and supported customers and a partner during device bring-up. EC-Master is a commercial EtherCAT master, and the first version of the Preset Tool and the MCCL library existed before I joined.
+
+## What it taught me
+
+The difficult part of multi-vendor motion control isn't the motion math. It's that every device describes itself a little differently, and a small mistake in a configuration file becomes a drive that silently ignores commands. The work was mostly careful comparison: generated file against reference, log against expectation, one vendor's ESI against another's.
+
+The archive doesn't include formal measurements of setup time or compatibility, so I don't claim numbers here. What it does show is the pattern I'd use again: automate the configuration, test against a trusted reference, and treat every unusual device as a test case.
