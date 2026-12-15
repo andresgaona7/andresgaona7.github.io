@@ -77,14 +77,14 @@ reimplementation instead (like T3).
 
 ### Where to work
 
-- `info/` and `project_sources/` are git-ignored source archives. **Read them;
-  never edit them.**
+- `info/` is a git-ignored source archive. **Read it;
+  never edit it.**
 - **All code meant for GitHub goes in a new folder:
   `~/Documents/portfolio_code/`**, with **one new subfolder per repo**:
   `~/Documents/portfolio_code/<repo-name>/`. This applies to every code task
   (T3–T8).
   - Create the subfolder yourself, empty, and copy only the selected files into
-    it. Never prepare code inside `info/`, `project_sources/`, the website repo,
+    it. Never prepare code inside `info/`, the website repo,
     or a copy of an existing project folder.
   - If the subfolder already exists, stop and ask the user before touching it:
     another agent may be using it.
@@ -138,7 +138,7 @@ Follow these steps for every code task (T4–T8), and the relevant ones for T3:
 - Edits to project posts must follow the project skill in
   `.claude/skills/portfolio-post-editor/SKILL.md`.
 - Do not commit to the website repo without asking. Never commit anything
-  from `info/` or `project_sources/`.
+  from `info/`.
 
 ---
 
@@ -245,7 +245,7 @@ gives the claim public evidence.
 
 **Important:** write it **from scratch**, from the public CiA 402 standard and
 general knowledge only. **Do not open, copy, or paraphrase MCCL, Preset Tool,
-EcDriver, or any other code in `info/` or `project_sources/` for this task.**
+EcDriver, or any other code in `info/` for this task.**
 
 **Suggested scope** (confirm with the user before starting):
 
@@ -485,7 +485,7 @@ published. A small, new sample shows the same ideas.
 
 **Important:** write it **from scratch**, from public Stewart platform math and
 general knowledge only. **Do not open, copy, or paraphrase anything in
-`info/post_14/`, MCCL, or other code in `info/` or `project_sources/`.**
+`info/post_14/`, MCCL, or other code in `info/`.**
 
 **Post:** `content/posts/post_14/index.md`. The user wrote the operator
 application (preset motions, position readout, error handling, keyboard
