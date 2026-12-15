@@ -29,6 +29,7 @@ facts:
   - label: Code
     value: pso-autotuner on GitHub
     url: https://github.com/andresgaona7/pso-autotuner
+    note: Public rewrite (2026). The original code is ITRI-internal.
 draft: false
 ---
 

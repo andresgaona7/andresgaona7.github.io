@@ -40,6 +40,7 @@
 
             {{- range $groups -}}
                 {{- $names := .pages -}}
+                {{- $compact := .compact | default false -}}
                 <section class="projects-section" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
                     <div class="projects-section-header">
                         <h2 id="{{ .id }}-title">{{ .name }}</h2>
@@ -47,7 +48,7 @@
                     <div class="project-list">
                         {{- range $.Pages -}}
                             {{- if in $names (path.Base (strings.TrimSuffix "/" .File.Dir)) -}}
-                                {{- partial "project-list-item.html" (dict "project" . "labels" $projectLabels "summaries" $projectSummaries) -}}
+                                {{- partial "project-list-item.html" (dict "project" . "labels" $projectLabels "summaries" $projectSummaries "compact" $compact) -}}
                             {{- end -}}
                         {{- end -}}
                     </div>

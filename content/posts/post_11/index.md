@@ -29,8 +29,9 @@ facts:
   - label: Key result
     value: One motion API across more than 100 devices from many vendors
   - label: Code
-    value: cia402-drive-control (new sample, written from scratch)
+    value: cia402-drive-control on GitHub
     url: https://github.com/andresgaona7/cia402-drive-control
+    note: Public rewrite (2026). The original code is ITRI-internal.
 draft: false
 ---
 

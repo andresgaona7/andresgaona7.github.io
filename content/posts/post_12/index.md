@@ -32,6 +32,7 @@ facts:
   - label: Code
     value: moveit-bamboo-grasp on GitHub
     url: https://github.com/andresgaona7/moveit-bamboo-grasp
+    note: Public rewrite (2026). The original code is ITRI-internal.
 draft: false
 ---
 

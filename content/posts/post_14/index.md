@@ -29,8 +29,9 @@ facts:
   - label: Key result
     value: "Preset vibration motions and live keyboard control of a six-legged platform"
   - label: Code
-    value: stewart-platform-control (new sample, written from scratch)
+    value: stewart-platform-control on GitHub
     url: https://github.com/andresgaona7/stewart-platform-control
+    note: Public rewrite (2026). The original code is ITRI-internal.
 draft: false
 ---
 

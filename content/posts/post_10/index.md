@@ -31,6 +31,7 @@ facts:
   - label: Code
     value: panda-balance-gait on GitHub
     url: https://github.com/andresgaona7/panda-balance-gait
+    note: Public rewrite (2026). The original code is ITRI-internal.
 draft: false
 ---
 

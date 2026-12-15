@@ -275,6 +275,13 @@ a:hover {
     font-size: .9rem;
     line-height: 1.45;
   }
+
+  .project-fact-note {
+    display: block;
+    margin-top: .15rem;
+    color: var(--site-muted-soft);
+    font-size: .78rem;
+  }
 }
 
 .project-breadcrumb {
@@ -528,6 +535,11 @@ a:hover {
 
     &:hover h3 a {
       color: var(--projects-accent);
+    }
+
+    &.project-list-item-compact {
+      grid-template-columns: minmax(0, 1fr);
+      padding: .75rem 1rem;
     }
   }
 

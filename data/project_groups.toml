@@ -20,4 +20,5 @@ pages = ["post_12", "post_06", "post_05"]
 [[groups]]
 id = "other-work"
 name = "Other work"
+compact = true  # list without thumbnails
 pages = ["post_14", "post_01", "post_04", "post_02", "post_07"]

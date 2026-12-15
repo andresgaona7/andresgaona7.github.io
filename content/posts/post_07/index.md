@@ -30,6 +30,7 @@ facts:
   - label: Code
     value: satellite-tracker on GitHub
     url: https://github.com/andresgaona7/satellite-tracker
+    note: Public rewrite (2026). The original code is ITRI-internal.
 draft: false
 ---
 

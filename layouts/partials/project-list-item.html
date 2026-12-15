@@ -3,7 +3,8 @@
 {{- $cardLabel := index .labels $pageKey | default (index $project.Params.categories 0) | default (index $project.Params.tags 0) -}}
 {{- $cardSummary := index .summaries $pageKey | default ($project.Summary | plainify | htmlUnescape | truncate 170) -}}
 {{- $image := $project.Params.featuredImagePreview | default $project.Params.featuredImage -}}
-<article class="project-list-item">
+{{- if .compact -}}{{- $image = "" -}}{{- end -}}
+<article class="project-list-item{{ if .compact }} project-list-item-compact{{ end }}">
     {{- with $image -}}
         <div class="project-list-image">
             {{- dict "Src" . "Title" $project.Title "Resources" $project.Resources | partial "plugin/img.html" -}}

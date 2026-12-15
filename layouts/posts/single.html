@@ -61,7 +61,7 @@
             {{- range . -}}
               <div>
                 <dt>{{ .label }}</dt>
-                <dd>{{ if .url }}<a href="{{ .url }}">{{ .value }}</a>{{ else }}{{ .value }}{{ end }}</dd>
+                <dd>{{ if .url }}<a href="{{ .url }}">{{ .value }}</a>{{ else }}{{ .value }}{{ end }}{{ with .note }}<span class="project-fact-note">{{ . }}</span>{{ end }}</dd>
               </div>
             {{- end -}}
           </dl>

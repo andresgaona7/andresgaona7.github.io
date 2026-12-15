@@ -27,6 +27,7 @@ facts:
   - label: Code
     value: point-cloud-path-planner on GitHub
     url: https://github.com/andresgaona7/point-cloud-path-planner
+    note: Public rewrite (2026). The original code is ITRI-internal.
 draft: false
 ---
 

@@ -31,6 +31,7 @@ facts:
   - label: Code
     value: gcode-interpreter on GitHub
     url: https://github.com/andresgaona7/gcode-interpreter
+    note: Public rewrite (2026). The original code is ITRI-internal.
 draft: false
 ---
 
