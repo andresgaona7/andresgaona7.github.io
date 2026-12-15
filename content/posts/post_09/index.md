@@ -14,6 +14,19 @@ tags:
   - EtherCAT
   - Motor control
   - Gait control
+facts:
+  - label: Role
+    value: "Led the control software: motor communication, the real-time loop and the gait state machine"
+  - label: Team
+    value: "Led a team of four; teammates built the hardware, MPC and WBC"
+  - label: Duration
+    value: "About a year"
+  - label: Stack
+    value: "EtherCAT, RS485, LCM, PREEMPT-RT Linux, Gazebo"
+  - label: Status
+    value: "Walking on hardware, indoors and outdoors"
+  - label: Key result
+    value: "Took the robot from simulation to walking outdoors on asphalt, curbs and paving stones"
 draft: false
 ---
 
@@ -75,7 +88,7 @@ These tests showed that a panda's body and its climbing needed their own design 
 
 ## My contribution
 
-Over about a year, I led the quadruped's control software. I built the motor communication interfaces for EtherCAT, RS485, and LCM. I set up and tuned real-time Linux for a deterministic control loop. I built the state machine for standing, walking, and trotting. Teammates built the robot's hardware, the MPC and WBC locomotion controllers, and the Gazebo simulation. My layers are what those controllers ran on when the robot walked on hardware. In the panda's concept phase, I worked on the robot-dog behaviors and the climbing-limb prototypes.
+Over about a year, I led the quadruped's control software and a team of four engineers. I built the motor communication interfaces for EtherCAT, RS485, and LCM. I set up and tuned real-time Linux for a deterministic control loop. I built the state machine for standing, walking, and trotting. Teammates built the robot's hardware, the MPC and WBC locomotion controllers, and the Gazebo simulation. My layers are what those controllers ran on when the robot walked on hardware. In the panda's concept phase, I worked on the robot-dog behaviors and the climbing-limb prototypes.
 
 ## Why it matters
 

@@ -12,6 +12,19 @@ tags:
   - Virtual reality
   - Digital twin
   - Robot calibration
+facts:
+  - label: Role
+    value: "Virtual-to-robot communication, coordinate alignment and motion tests"
+  - label: Team
+    value: "Team prototype; colleagues built the VR interface"
+  - label: Duration
+    value: "About four months"
+  - label: Stack
+    value: "Unity, HTC Vive, TCP/IP, MCCL, QR markers"
+  - label: Status
+    value: "Prototype demonstration"
+  - label: Key result
+    value: "Average error below 1 mm in the tested setup"
 draft: false
 ---
 

@@ -15,6 +15,19 @@ tags:
   - C#
   - Joystick control
   - Motion control
+facts:
+  - label: Role
+    value: "Built the operator control application, preset motions and live control"
+  - label: Team
+    value: "Colleagues built the platform and its real-time kinematics"
+  - label: Duration
+    value: "About three months"
+  - label: Stack
+    value: "C#, WPF, EtherCAT motion controller"
+  - label: Status
+    value: "In-house test platform"
+  - label: Key result
+    value: "Preset vibration motions and live keyboard control of a six-legged platform"
 draft: false
 ---
 

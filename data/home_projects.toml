@@ -27,12 +27,11 @@ label = "Industrial Vision"
 summary = "YOLO vision and fast picking for a delta robot, taken from lab tests into a recycling plant."
 
 [[categories]]
-name = "Control & Robot Platforms"
-description = "Robot platforms and control systems where hardware integration, deterministic behavior, and validation matter."
+name = "More projects"
+description = "Recent projects not in the carousel."
 
 [[categories.projects]]
 page = "posts/post_10"
-title = "Building a Panda Robot That Grips, Climbs, and Walks"
 label = "Bio-Inspired Robotics"
 summary = "Climbing-limb grip tests, then a custom four-legged panda with a ROS 2 software stack and a balance-aware gait, from simulation to joystick-driven walking."
 
@@ -41,50 +40,44 @@ page = "posts/post_08"
 label = "Autonomous Mobile Robots"
 summary = "A low-cost ROS robot co-built from scratch as a student, then the EtherCAT drive interface, teleoperation, and odometry for an industrial AMR."
 
-[[categories.projects]]
+# Labels and summaries for the other projects on the Projects page. Not shown on Home.
+
+[[archive]]
+page = "posts/post_13"
+label = "CNC Interpreter"
+summary = "A G-code interpreter, 3D toolpath preview, and operator HMI that let an EtherCAT motion controller run CNC programs."
+
+[[archive]]
 page = "posts/post_03"
 label = "Auto-Tuning"
 summary = "A particle swarm tuner that found gantry synchronization gains and aligned optics from live sensor feedback."
 
-[[categories.projects]]
-page = "posts/post_14"
-label = "Parallel Robots"
-summary = "Operator software for an in-house Stewart platform used as a drone motion simulator, with preset motions and live keyboard control."
-
-[[categories]]
-name = "Manipulation & Perception"
-description = "Systems that turn visual information and planning into reliable physical robot actions."
-
-[[categories.projects]]
+[[archive]]
 page = "posts/post_05"
 label = "Robotic Manipulation"
 summary = "A CNN and particle swarm that find a safe two-finger grasp on unfamiliar objects in about 2 s, with 94% success on a real robot arm."
 
-[[categories.projects]]
-page = "posts/post_04"
-label = "Vision-Guided Control"
-summary = "A SCARA robot that finds a target with a camera and follows it, using checkerboard calibration and EtherCAT motion control."
+[[archive]]
+page = "posts/post_14"
+label = "Parallel Robots"
+summary = "Operator software for an in-house Stewart platform used as a drone motion simulator, with preset motions and live keyboard control."
 
-[[categories.projects]]
+[[archive]]
 page = "posts/post_01"
 label = "Path Planning"
 summary = "Automated robot paths generated from point-cloud geometry and exported to industrial motion-control systems."
 
-[[categories]]
-name = "Applied Automation"
-description = "Practical automation concepts that improve programming, operation, and real-world system usability."
+[[archive]]
+page = "posts/post_04"
+label = "Vision-Guided Control"
+summary = "A SCARA robot that finds a target with a camera and follows it, using checkerboard calibration and EtherCAT motion control."
 
-[[categories.projects]]
+[[archive]]
 page = "posts/post_02"
 label = "VR Teaching"
 summary = "A robot trajectory taught with a VR controller, previewed on a Unity digital twin, and reproduced on a physical robot."
 
-[[categories.projects]]
+[[archive]]
 page = "posts/post_07"
 label = "Satellite Tracking"
 summary = "SGP4 orbit prediction and antenna pointing angles for a satellite ground station, within 1° of online trackers and 2° of commercial software on a real antenna."
-
-[[categories.projects]]
-page = "posts/post_13"
-label = "CNC Interpreter"
-summary = "A G-code interpreter, 3D toolpath preview, and operator HMI that let an EtherCAT motion controller run CNC programs."

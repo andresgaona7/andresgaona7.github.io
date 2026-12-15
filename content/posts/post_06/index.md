@@ -15,6 +15,19 @@ tags:
   - Delta robot
   - Modbus
   - Waste sorting
+facts:
+  - label: Role
+    value: "Built the vision module and designed the fast-picking algorithm"
+  - label: Team
+    value: "A mechanical team built the delta robot, conveyor, suction and low-level motion control"
+  - label: Duration
+    value: "About a year"
+  - label: Stack
+    value: "Python, OpenCV, YOLO on GPU, Intel RealSense, Modbus TCP"
+  - label: Status
+    value: "Deployed in a recycling plant"
+  - label: Key result
+    value: "97% recognition and 60 picks a minute in the lab; about 83% vision accuracy in the plant"
 draft: false
 ---
 
@@ -65,7 +78,7 @@ We first tested the system in the lab under controlled conditions: a fixed feed 
 - **Robot speed:** the delta robot completed 60 picking cycles per minute.
 - **Picking:** 87% of items were picked and dropped correctly.
 
-The system then went into production at a recycling plant. Real waste is much harder than a lab feed: bottles pile on top of each other, labels are torn, and items are crushed, dirty, or half-hidden. Based on my recollection, vision accuracy on the plant's line was about 83%. We didn't formally measure the other figures there.
+The system then went into production at a recycling plant. Real waste is much harder than a lab feed: bottles pile on top of each other, labels are torn, and items are crushed, dirty, or half-hidden. On the plant's line, vision accuracy dropped to about 83%. That figure is an estimate from operation rather than a logged test, and we didn't formally measure the other figures there.
 
 ![The sorting machine installed on a recycling plant's line, with its frame over the conveyor and the control screen beside it](post_06/img3.webp "The machine on the recycling plant's line, with the delta robot inside the white frame and the operator screen on the right.")
 

@@ -13,6 +13,19 @@ tags:
   - Motion control
   - EtherCAT
   - Camera calibration
+facts:
+  - label: Role
+    value: "Camera-to-robot calibration and the robot motion side"
+  - label: Team
+    value: "Two engineers, work split roughly evenly"
+  - label: Duration
+    value: "About a year"
+  - label: Stack
+    value: "C#, EtherCAT, checkerboard calibration, Epson SCARA"
+  - label: Status
+    value: "Demonstration"
+  - label: Key result
+    value: "A SCARA that finds a target with its camera and follows it when moved"
 draft: false
 ---
 

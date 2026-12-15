@@ -16,6 +16,11 @@
       {{- with .summary }}{{ $projectSummaries = merge $projectSummaries (dict $dataPage .) }}{{ end -}}
     {{- end -}}
   {{- end -}}
+  {{- range $homeProjects.archive -}}
+    {{- $projectLabels = merge $projectLabels (dict .page .label) -}}
+    {{- $dataPage := .page -}}
+    {{- with .summary }}{{ $projectSummaries = merge $projectSummaries (dict $dataPage .) }}{{ end -}}
+  {{- end -}}
   {{- $pageKey := strings.TrimSuffix "/" .File.Dir -}}
   {{- $projectLabel := index $projectLabels $pageKey | default (index .Params.categories 0) -}}
   {{- $projectSummary := index $projectSummaries $pageKey | default (.Summary | plainify | htmlUnescape) -}}
@@ -51,6 +56,16 @@
             </div>
           {{- end -}}
         </div>
+        {{- with .Params.facts -}}
+          <dl class="project-overview-facts">
+            {{- range . -}}
+              <div>
+                <dt>{{ .label }}</dt>
+                <dd>{{ .value }}</dd>
+              </div>
+            {{- end -}}
+          </dl>
+        {{- end -}}
       </aside>
 
       <details class="mobile-project-toc">
@@ -61,24 +76,6 @@
       <div class="content" id="content">{{ .Content }}</div>
 
       <footer class="project-footer">
-        <div class="project-footer-heading">
-          <p>Continue exploring</p>
-          <h2>More robotics work</h2>
-        </div>
-        <nav class="project-footer-nav" aria-label="Adjacent projects">
-          {{- with .PrevInSection -}}
-            <a href="{{ .RelPermalink }}" rel="prev">
-              <span>Previous project</span>
-              <strong>{{ .Title }}</strong>
-            </a>
-          {{- end -}}
-          {{- with .NextInSection -}}
-            <a href="{{ .RelPermalink }}" rel="next">
-              <span>Next project</span>
-              <strong>{{ .Title }}</strong>
-            </a>
-          {{- end -}}
-        </nav>
         <a class="project-footer-all" href="/posts/">View the complete project index <span aria-hidden="true">→</span></a>
       </footer>
     </article>

@@ -13,6 +13,19 @@ tags:
   - Optimization
   - Motion control
   - PSO
+facts:
+  - label: Role
+    value: "Designed the tuning algorithm and its safeguards, and built the optical tuning application"
+  - label: Team
+    value: "Solo"
+  - label: Duration
+    value: "About three months on the gantry, one on the optics"
+  - label: Stack
+    value: "C++, C#, Python, MATLAB / Simulink, MCCL"
+  - label: Status
+    value: "Tested on a real gantry and a real optical setup"
+  - label: Key result
+    value: "Gantry synchronization error cut by about 90% at 3 and 5 Hz"
 draft: false
 ---
 
@@ -82,7 +95,7 @@ Here, each particle was a set of three motor positions, and the score came from 
 
 ## How much time it saved
 
-From memory, tuning settings like these by hand used to take hours of trial and error. The automated searches finished in minutes: under 10 iterations on the gantry, and about five minutes for a full search on the optical setup. I did not run a formal side-by-side comparison against manual tuning, so I treat that as a practical observation rather than a measured result.
+Tuning settings like these by hand typically took hours of trial and error. The automated searches finished in minutes: under 10 iterations on the gantry, and about five minutes for a full search on the optical setup. I did not run a formal side-by-side comparison against manual tuning, so I treat that as a practical observation rather than a measured result.
 
 ## How I built it
 

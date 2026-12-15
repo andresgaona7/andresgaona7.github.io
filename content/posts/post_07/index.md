@@ -14,6 +14,19 @@ tags:
   - Python
   - C#
   - Orbital mechanics
+facts:
+  - label: Role
+    value: "Built the orbit prediction, look-angle calculation and validation tools"
+  - label: Team
+    value: "A mechanical and control team built the antenna mount"
+  - label: Duration
+    value: "About two months"
+  - label: Stack
+    value: "Python, C#, SGP4, OpenGL"
+  - label: Status
+    value: "Tested on a real ground-station antenna"
+  - label: Key result
+    value: "Within 1° of online trackers, and 2° of commercial software on a real antenna"
 draft: false
 ---
 

@@ -15,6 +15,19 @@ tags:
   - RTX64
   - CiA 402
   - ESI and ENI
+facts:
+  - label: Role
+    value: Took over the network configuration tool and added PP and CSP modes to the EtherCAT driver
+  - label: Team
+    value: Five people on the MCCL library, two on the configuration tool
+  - label: Period
+    value: 2021 – 2022
+  - label: Stack
+    value: C++, EtherCAT, CiA 402, RTX64, EC-Master
+  - label: Status
+    value: Several internal releases, used in customer device bring-up
+  - label: Key result
+    value: One motion API for drives from many vendors, tested against device files from 30+ manufacturers
 draft: false
 ---
 

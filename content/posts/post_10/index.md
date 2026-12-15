@@ -15,6 +15,19 @@ tags:
   - Gazebo
   - MoveIt
   - Gait control
+facts:
+  - label: Role
+    value: "Led the software: ROS 2 workspace, motor drivers and the balance-aware gait"
+  - label: Team
+    value: "Led a team of four; the mechanical team designed the body, paws and costume"
+  - label: Duration
+    value: "About four months"
+  - label: Stack
+    value: "ROS 2, Gazebo, MoveIt, CubeMars and Dynamixel motors"
+  - label: Status
+    value: "Walking on the lab floor under joystick control"
+  - label: Key result
+    value: "Walking cycle cut from 25 s to 8.3 s; the costumed robot walked across the lab"
 draft: false
 ---
 
@@ -89,7 +102,7 @@ The joint logs also showed the left-front leg sometimes lagging behind its plann
 
 ## What I contributed
 
-I led the software for the panda's third version over about four months, with a small team. I built the ROS 2 workspace and its supervised startup and shutdown, integrated the motor and sensor drivers, and developed the balance-aware gait: the body shift, the balance check, the paw paths, the timing, and the joystick-driven version. I ran the simulation and hardware tests. The mechanical team designed the body, paws, and costume. Earlier, I also worked on the climbing-limb prototypes.
+I led the software for the panda's third version over about four months, leading a team of four. I built the ROS 2 workspace and its supervised startup and shutdown, integrated the motor and sensor drivers, and developed the balance-aware gait: the body shift, the balance check, the paw paths, the timing, and the joystick-driven version. I ran the simulation and hardware tests. The mechanical team designed the body, paws, and costume. Earlier, I also worked on the climbing-limb prototypes.
 
 ## What comes next: letting the robot learn to walk
 

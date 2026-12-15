@@ -15,6 +15,19 @@ tags:
   - Gazebo
   - ROS 2
   - Motion imitation
+facts:
+  - label: Role
+    value: "Led the reinforcement learning work and built the robot's ROS 2 stack"
+  - label: Team
+    value: "Led a team of four; the mechanical team designed the body"
+  - label: Duration
+    value: "About a month of training, building on earlier prototypes; testing ongoing"
+  - label: Stack
+    value: "Reinforcement learning, MuJoCo, ROS 2, Gazebo, CAN"
+  - label: Status
+    value: "Simulation; all motors and the IMU bench-tested, floor tests next"
+  - label: Key result
+    value: "Walks at 5–22 cm/s, turns and stops on command, and carries a 1.7 kg costume"
 draft: false
 ---
 
@@ -86,7 +99,7 @@ On the hardware side, the Panda V4 has 20 motors on a single CAN bus and an IMU.
 
 ## What I contributed
 
-Over about a month, with a small team, I led the reinforcement learning work: generating the dog motion references, building the MuJoCo model and fitting the motions to it, designing the staged training and its rewards, adding the robot randomization and the behavior selector, and building the ROS 2 stack that runs the policy in Gazebo and on the robot. The mechanical team designed the robot's body.
+Leading a team of four, I ran the reinforcement learning work: generating the dog motion references, building the MuJoCo model and fitting the motions to it, designing the staged training and its rewards, adding the robot randomization and the behavior selector, and building the ROS 2 stack that runs the policy in Gazebo and on the robot. The mechanical team designed the robot's body. Because the earlier prototypes had already taught us the robot's model, motors and software, the training phase took about a month. Testing is still ongoing.
 
 ## Where it stands
 

@@ -19,6 +19,11 @@
                 {{- with .summary -}}{{- $projectSummaries = merge $projectSummaries (dict $dataPage .) -}}{{- end -}}
             {{- end -}}
         {{- end -}}
+        {{- range $homeProjects.archive -}}
+            {{- $projectLabels = merge $projectLabels (dict .page .label) -}}
+            {{- $dataPage := .page -}}
+            {{- with .summary -}}{{- $projectSummaries = merge $projectSummaries (dict $dataPage .) -}}{{- end -}}
+        {{- end -}}
 
         {{- $groups := .Site.Data.project_groups.groups -}}
         {{- $grouped := slice -}}
@@ -31,7 +36,6 @@
         <div class="page archive projects-page">
             <header class="projects-hero">
                 <h1>Projects</h1>
-                <p>From real-time motor control to legged robots, motion planning and vision.</p>
             </header>
 
             {{- range $groups -}}

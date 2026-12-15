@@ -15,6 +15,19 @@ tags:
   - HMI
   - C#
   - Motion control
+facts:
+  - label: Role
+    value: "Built the interpreter, 3D preview, motion connection and operator screen"
+  - label: Team
+    value: "Solo"
+  - label: Duration
+    value: "About nine months"
+  - label: Stack
+    value: "C#, EtherCAT motion library"
+  - label: Status
+    value: "Working prototype on a three-axis stage"
+  - label: Key result
+    value: "Runs standard G-code, including tool radius compensation, on an EtherCAT controller"
 draft: false
 ---
 

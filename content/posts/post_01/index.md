@@ -11,6 +11,19 @@ tags:
   - Path planning
   - Point clouds
   - Motion control
+facts:
+  - label: Role
+    value: "Main developer: point-cloud processing, path generation, calibration and robot hand-off"
+  - label: Team
+    value: "A mentor defined the initial requirements"
+  - label: Duration
+    value: "About three to four months"
+  - label: Stack
+    value: "Python, PCL, Intel RealSense, PyQt5, V-REP, C#, MCCL"
+  - label: Status
+    value: "Prototype tested on a physical robot"
+  - label: Key result
+    value: "Robot paths generated from 3D scans for weld inspection and spray painting"
 draft: false
 ---
 

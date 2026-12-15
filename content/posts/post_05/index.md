@@ -14,6 +14,19 @@ tags:
   - Computer vision
   - PSO
   - Stereo vision
+facts:
+  - label: Role
+    value: "Designed and built the whole system and ran all experiments"
+  - label: Team
+    value: "Solo master's research, under an advisor"
+  - label: Period
+    value: "2016 – 2018"
+  - label: Stack
+    value: "Python, CNN, particle swarm optimization, stereo vision, Stäubli TX-40"
+  - label: Status
+    value: "Tested on a real industrial arm"
+  - label: Key result
+    value: "94% grasp success on 30 unseen objects, with a grasp found in about 2 s"
 draft: false
 ---
 

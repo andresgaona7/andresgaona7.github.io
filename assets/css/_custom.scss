@@ -32,13 +32,6 @@
     gap: .5rem;
   }
 
-  .project-footer-nav {
-    grid-template-columns: 1fr;
-
-    a {
-      min-height: 0;
-    }
-  }
 }
 
 @media only screen and (max-width: 520px) {
@@ -254,6 +247,36 @@ a:hover {
   }
 }
 
+.project-overview-facts {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: .9rem 1.4rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--site-border);
+
+  div {
+    min-width: 0;
+  }
+
+  dt {
+    margin: 0 0 .2rem;
+    color: var(--site-muted-soft);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--site-text);
+    font-size: .9rem;
+    line-height: 1.45;
+  }
+}
+
 .project-breadcrumb {
   display: flex;
   align-items: center;
@@ -275,69 +298,10 @@ a:hover {
   border-top: 1px solid var(--site-border);
 }
 
-.project-footer-heading {
-  margin-bottom: 1rem;
-
-  p {
-    margin: 0 0 .3rem;
-    color: var(--site-accent);
-    font-size: .7rem;
-    font-weight: 850;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-
-  h2 {
-    margin: 0;
-    color: var(--site-text);
-    font-size: 1.45rem;
-    line-height: 1.2;
-  }
-}
-
-.project-footer-nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem;
-
-  a {
-    display: grid;
-    align-content: start;
-    gap: .35rem;
-    min-height: 7rem;
-    padding: 1rem;
-    border: 1px solid var(--site-border);
-    border-radius: .5rem;
-    color: var(--site-text);
-    background: var(--site-surface);
-    transition: border-color .18s ease, transform .18s ease;
-
-    &:hover {
-      border-color: var(--site-border-strong);
-      color: var(--site-accent);
-      transform: translateY(-2px);
-    }
-  }
-
-  span {
-    color: var(--site-muted-soft);
-    font-size: .7rem;
-    font-weight: 800;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-  }
-
-  strong {
-    font-size: .96rem;
-    line-height: 1.35;
-  }
-}
-
 .project-footer-all {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  margin-top: .9rem;
   color: var(--site-accent);
   font-size: .86rem;
   font-weight: 800;

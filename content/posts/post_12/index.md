@@ -16,6 +16,19 @@ tags:
   - Inverse kinematics
   - Collision checking
   - C++
+facts:
+  - label: Role
+    value: "Built the grasping software: MoveIt setup, trajectory executor, pick-and-place pipeline and reachability test"
+  - label: Team
+    value: "Solo"
+  - label: Duration
+    value: "About two months"
+  - label: Stack
+    value: "ROS 2, MoveIt 2, MoveIt Task Constructor, C++"
+  - label: Status
+    value: "Simulation; the real arm ran simple single-arm motions"
+  - label: Key result
+    value: "A task-level map of where the full pick-and-place plans successfully"
 draft: false
 ---
 

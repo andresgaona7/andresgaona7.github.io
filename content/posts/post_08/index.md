@@ -14,6 +14,19 @@ tags:
   - Odometry
   - Teleoperation
   - EtherCAT
+facts:
+  - label: Role
+    value: "Co-built the student robot; built the industrial AMR's motion-control software"
+  - label: Team
+    value: "Student robot with a classmate; AMR with a hardware team"
+  - label: Duration
+    value: "AMR about a year"
+  - label: Stack
+    value: "ROS, Arduino, sonar and gyroscope; EtherCAT drives on the AMR"
+  - label: Status
+    value: "Student robot tested and mapping; AMR shown in demonstrations"
+  - label: Key result
+    value: "Student robot climbed 20° slopes and mapped rooms; AMR driven on industrial drives"
 draft: false
 ---
 
