@@ -8,3 +8,7 @@ __pycache__
 
 # CV build output (the PDF is published to static/ by curriculum_vitae/.latexmkrc)
 curriculum_vitae/build/
+
+# Hugo build cache
+resources/_gen/
+.hugo_build.lock
