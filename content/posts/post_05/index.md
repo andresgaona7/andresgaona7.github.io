@@ -1,5 +1,5 @@
 ---
-title: Teaching a Robot Where to Grab Objects It Has Never Seen
+title: Finding Safe Grasps on Objects a Robot Has Never Seen
 subtitle: A neural network and a particle swarm that find a safe two-finger grasp in about two seconds
 date: 2026-01-27T16:54:19+08:00
 weight: 60

@@ -57,7 +57,7 @@ description = 'Andrés Gaona, robotics R&D engineer and project leader: real-tim
       </li>
       <li>
         <span class="about-work-tag">Legged robotics</span>
-        <a href="/posts/post_09/">Teaching an in-house quadruped robot to walk</a>
+        <a href="/posts/post_09/">Real-time control software for an in-house quadruped</a>
         <p>Motor communication over EtherCAT, RS485 and LCM, a PREEMPT-RT control loop, and the stand, walk and trot state machine.</p>
       </li>
       <li>

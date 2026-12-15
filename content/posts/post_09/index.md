@@ -1,5 +1,5 @@
 ---
-title: Teaching an In-House Quadruped Robot to Walk
+title: Real-Time Control Software for an In-House Quadruped
 subtitle: Motor communication, a real-time control loop, and gait switching for a four-legged robot, and where a robot panda began
 date: 2026-01-27T17:18:00+08:00
 weight: 20
@@ -44,13 +44,13 @@ That makes the software underneath the walking as important as the walking itsel
 
 ![Control stack from the gait state machine through locomotion controllers, the real-time control loop, and motor communication down to the twelve leg motors](post_09/quadruped-control-stack-portrait.svg "Solid boxes are the layers I built. The MPC and WBC controllers and the hardware were built by teammates.")
 
-At the top, a gait state machine decides what the robot should be doing. Below it, two controllers built by teammates decide how to do it. Model predictive control (MPC) looks a short time ahead, like a driver watching the road rather than the bonnet, and plans the forces each foot should push with. Whole-body control (WBC) turns that plan into a torque for each of the twelve joints, while keeping the whole body balanced. My layers carry those decisions to the motors: a real-time loop that runs on a fixed beat, and the communication that delivers each command and reads back what the joint did.
+At the top, a gait state machine decides what the robot should be doing. Below it, two controllers built by teammates decide how to do it. Model predictive control (MPC) looks a short time ahead and plans the forces each foot should push with. Whole-body control (WBC) turns that plan into a torque for each of the twelve joints, while keeping the whole body balanced. My layers carry those decisions to the motors: a real-time loop that runs on a fixed beat, and the communication that delivers each command and reads back what the joint did.
 
 ## Talking to twelve motors on time
 
 The leg motors and supporting electronics used more than one communication standard. I wrote interfaces for three of them: EtherCAT, a fast industrial network; RS485, a simpler serial bus; and LCM, a lightweight messaging library common in legged robotics. Each interface hides its protocol's details behind the same small set of operations, so the controllers above don't need to know which kind of link a motor is on.
 
-Fast links aren't enough on their own. An ordinary operating system can pause any program for a moment to do something else, and for a walking robot that moment can mean a missed step. I set up and tuned real-time Linux (PREEMPT-RT) so the control loop runs on a steady, predictable schedule, like a drummer who never rushes or drags.
+Fast links aren't enough on their own. An ordinary operating system can pause any program for a moment to do something else, and for a walking robot that moment can mean a missed step. I set up and tuned real-time Linux (PREEMPT-RT) so the control loop runs on a steady, predictable 500 Hz schedule.
 
 ## Deciding how to move: stand, walk, trot
 

@@ -1,5 +1,5 @@
 ---
-title: Teaching a Panda Robot to Pick Up Bamboo with MoveIt 2
+title: Planning a Panda Robot's Bamboo Grasp with MoveIt 2
 subtitle: Robot model, motion planning, a staged grasp pipeline, and a map of where the full task succeeds
 date: 2026-09-23T12:00:00+08:00
 weight: 35

@@ -87,8 +87,8 @@ The junction's ESI had no profile section and no data objects, so the tool force
 
 Once the network is running, the driver has to tell each drive how to move. Drives that follow the standard CiA 402 profile offer several modes. I added two of them to the driver:
 
-- **Profile position (PP):** the controller sends a target, speed and acceleration, and the drive plans the move itself. It's like giving a taxi driver an address.
-- **Cyclic synchronous position (CSP):** the controller sends a new position every cycle, and the drive follows it. It's like steering the car yourself. This is how several axes trace a line or an arc together.
+- **Profile position (PP):** the controller sends a target, speed and acceleration, and the drive plans the move itself.
+- **Cyclic synchronous position (CSP):** the controller sends a new position every cycle, and the drive follows it. This is how several axes trace a line or an arc together.
 
 Both modes need the drive's state machine handled carefully: switching on, enabling, clearing faults, and changing modes in the right order. A drive that's in the wrong state just ignores commands. I wrote that handling into the driver so the same calls work on drives from different vendors.
 

@@ -5,7 +5,7 @@ summary = "One C++ motion API for EtherCAT drives from many vendors, configured 
 
 [[carousel]]
 page = "posts/post_09"
-title = "Teaching an In-House Quadruped Robot to Walk"
+title = "Real-Time Control Software for an In-House Quadruped"
 label = "Legged Robotics"
 summary = "The real-time motor layer and gait switching that took an in-house quadruped from simulation to walking outdoors."
 
@@ -17,7 +17,7 @@ summary = "A walking policy trained in MuJoCo to imitate animal motion, running 
 
 [[carousel]]
 page = "posts/post_12"
-title = "Teaching a Panda Robot to Pick Up Bamboo with MoveIt 2"
+title = "Planning a Panda Robot's Bamboo Grasp with MoveIt 2"
 label = "Motion Planning & Manipulation"
 summary = "A staged MoveIt 2 pick-and-place for the panda robot, with whole upper-body collision checking."
 

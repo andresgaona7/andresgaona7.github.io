@@ -1,5 +1,5 @@
 ---
-title: Teaching a SCARA to Follow What Its Camera Sees
+title: Vision-Guided Motion for a SCARA Robot
 subtitle: Connecting pattern matching, camera calibration, and EtherCAT motion control in one application
 date: 2026-01-27T16:49:02+08:00
 weight: 70
