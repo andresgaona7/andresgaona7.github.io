@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>{{ block "title" . }}{{ site.Title }}{{ end }}</title>
-    {{- $description := .Description | default site.Params.description | default site.Params.home.profile.subtitle -}}
-    {{- with $description }}<meta name="description" content="{{ . | plainify }}">{{ end }}
+    {{- partial "social-meta.html" . }}
     <link rel="canonical" href="{{ .Permalink }}">
     {{- $styles := resources.Get "css/site.scss" | css.Sass (dict "targetPath" "css/site.css" "outputStyle" "compressed") | fingerprint -}}
     <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">

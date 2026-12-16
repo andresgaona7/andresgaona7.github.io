@@ -43,6 +43,12 @@ title = "Andres Gaona"
 description = "Robotics R&D engineer and project leader: real-time motion control, legged robots and reinforcement learning, motion planning, and vision-guided manipulation."
 
 
+# Link preview image for pages without their own featuredImage (path under assets/)
+[params.social_preview]
+image = "post_09/cover-authentic.webp"
+alt = "Two quadruped robots standing on a paved path outdoors"
+
+
 [params.author]
 name = "Andres Gaona"
 email = "adgaona7@gmail.com"
