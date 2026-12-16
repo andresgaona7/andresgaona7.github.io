@@ -12,6 +12,7 @@
 {{- if not $image -}}
   {{- with site.Params.social_preview -}}
     {{- $image = resources.Get .image -}}
+    {{- range .crops }}{{ $image = $image.Crop . }}{{ end -}}
     {{- $imageAlt = .alt -}}
   {{- end -}}
 {{- end }}

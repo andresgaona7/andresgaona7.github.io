@@ -45,8 +45,10 @@ description = "Robotics R&D engineer and project leader: real-time motion contro
 
 # Link preview image for pages without their own featuredImage (path under assets/)
 [params.social_preview]
-image = "post_09/cover-authentic.webp"
-alt = "Two quadruped robots standing on a paved path outdoors"
+image = "images/avatar.webp"
+alt = "Illustration of Andrés Gaona beside a computer"
+# Crops applied in order before the final 1200x630 resize: keep the face and monitor of the portrait image
+crops = ["1400x935 Top png", "1400x735 Bottom png"]
 
 
 [params.author]
